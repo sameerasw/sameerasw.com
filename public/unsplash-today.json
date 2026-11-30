@@ -1,28 +1,28 @@
 {
-  "id": "mBmH6VXf86M",
-  "url": "https://images.unsplash.com/photo-1763874553828-84e0906c9ff7?ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258NTkxfExxTzlrblU5ejJBfHx8fHwyfHwxNzk1OTI4NDYzfA&ixlib=rb-4.1.0&w=2560&q=90",
-  "url_full": "https://images.unsplash.com/photo-1763874553828-84e0906c9ff7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258NTkxfExxTzlrblU5ejJBfHx8fHwyfHwxNzk1OTI4NDYzfA&ixlib=rb-4.1.0&q=85",
+  "id": "4aHEXLNnE2g",
+  "url": "https://images.unsplash.com/photo-1727946301270-dbc7f3c0946c?ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258MTAxN3xMcU85a25VOXoyQXx8fHx8Mnx8MTc5NjAxNDg2OXw&ixlib=rb-4.1.0&w=2560&q=90",
+  "url_full": "https://images.unsplash.com/photo-1727946301270-dbc7f3c0946c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258MTAxN3xMcU85a25VOXoyQXx8fHx8Mnx8MTc5NjAxNDg2OXw&ixlib=rb-4.1.0&q=85",
   "author": {
-    "name": "Dmytro Yarish",
-    "username": "dmytro_yarish",
-    "link": "https://unsplash.com/@dmytro_yarish?utm_source=Glance&utm_medium=referral"
+    "name": "Samuel Quek",
+    "username": "samuelqyx",
+    "link": "https://unsplash.com/@samuelqyx?utm_source=Glance&utm_medium=referral"
   },
-  "link": "https://unsplash.com/photos/modern-buildings-against-a-dark-teal-sky-mBmH6VXf86M?utm_source=Glance&utm_medium=referral",
-  "updatedAt": "2026-11-29T05:01:03.107Z",
+  "link": "https://unsplash.com/photos/a-mountain-range-with-a-blue-sky-in-the-background-4aHEXLNnE2g?utm_source=Glance&utm_medium=referral",
+  "updatedAt": "2026-11-30T05:01:09.788Z",
   "themeColors": {
-    "light": "hsl(193, 90%, 25%)",
-    "dark": "hsl(193, 100%, 55%)"
+    "light": "hsl(196, 55%, 38%)",
+    "dark": "hsl(196, 70%, 55%)"
   },
   "mobile": {
-    "id": "M6b7Pm2u-ms",
-    "url": "https://images.unsplash.com/photo-1771273954462-186aa4f2d645?ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258NDkzfExxTzlrblU5ejJBfHx8fHwyfHwxNzk1ODUyMzI1fA&ixlib=rb-4.1.0&w=1080&q=90",
-    "url_full": "https://images.unsplash.com/photo-1771273954462-186aa4f2d645?crop=entropy&cs=srgb&fm=jpg&ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258NDkzfExxTzlrblU5ejJBfHx8fHwyfHwxNzk1ODUyMzI1fA&ixlib=rb-4.1.0&q=85",
+    "id": "kEu_4S4_CNo",
+    "url": "https://images.unsplash.com/photo-1700495665273-4545f3114c2a?ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258MTE2OXxMcU85a25VOXoyQXx8fHx8Mnx8MTc5NTk0OTY0OHw&ixlib=rb-4.1.0&w=1080&q=90",
+    "url_full": "https://images.unsplash.com/photo-1700495665273-4545f3114c2a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258MTE2OXxMcU85a25VOXoyQXx8fHx8Mnx8MTc5NTk0OTY0OHw&ixlib=rb-4.1.0&q=85",
     "author": {
-      "name": "Christopher Stites",
-      "username": "christopherstites",
-      "link": "https://unsplash.com/@christopherstites?utm_source=Glance&utm_medium=referral"
+      "name": "Danielle Suijkerbuijk",
+      "username": "vandaantje",
+      "link": "https://unsplash.com/@vandaantje?utm_source=Glance&utm_medium=referral"
     },
-    "link": "https://unsplash.com/photos/fluffy-white-clouds-seen-from-above-on-a-clear-day-M6b7Pm2u-ms?utm_source=Glance&utm_medium=referral",
-    "updatedAt": "2026-11-29T05:01:03.483Z"
+    "link": "https://unsplash.com/photos/a-black-and-white-photo-of-the-eiffel-tower-kEu_4S4_CNo?utm_source=Glance&utm_medium=referral",
+    "updatedAt": "2026-11-30T05:01:10.375Z"
   }
 }
