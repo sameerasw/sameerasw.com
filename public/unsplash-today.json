@@ -1,28 +1,28 @@
 {
-  "id": "9u1xt2XjSi0",
-  "url": "https://images.unsplash.com/photo-1732910063342-cb67ba0f2d90?ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258NzkwfExxTzlrblU5ejJBfHx8fHwyfHwxNzk2Mjc0MDY0fA&ixlib=rb-4.1.0&w=2560&q=90",
-  "url_full": "https://images.unsplash.com/photo-1732910063342-cb67ba0f2d90?crop=entropy&cs=srgb&fm=jpg&ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258NzkwfExxTzlrblU5ejJBfHx8fHwyfHwxNzk2Mjc0MDY0fA&ixlib=rb-4.1.0&q=85",
+  "id": "O_vfjjh6t3k",
+  "url": "https://images.unsplash.com/photo-1739219959019-dd317f76c7e8?ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258MTAyNXxMcU85a25VOXoyQXx8fHx8Mnx8MTc5NjcwNjA2M3w&ixlib=rb-4.1.0&w=2560&q=90",
+  "url_full": "https://images.unsplash.com/photo-1739219959019-dd317f76c7e8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258MTAyNXxMcU85a25VOXoyQXx8fHx8Mnx8MTc5NjcwNjA2M3w&ixlib=rb-4.1.0&q=85",
   "author": {
-    "name": "Susan Wilkinson",
-    "username": "susan_wilkinson",
-    "link": "https://unsplash.com/@susan_wilkinson?utm_source=Glance&utm_medium=referral"
+    "name": "Colin Watts",
+    "username": "colinwatts",
+    "link": "https://unsplash.com/@colinwatts?utm_source=Glance&utm_medium=referral"
   },
-  "link": "https://unsplash.com/photos/an-abstract-painting-of-leaves-and-flowers-9u1xt2XjSi0?utm_source=Glance&utm_medium=referral",
-  "updatedAt": "2026-12-03T05:01:05.023Z",
+  "link": "https://unsplash.com/photos/a-view-of-a-mountain-covered-in-clouds-O_vfjjh6t3k?utm_source=Glance&utm_medium=referral",
+  "updatedAt": "2026-12-08T05:01:03.928Z",
   "themeColors": {
-    "light": "hsl(11, 90%, 38%)",
-    "dark": "hsl(11, 100%, 71%)"
+    "light": "hsl(228, 69%, 38%)",
+    "dark": "hsl(228, 70%, 75%)"
   },
   "mobile": {
-    "id": "FhUArEnWLaA",
-    "url": "https://images.unsplash.com/photo-1785253548771-3cdd4ca98fce?ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258MTY4fExxTzlrblU5ejJBfHx8fHwyfHwxNzk2MjY4OTU4fA&ixlib=rb-4.1.0&w=1080&q=90",
-    "url_full": "https://images.unsplash.com/photo-1785253548771-3cdd4ca98fce?crop=entropy&cs=srgb&fm=jpg&ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258MTY4fExxTzlrblU5ejJBfHx8fHwyfHwxNzk2MjY4OTU4fA&ixlib=rb-4.1.0&q=85",
+    "id": "K6oxS4dwihg",
+    "url": "https://images.unsplash.com/photo-1714710887933-553a16918e0f?ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258MTQzNHxMcU85a25VOXoyQXx8fHx8Mnx8MTc5NjcwMDAyMnw&ixlib=rb-4.1.0&w=1080&q=90",
+    "url_full": "https://images.unsplash.com/photo-1714710887933-553a16918e0f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258MTQzNHxMcU85a25VOXoyQXx8fHx8Mnx8MTc5NjcwMDAyMnw&ixlib=rb-4.1.0&q=85",
     "author": {
-      "name": "Weliton Soranzo",
-      "username": "welframes",
-      "link": "https://unsplash.com/@welframes?utm_source=Glance&utm_medium=referral"
+      "name": "Eugene Golovesov",
+      "username": "eugene_golovesov",
+      "link": "https://unsplash.com/@eugene_golovesov?utm_source=Glance&utm_medium=referral"
     },
-    "link": "https://unsplash.com/photos/golden-sunlight-reflects-on-dark-blue-rippling-water-FhUArEnWLaA?utm_source=Glance&utm_medium=referral",
-    "updatedAt": "2026-12-03T05:01:05.730Z"
+    "link": "https://unsplash.com/photos/a-bunch-of-flowers-that-are-in-the-grass-K6oxS4dwihg?utm_source=Glance&utm_medium=referral",
+    "updatedAt": "2026-12-08T05:01:04.251Z"
   }
 }

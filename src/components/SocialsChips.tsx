@@ -51,7 +51,7 @@ const SOCIALS = [
   },
   {
     label: "Discord",
-    url: "https://discord.gg/X2aWS4muz",
+    url: "https://discord.gg/ZvJgRFXj4",
     icon: <i className="fa-brands fa-discord" />,
     social: "discord",
   },
