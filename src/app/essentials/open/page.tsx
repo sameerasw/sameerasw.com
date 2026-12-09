@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import EssentialsClient from "@/components/essentials/EssentialsClient";
+import EssentialsSplash from "@/components/essentials/EssentialsSplash";
 
 const PACKAGE = "com.sameerasw.essentials";
 const RELEASES_URL = "https://github.com/sameerasw/essentials/releases/latest";
@@ -15,34 +17,64 @@ function appLink(pathname: string, isAndroid: boolean) {
   return `intent://${path}#Intent;scheme=essentials;package=${PACKAGE};S.browser_fallback_url=${fallback};end`;
 }
 
+function destination(pathname: string) {
+  const rest = pathname.startsWith(PREFIX) ? pathname.slice(PREFIX.length) : "";
+  const parts = rest.split("/").filter(Boolean).map((p) => {
+    try {
+      return decodeURIComponent(p);
+    } catch {
+      return p;
+    }
+  });
+  return parts.length ? parts : ["Home"];
+}
+
 export default function EssentialsOpen() {
   const [href, setHref] = useState("essentials://open");
+  const [parts, setParts] = useState<string[] | null>(null);
 
   useEffect(() => {
     setHref(appLink(window.location.pathname, /android/i.test(navigator.userAgent)));
+    setParts(destination(window.location.pathname));
   }, []);
 
   return (
-    <>
-      <nav id="nav">
-        <ul>
-          <li>
-            <Link href="/essentials" id="home-nav" aria-label="Essentials page">
-              <span className="material-symbols-rounded">arrow_back</span>
-            </Link>
-          </li>
-        </ul>
-      </nav>
+    <EssentialsClient>
+      <EssentialsSplash />
+      <div className="essentials-page">
+        <svg className="es-bg-flower" viewBox="-2 -2 204 204" fill="none" aria-hidden="true">
+          <path stroke="currentColor" strokeWidth={1} vectorEffect="non-scaling-stroke" />
+        </svg>
+        <svg className="es-bg-flower es-bg-cookie" viewBox="-2 -2 204 204" fill="none" aria-hidden="true">
+          <path stroke="currentColor" strokeWidth={1} vectorEffect="non-scaling-stroke" />
+        </svg>
+        <svg className="es-bg-flower es-bg-burst" viewBox="-2 -2 204 204" fill="none" aria-hidden="true">
+          <path stroke="currentColor" strokeWidth={1} vectorEffect="non-scaling-stroke" />
+        </svg>
 
-      <div className="container essentials-privacy">
-        <section id="intro" className="hero-section">
-          <div style={{ marginBottom: "2rem" }}>
-            <img src="/assets/img/project-logos/essentials-logo.svg" alt="Essentials" width="80" height="80" />
+        <section className="es-hero" id="intro">
+          <div className="es-hero-logo-wrap item">
+            <img src="/assets/img/project-logos/essentials-logo.svg" alt="Essentials Logo" className="es-hero-logo" />
           </div>
-          <h1>Open in <strong>Essentials</strong></h1>
-          <p className="subtitle">This link opens a screen or setting inside the Essentials app on Android.</p>
 
-          <div className="es-hero-actions" style={{ marginTop: "2rem" }}>
+          <h1 className="es-hero-title">Open in Essentials</h1>
+
+          <p className="es-hero-tagline">
+            This link opens a screen or setting inside the Essentials app on Android.
+          </p>
+
+          <code className="es-open-path" aria-label="Destination in the app">
+            <span className="material-symbols-rounded">folder_open</span>
+            <span>Essentials</span>
+            {(parts ?? []).map((p, i) => (
+              <span key={i}>
+                <span className="es-open-path-sep">/</span>
+                {p}
+              </span>
+            ))}
+          </code>
+
+          <div className="es-hero-actions">
             <a href={href} className="es-btn es-btn-primary">
               <span className="material-symbols-rounded">open_in_new</span>
               Open in Essentials
@@ -53,11 +85,12 @@ export default function EssentialsOpen() {
             </a>
           </div>
 
-          <p style={{ marginTop: "2rem" }}>
+          <p className="es-open-hint">
             Nothing happened? Make sure Essentials is installed and up to date, then try again.
+            {" "}<Link href="/essentials">About Essentials</Link>
           </p>
         </section>
       </div>
-    </>
+    </EssentialsClient>
   );
 }

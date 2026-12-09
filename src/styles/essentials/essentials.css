@@ -834,3 +834,47 @@ body:has(.essentials-page) {
     bottom: auto;
   }
 }
+
+/* ─── Open-in-app fallback ───────────────────────────────── */
+.es-open-path {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  max-width: min(90vw, 640px);
+  margin: 0 auto 2.5rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  background: var(--es-surface, light-dark(#dee5df, #252b27));
+  color: var(--es-text);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+  animation: es-fade-up 0.7s ease both;
+  animation-delay: 0.5s;
+}
+
+.es-open-path .material-symbols-rounded {
+  font-size: 1.15rem;
+  color: var(--es-accent);
+}
+
+.es-open-path-sep {
+  color: var(--es-text-soft);
+  margin-right: 0.35rem;
+}
+
+.es-open-hint {
+  margin-top: 2.5rem;
+  max-width: 520px;
+  color: var(--es-text-soft);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  animation: es-fade-up 0.7s ease both;
+  animation-delay: 0.65s;
+}
+
+.es-open-hint a {
+  color: var(--es-accent);
+}
