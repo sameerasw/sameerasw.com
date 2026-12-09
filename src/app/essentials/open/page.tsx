@@ -53,9 +53,9 @@ export default function EssentialsOpen() {
         </svg>
 
         <section className="es-hero" id="intro">
-          <div className="es-hero-logo-wrap item">
+          <Link href="/essentials" className="es-hero-logo-wrap item" aria-label="Essentials page">
             <img src="/assets/img/project-logos/essentials-logo.svg" alt="Essentials Logo" className="es-hero-logo" />
-          </div>
+          </Link>
 
           <h1 className="es-hero-title">Open in Essentials</h1>
 

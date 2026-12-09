@@ -507,3 +507,33 @@ section:not(#intro, #apps) {
 .wallpaper-card-credits a:hover {
   text-decoration: underline;
 }
+
+/* Native cursor on mobile and touch; custom cursor is desktop only */
+@media screen and (max-width: 750px), (pointer: coarse) {
+  html:root body,
+  html:root body * {
+    cursor: auto !important;
+  }
+
+  html:root body a,
+  html:root body a *,
+  html:root body button,
+  html:root body button *,
+  html:root body [role="button"],
+  html:root body label,
+  html:root body summary,
+  html:root body select {
+    cursor: pointer !important;
+  }
+
+  html:root body input,
+  html:root body textarea {
+    cursor: text !important;
+  }
+
+  .rounded,
+  #cursor,
+  #cursor-text {
+    display: none !important;
+  }
+}
