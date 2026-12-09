@@ -21,6 +21,8 @@
       "/essentials-contributors.json",
       "/essentials-update.json",
       "/api/*",
+      "/.well-known/assetlinks.json",
+      "/essentials/open/*",
       "/.netlify/*"
     ],
 		"not_found_handling": "404-page",

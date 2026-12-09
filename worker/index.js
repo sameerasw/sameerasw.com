@@ -1,4 +1,5 @@
 import handleTrial from "./trial.js";
+import handleAssetLinks from "./assetlinks.js";
 
 const DATA_FILES = {
   "/unsplash-today.json": "unsplash-today.json",
@@ -21,6 +22,15 @@ export default {
     if (url.pathname.replace(/\/$/, "") === "/.netlify/functions/trial") {
       return handleTrial(request, env);
     }
+
+    if (url.pathname === "/.well-known/assetlinks.json") {
+      return handleAssetLinks();
+    }
+
+    if (url.pathname.startsWith("/essentials/open/")) {
+      return env.ASSETS.fetch(new Request(new URL("/essentials/open", url), request));
+    }
+
     const key = DATA_FILES[url.pathname.replace(/\/$/, "")];
 
     if (key) {
