@@ -1,28 +1,28 @@
 {
-  "id": "ej5sArkD1Ag",
-  "url": "https://images.unsplash.com/photo-1761483548106-9f225d1e4313?ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258NjMwfExxTzlrblU5ejJBfHx8fHwyfHwxNzk2NzkyNDYyfA&ixlib=rb-4.1.0&w=2560&q=90",
-  "url_full": "https://images.unsplash.com/photo-1761483548106-9f225d1e4313?crop=entropy&cs=srgb&fm=jpg&ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258NjMwfExxTzlrblU5ejJBfHx8fHwyfHwxNzk2NzkyNDYyfA&ixlib=rb-4.1.0&q=85",
+  "id": "ySFsudO5qQQ",
+  "url": "https://images.unsplash.com/photo-1726125560955-d4b23fc18027?ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258ODMxfExxTzlrblU5ejJBfHx8fHwyfHwxNzk2ODc4ODY1fA&ixlib=rb-4.1.0&w=2560&q=90",
+  "url_full": "https://images.unsplash.com/photo-1726125560955-d4b23fc18027?crop=entropy&cs=srgb&fm=jpg&ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258ODMxfExxTzlrblU5ejJBfHx8fHwyfHwxNzk2ODc4ODY1fA&ixlib=rb-4.1.0&q=85",
   "author": {
-    "name": "Almas Salakhov",
-    "username": "therealslkhv",
-    "link": "https://unsplash.com/@therealslkhv?utm_source=Glance&utm_medium=referral"
+    "name": "Aleksandr Popov",
+    "username": "5tep5",
+    "link": "https://unsplash.com/@5tep5?utm_source=Glance&utm_medium=referral"
   },
-  "link": "https://unsplash.com/photos/abstract-orange-and-red-curved-shapes-ej5sArkD1Ag?utm_source=Glance&utm_medium=referral",
-  "updatedAt": "2026-12-09T05:01:03.078Z",
+  "link": "https://unsplash.com/photos/a-view-of-a-city-and-a-river-at-night-ySFsudO5qQQ?utm_source=Glance&utm_medium=referral",
+  "updatedAt": "2026-12-10T05:01:06.051Z",
   "themeColors": {
-    "light": "hsl(18, 90%, 38%)",
-    "dark": "hsl(18, 100%, 55%)"
+    "light": "hsl(350, 55%, 38%)",
+    "dark": "hsl(350, 70%, 55%)"
   },
   "mobile": {
-    "id": "jlvbSU84e3k",
-    "url": "https://images.unsplash.com/photo-1679428997403-c75e1c148b28?ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258MTUzN3xMcU85a25VOXoyQXx8fHx8Mnx8MTc5NjcyOTc5M3w&ixlib=rb-4.1.0&w=1080&q=90",
-    "url_full": "https://images.unsplash.com/photo-1679428997403-c75e1c148b28?crop=entropy&cs=srgb&fm=jpg&ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258MTUzN3xMcU85a25VOXoyQXx8fHx8Mnx8MTc5NjcyOTc5M3w&ixlib=rb-4.1.0&q=85",
+    "id": "1UAQcTKMnQI",
+    "url": "https://images.unsplash.com/photo-1795348783830-e4c2628f3c9f?ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258MnxMcU85a25VOXoyQXx8fHx8Mnx8MTc5NjgwNTExNHw&ixlib=rb-4.1.0&w=1080&q=90",
+    "url_full": "https://images.unsplash.com/photo-1795348783830-e4c2628f3c9f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258MnxMcU85a25VOXoyQXx8fHx8Mnx8MTc5NjgwNTExNHw&ixlib=rb-4.1.0&q=85",
     "author": {
-      "name": "Marcus Ganahl",
-      "username": "marcus_ganahl",
-      "link": "https://unsplash.com/@marcus_ganahl?utm_source=Glance&utm_medium=referral"
+      "name": "rishi",
+      "username": "beingabstrac",
+      "link": "https://unsplash.com/@beingabstrac?utm_source=Glance&utm_medium=referral"
     },
-    "link": "https://unsplash.com/photos/a-very-tall-mountain-covered-in-snow-under-a-blue-sky-jlvbSU84e3k?utm_source=Glance&utm_medium=referral",
-    "updatedAt": "2026-12-09T05:01:03.587Z"
+    "link": "https://unsplash.com/photos/five-story-pagoda-in-tokyo-at-night-1UAQcTKMnQI?utm_source=Glance&utm_medium=referral",
+    "updatedAt": "2026-12-10T05:01:06.631Z"
   }
 }
