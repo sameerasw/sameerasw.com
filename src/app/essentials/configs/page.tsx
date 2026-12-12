@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import ConfigGallery from "@/components/essentials/configs/ConfigGallery";
 import ConfigShell from "@/components/essentials/configs/ConfigShell";
 import { getConfigs } from "@/lib/essentialsConfigs";
-import { SHARE_CONFIG_URL } from "@/lib/essentialsFeatures";
+import { CARD_SIZE, SHARE_CONFIG_URL } from "@/lib/essentialsFeatures";
 
 const title = "Essentials Configs";
 const description = "Island, Duo and status bar configs shared by the Essentials community.";
-const images = ["/assets/img/articles/essentials/essentials-web-preview.jpeg"];
+const images = [{ url: "/essentials/configs/card.jpg", ...CARD_SIZE, alt: title }];
 
 export const metadata: Metadata = {
   title,

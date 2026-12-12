@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ConfigPreview from "@/components/essentials/configs/ConfigPreview";
 import ConfigShell from "@/components/essentials/configs/ConfigShell";
+import FeaturedBadge from "@/components/essentials/configs/FeaturedBadge";
 import ImportButton from "@/components/essentials/configs/ImportButton";
-import { getConfigs } from "@/lib/essentialsConfigs";
-import { CONFIG_REPO_URL, FEATURES, SECTIONS } from "@/lib/essentialsFeatures";
+import { getConfigs, getPlugins, getSettings } from "@/lib/essentialsConfigs";
+import { CARD_SIZE, CONFIG_REPO_URL, FEATURES, SECTIONS, deviceName, formatDate } from "@/lib/essentialsFeatures";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -23,12 +24,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const config = await findConfig(props);
   const title = `${config.title} - Essentials Configs`;
   const description = config.description || `${FEATURES[config.feature].label} config by ${config.author.login}`;
-  const images = [
-    config.preview
-      ? `/essentials/configs/data/${config.id}.webp`
-      : "/assets/img/articles/essentials/essentials-web-preview.jpeg",
-  ];
   const url = `/essentials/configs/${config.id}`;
+  const images = [{ url: `${url}/card.jpg`, ...CARD_SIZE, alt: config.title }];
   return {
     title,
     description,
@@ -41,6 +38,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function EssentialsConfigPage(props: Props) {
   const config = await findConfig(props);
   const feature = FEATURES[config.feature];
+  const plugins = getPlugins(config);
+  const device = deviceName(config.device);
   const reportUrl = `${CONFIG_REPO_URL}/issues/new?template=report-config.yml&config=${config.id}`;
 
   return (
@@ -48,6 +47,7 @@ export default async function EssentialsConfigPage(props: Props) {
       <article className="ec-detail">
         <ConfigPreview config={config} large />
         <div className="ec-detail-body">
+          {config.featured && <FeaturedBadge />}
           <h1>{config.title}</h1>
           <a
             href={`https://github.com/${config.author.login}`}
@@ -76,6 +76,16 @@ export default async function EssentialsConfigPage(props: Props) {
             download the file and import it from the {feature.label} help sheet.
           </p>
 
+          {config.displays.length > 0 && (
+            <p className="ec-note">
+              <span className="material-symbols-rounded" aria-hidden="true">smartphone</span>
+              <span>
+                Some positions and sizes are set for certain screens. If yours is different, turn off Device specific
+                when you import.
+              </span>
+            </p>
+          )}
+
           <dl className="ec-facts">
             <div>
               <dt>For</dt>
@@ -85,10 +95,32 @@ export default async function EssentialsConfigPage(props: Props) {
               <dt>Changes</dt>
               <dd>{config.sections.map((s) => SECTIONS[s] ?? s).join(", ")}</dd>
             </div>
+            <div>
+              <dt>Settings</dt>
+              <dd>{config.settings}</dd>
+            </div>
+            {device && (
+              <div>
+                <dt>Device</dt>
+                <dd>{device}</dd>
+              </div>
+            )}
+            {config.device?.android && (
+              <div>
+                <dt>Android</dt>
+                <dd>{config.device.android}</dd>
+              </div>
+            )}
+            {config.device?.screen && (
+              <div>
+                <dt>Screen</dt>
+                <dd>{config.device.screen.replace("x", " × ")}</dd>
+              </div>
+            )}
             {config.displays.length > 0 && (
               <div>
-                <dt>Screens</dt>
-                <dd>{config.displays.map((d) => d.replace("x", " × ").replace("@", ", ")).join("; ")}</dd>
+                <dt>Adjusted for screens</dt>
+                <dd>{config.displays.map((d) => d.replace("x", "\u00a0×\u00a0").replace("@", ", ")).join("; ")}</dd>
               </div>
             )}
             <div>
@@ -97,11 +129,46 @@ export default async function EssentialsConfigPage(props: Props) {
             </div>
             <div>
               <dt>Added</dt>
-              <dd>
-                {new Date(config.addedAt).toLocaleDateString("en", { dateStyle: "medium", timeZone: "UTC" })}
-              </dd>
+              <dd>{formatDate(config.addedAt)}</dd>
             </div>
           </dl>
+          {plugins.length > 0 && (
+            <section className="ec-section">
+              <h2>Plugins turned on</h2>
+              <ul className="ec-plugins">
+                {plugins.map((plugin) => (
+                  <li key={plugin} className="es-feature-chip">{plugin}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <section className="ec-section">
+            <h2>All settings</h2>
+            <div className="ec-groups">
+              {getSettings(config).map(({ section, settings }) => (
+                <details key={section}>
+                  <summary>
+                    {SECTIONS[section] ?? section}
+                    <span>{settings.length}</span>
+                    <span className="material-symbols-rounded" aria-hidden="true">expand_more</span>
+                  </summary>
+                  <dl>
+                    {settings.map((setting) => (
+                      <div key={setting.key}>
+                        <dt>{setting.label}</dt>
+                        <dd>
+                          {setting.color && <i style={{ background: setting.color }} />}
+                          {setting.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </details>
+              ))}
+            </div>
+          </section>
+
           <a href={reportUrl} target="_blank" rel="noopener noreferrer" className="ec-report">
             Report this config
           </a>

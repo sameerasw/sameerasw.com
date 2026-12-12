@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import ConfigPreview from "@/components/essentials/configs/ConfigPreview";
-import { FEATURES } from "@/lib/essentialsFeatures";
+import { FEATURES, deviceName, formatDate } from "@/lib/essentialsFeatures";
 import type { EssentialsConfig } from "@/lib/essentialsConfigs";
 
 export default function ConfigGallery({ configs }: { configs: EssentialsConfig[] }) {
@@ -35,7 +35,10 @@ export default function ConfigGallery({ configs }: { configs: EssentialsConfig[]
                 <h2>{config.title}</h2>
                 <p>{config.description}</p>
                 <span className="ec-card-meta">
-                  {FEATURES[config.feature].label} · {config.author.login}
+                  {[FEATURES[config.feature].label, deviceName(config.device), config.author.login].filter(Boolean).join(" · ")}
+                  <span>
+                    {formatDate(config.addedAt)} · {config.settings} settings
+                  </span>
                 </span>
               </div>
             </Link>

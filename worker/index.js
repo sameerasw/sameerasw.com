@@ -1,5 +1,6 @@
 import handleTrial from "./trial.js";
 import handleAssetLinks from "./assetlinks.js";
+import withConfigPreview from "./configPreview.js";
 
 const DATA_FILES = {
   "/unsplash-today.json": "unsplash-today.json",
@@ -28,7 +29,8 @@ export default {
     }
 
     if (url.pathname.startsWith("/essentials/open/")) {
-      return env.ASSETS.fetch(new Request(new URL("/essentials/open", url), request));
+      const page = await env.ASSETS.fetch(new Request(new URL("/essentials/open", url), request));
+      return withConfigPreview(page, url, env);
     }
 
     const key = DATA_FILES[url.pathname.replace(/\/$/, "")];

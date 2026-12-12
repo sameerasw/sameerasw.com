@@ -1,5 +1,5 @@
 export const CONFIG_REPO_URL = "https://github.com/sameerasw/essentials-configs";
-export const SHARE_CONFIG_URL = `${CONFIG_REPO_URL}/issues/new?template=submit-config.yml`;
+export const SHARE_CONFIG_URL = `${CONFIG_REPO_URL}#share-yours`;
 
 export const FEATURES: Record<string, { label: string; icon: string }> = {
   Island: { label: "Island", icon: "toast" },
@@ -19,3 +19,15 @@ export const SECTIONS: Record<string, string> = {
   clock_battery: "Clock and battery",
   hiding: "Hiding",
 };
+
+type Device = { brand?: string; model?: string } | null;
+
+export function deviceName(device: Device) {
+  if (!device?.model) return device?.brand ?? "";
+  return device.brand && !device.model.startsWith(device.brand) ? `${device.brand} ${device.model}` : device.model;
+}
+
+export const formatDate = (date: string) =>
+  new Date(date).toLocaleDateString("en", { dateStyle: "medium", timeZone: "UTC" });
+
+export const CARD_SIZE = { width: 1200, height: 630 };
