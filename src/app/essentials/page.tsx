@@ -184,11 +184,23 @@ export default async function Essentials() {
           <ScreenshotsCarousel />
         </section>
 
-        {/* ── RETURN HOME ── */}
+        {/* ── CONFIGS AND RETURN HOME ── */}
         <section
           className="es-wrap es-observe"
           style={{ paddingBottom: "2rem" }}
         >
+          <Link href="/essentials/configs" className="es-back-card">
+            <span className="material-symbols-rounded es-back-arrow">palette</span>
+            <div className="es-back-content">
+              <span className="es-back-title">Community configs</span>
+              <span className="es-back-subtitle">
+                Island, Duo and status bar setups you can import
+              </span>
+            </div>
+            <span className="material-symbols-rounded es-back-arrow">
+              arrow_forward
+            </span>
+          </Link>
           <a href="/" className="es-back-card">
             <img
               src="/assets/img/logo-mini.png"

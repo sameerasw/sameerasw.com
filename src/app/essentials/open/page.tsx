@@ -4,21 +4,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import EssentialsClient from "@/components/essentials/EssentialsClient";
 import EssentialsSplash from "@/components/essentials/EssentialsSplash";
-
-const PACKAGE = "com.sameerasw.essentials";
-const RELEASES_URL = "https://github.com/sameerasw/essentials/releases/latest";
-const PREFIX = "/essentials/open";
-
-function appLink(pathname: string, isAndroid: boolean) {
-  const rest = pathname.startsWith(PREFIX) ? pathname.slice(PREFIX.length) : "";
-  const path = `open${rest.replace(/\/+$/, "")}`;
-  if (!isAndroid) return `essentials://${path}`;
-  const fallback = encodeURIComponent(RELEASES_URL);
-  return `intent://${path}#Intent;scheme=essentials;package=${PACKAGE};S.browser_fallback_url=${fallback};end`;
-}
+import { OPEN_PREFIX, RELEASES_URL, appLink } from "@/lib/essentialsLink";
 
 function destination(pathname: string) {
-  const rest = pathname.startsWith(PREFIX) ? pathname.slice(PREFIX.length) : "";
+  const rest = pathname.startsWith(OPEN_PREFIX) ? pathname.slice(OPEN_PREFIX.length) : "";
   const parts = rest.split("/").filter(Boolean).map((p) => {
     try {
       return decodeURIComponent(p);

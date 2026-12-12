@@ -47,3 +47,6 @@ node_modules=
 # Local Netlify folder
 .netlify
 /.wrangler/
+
+# Fetched from sameerasw/essentials-configs at build time
+/public/essentials/configs/
