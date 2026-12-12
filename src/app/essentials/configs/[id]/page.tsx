@@ -144,24 +144,29 @@ export default async function EssentialsConfigPage(props: Props) {
           <section className="ec-section">
             <h2>All settings</h2>
             <div className="ec-groups">
-              {getSettings(config).map(({ section, settings }) => (
+              {getSettings(config).map(({ section, count, screens }) => (
                 <details key={section}>
                   <summary>
                     {SECTIONS[section] ?? section}
-                    <span>{settings.length}</span>
+                    <span>{count}</span>
                     <span className="material-symbols-rounded" aria-hidden="true">expand_more</span>
                   </summary>
-                  <dl>
-                    {settings.map((setting) => (
-                      <div key={setting.key}>
-                        <dt>{setting.label}</dt>
-                        <dd>
-                          {setting.color && <i style={{ background: setting.color }} />}
-                          {setting.value}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
+                  {screens.map(({ screen, settings }) => (
+                    <div key={screen}>
+                      {screen && <h3>{screen}</h3>}
+                      <dl>
+                        {settings.map((setting) => (
+                          <div key={setting.key}>
+                            <dt>{setting.label}</dt>
+                            <dd>
+                              {setting.color && <i style={{ background: setting.color }} />}
+                              {setting.value}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
+                  ))}
                 </details>
               ))}
             </div>

@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { deviceName } from "@/lib/essentialsFeatures";
 
 export const CONFIG_DATA = path.join(process.cwd(), "public/essentials/configs/data");
 
@@ -61,7 +62,14 @@ function words(text: string) {
 }
 
 const label = (key: string) =>
-  words(key.replace(/^(island|duo|icon)_/, "").replace(/(?<!color)_enabled$|_(visible|v2)$/, "").replace(/_(ms|dp)$/, ""));
+  words(
+    key
+      .replace(/_offset_x$/, "_horizontal_offset")
+      .replace(/_offset_y$/, "_vertical_offset")
+      .replace(/^(island|duo|icon)_/, "")
+      .replace(/(?<!color)_enabled$|_(visible|v2)$/, "")
+      .replace(/_(ms|dp)$/, ""),
+  );
 
 function display(key: string, value: unknown) {
   if (typeof value === "boolean") return value ? "On" : "Off";
@@ -80,26 +88,42 @@ function display(key: string, value: unknown) {
 }
 
 /** Every setting in a config, grouped by section. */
-export function getSettings({ id, sections }: EssentialsConfig) {
+export function getSettings({ id, sections, device }: EssentialsConfig) {
+  const ownScreen = device?.screen && `${device.screen.replace("x", " × ")} screen`;
+  const isOwn = (screen: string) => Boolean(ownScreen && screen.startsWith(ownScreen));
   const { data } = readJson(`${id}.json`) as { data: Record<string, { value: unknown }> };
   const sectionOf: Record<string, string> = readJson("sections.json");
   const settings = Object.entries(data)
     .map(([key, { value }]) => {
       const [name, screen, orientation] = key.split("@");
-      const place = [screen?.replace("x", " × "), orientation].filter(Boolean).join(", ");
+      const size = screen === "default" ? "Other screens" : screen && `${screen.replace("x", " × ")} screen`;
       const text = display(name, value);
       return {
         section: screen ? "device" : sectionOf[name],
         key,
-        label: label(name) + (place && ` (${place})`),
+        label: label(name),
+        screen: [size, orientation].filter(Boolean).join(", "),
         value: text || "None",
         ...(/^#[0-9a-f]{6,8}$/i.test(text) && { color: text }),
       };
     })
     .sort((a, b) => a.label.localeCompare(b.label));
   return sections
-    .map((section) => ({ section, settings: settings.filter((s) => s.section === section) as ConfigSetting[] }))
-    .filter((group) => group.settings.length > 0);
+    .map((section) => {
+      const inSection = settings.filter((s) => s.section === section);
+      const screens = [...new Set(inSection.map((s) => s.screen))].sort(
+        (a, b) => Number(isOwn(b)) - Number(isOwn(a)) || a.localeCompare(b),
+      );
+      return {
+        section,
+        count: inSection.length,
+        screens: screens.map((screen) => ({
+          screen: [isOwn(screen) && deviceName(device), screen].filter(Boolean).join(", "),
+          settings: inSection.filter((s) => s.screen === screen) as ConfigSetting[],
+        })),
+      };
+    })
+    .filter((group) => group.count > 0);
 }
 
 /** The Island plugins a config turns on. */
