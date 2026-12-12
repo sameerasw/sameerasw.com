@@ -11,6 +11,8 @@ export default function ConfigGallery({ configs }: { configs: EssentialsConfig[]
   const available = Object.keys(FEATURES).filter((f) => configs.some((c) => c.feature === f));
   const shown = feature ? configs.filter((c) => c.feature === feature) : configs;
 
+  if (!configs.length) return <p className="ec-empty">No configs yet. Share yours to be the first.</p>;
+
   return (
     <>
       <div className="ec-filters" role="group" aria-label="Filter by feature">

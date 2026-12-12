@@ -92,7 +92,6 @@ export default async function fetchConfigs() {
         return readEntry(root, id);
       }),
     );
-    if (!entries.length) throw new Error("The config repository is empty");
 
     const featuredFile = path.join(tmp, "featured.json");
     const featured: unknown = fs.existsSync(featuredFile)

@@ -4,16 +4,14 @@ import ConfigPreview from "@/components/essentials/configs/ConfigPreview";
 import ConfigShell from "@/components/essentials/configs/ConfigShell";
 import FeaturedBadge from "@/components/essentials/configs/FeaturedBadge";
 import ImportButton from "@/components/essentials/configs/ImportButton";
-import { getConfigs, getPlugins, getSettings } from "@/lib/essentialsConfigs";
+import { getConfigParams, getConfigs, getPlugins, getSettings } from "@/lib/essentialsConfigs";
 import { CARD_SIZE, CONFIG_REPO_URL, FEATURES, SECTIONS, deviceName, formatDate } from "@/lib/essentialsFeatures";
 
 type Props = { params: Promise<{ id: string }> };
 
 export const dynamicParams = false;
 
-export function generateStaticParams() {
-  return getConfigs().map(({ id }) => ({ id }));
-}
+export const generateStaticParams = getConfigParams;
 
 async function findConfig({ params }: Props) {
   const { id } = await params;

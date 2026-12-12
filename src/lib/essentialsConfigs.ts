@@ -27,6 +27,12 @@ export function getConfigs(): EssentialsConfig[] {
   return readJson("index.json").configs;
 }
 
+// A static export needs at least one page, so an empty gallery gets one that isn't found
+export function getConfigParams() {
+  const params = getConfigs().map(({ id }) => ({ id }));
+  return params.length ? params : [{ id: "none" }];
+}
+
 const WORDS: Record<string, string> = {
   dnd: "DND",
   dmb: "DMB",

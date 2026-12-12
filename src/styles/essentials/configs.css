@@ -53,6 +53,15 @@
   font-size: 1.1rem;
 }
 
+.ec-main .ec-empty {
+  margin: 2.5rem 0 0;
+  padding: 4rem 1.5rem;
+  border-radius: 28px;
+  background: var(--es-card-bg);
+  color: var(--es-text-soft);
+  text-align: center;
+}
+
 .ec-filters {
   display: flex;
   flex-wrap: wrap;
