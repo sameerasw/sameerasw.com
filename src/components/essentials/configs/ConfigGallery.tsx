@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import ConfigPreview from "@/components/essentials/configs/ConfigPreview";
 import { FEATURES, deviceName, formatDate } from "@/lib/essentialsFeatures";
 import type { EssentialsConfig } from "@/lib/essentialsConfigs";
 
 export default function ConfigGallery({ configs }: { configs: EssentialsConfig[] }) {
   const [feature, setFeature] = useState<string | null>(null);
+  const [ready, setReady] = useState(false);
   const available = Object.keys(FEATURES).filter((f) => f === feature || configs.some((c) => c.feature === f));
   const shown = feature ? configs.filter((c) => c.feature === feature) : configs;
 
@@ -15,6 +16,7 @@ export default function ConfigGallery({ configs }: { configs: EssentialsConfig[]
     const wanted = new URLSearchParams(window.location.search).get("feature");
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (wanted && Object.hasOwn(FEATURES, wanted)) setFeature(wanted);
+    setReady(true);
   }, []);
 
   const select = (next: string | null) => {
@@ -43,9 +45,9 @@ export default function ConfigGallery({ configs }: { configs: EssentialsConfig[]
       {!shown.length && feature && (
         <p className="ec-empty">No {FEATURES[feature].label} configs yet. Share yours to be the first.</p>
       )}
-      <ul className="ec-grid">
-        {shown.map((config) => (
-          <li key={config.id}>
+      <ul key={feature ?? "all"} className={`ec-grid${ready ? " is-ready" : ""}`}>
+        {shown.map((config, index) => (
+          <li key={config.id} style={{ "--i": Math.min(index, 11) } as CSSProperties}>
             <Link href={`/essentials/configs/${config.id}`} className="ec-card">
               <ConfigPreview config={config} />
               <div className="ec-card-body">

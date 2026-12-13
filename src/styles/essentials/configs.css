@@ -93,6 +93,26 @@
 .ec-grid li {
   display: flex;
   margin: 0;
+  opacity: 0;
+  animation: ec-card-late 0.3s 4s forwards;
+}
+
+.ec-grid.is-ready li {
+  animation: ec-card-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 60ms) both;
+  opacity: 1;
+}
+
+@keyframes ec-card-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+@keyframes ec-card-late {
+  to {
+    opacity: 1;
+  }
 }
 
 .ec-card {
@@ -137,6 +157,29 @@
   height: 100%;
   object-fit: cover;
   object-position: top;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.ec-preview.is-loaded img {
+  opacity: 1;
+}
+
+.ec-preview:has(img):not(.is-loaded)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, light-dark(#fff8, #fff1) 50%, transparent 70%);
+  animation: ec-shimmer 1.2s linear infinite;
+}
+
+@keyframes ec-shimmer {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 100% 0;
+  }
 }
 
 .ec-preview-wide {
@@ -656,7 +699,24 @@
   }
 }
 
+@media (scripting: none) {
+  .ec-grid li,
+  .ec-preview img {
+    opacity: 1;
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .ec-grid.is-ready li,
+  .ec-preview::after {
+    animation: none !important;
+  }
+
+  .ec-preview img {
+    transition: none;
+  }
+
   .ec-island,
   .ec-island-row,
   .ec-island-result {
