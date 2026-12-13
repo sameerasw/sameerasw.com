@@ -11,16 +11,16 @@ link: "https://github.com/sameerasw/essentials/releases/tag/v22.1"
 
 - Deep links and url handling (Now you can copy link to features and navigate to there from the link)
    - Ex: [Check for pre-releases](https://sameerasw.com/essentials/open/settings/pre_releases)
-- Live updates (new feature)
+- [Live updates](https://sameerasw.com/essentials/open/live-updates) (new feature)
 - Depth wallpaper with ML Kit (In live wallpaper feature)
 - Gif and avif in live wallpaper
 - Live wallpaper vibrant color, auto position and animations
 - Play services availability check
 
 ### Island
-- Island extension plugin
+- [Island extension plugin](https://sameerasw.com/essentials/open/island-placement/island_attachments)
 - Synced for lyrics support : credits to @isaacsa51
-- Fix island liquid effect
+- [Fix island liquid effect](https://sameerasw.com/essentials/open/island-interactions/island_dismissible)
 - Dismiss island and swap with duo gesture
 - Island collapse animation improvements
 - Island balancing improvements
@@ -29,7 +29,7 @@ link: "https://github.com/sameerasw/essentials/releases/tag/v22.1"
 - Island brightness with shizuku
 - Fix island media attachment corner radius
 - Fix DND not returning hidden island notifications
-- Seconds in brief clock
+- [Seconds in brief clock](https://sameerasw.com/essentials/open/island/island_brief_enabled)
 - Open samsung clock from island
 - Hide eq in island while still
 - Hide island navigation inside the app and more
@@ -37,12 +37,12 @@ link: "https://github.com/sameerasw/essentials/releases/tag/v22.1"
 - Include silent notifications in island carousel if enabled
 - Keep media expanded setting
 - Animate island player bg
-- Device lock state in island
+- [Device lock state in island](https://sameerasw.com/essentials/open/island/island_show_device_state)
 - When to show in island setting for lock screen
 - Fix island not allowing to clear all notifications without secondary bubble
 - Network, Sound and modes in island brief
 - Max calendar events in brief
-- Island peek width limit control
+- [Island peek width limit control](https://sameerasw.com/essentials/open/island-placement/island_peek_width)
 
 ### Duo
 - Hide duo time on launcher
@@ -51,11 +51,11 @@ link: "https://github.com/sameerasw/essentials/releases/tag/v22.1"
 - Foldable improvements for duo
 - Fix duo animation aborting
 - Continuous Duo charging animation option
-- Duo outline stroke
+- [Duo outline stroke](https://sameerasw.com/essentials/open/duo/duo_outline)
 
 ### More
 - Nuke Shevery SDK and go back to trusty Shizuku SDK
-- Face illumination pill position controls
+- [Face illumination pill position controls](https://sameerasw.com/essentials/open/face-unlock-brightness/face_unlock_button_position)
 - Fix overlays hiding with chat and app bubbles
 - Fix status glance not updating dynamic colors
 - Button remap secondary action when media not playing
