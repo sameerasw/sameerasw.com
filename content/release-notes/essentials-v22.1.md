@@ -20,8 +20,8 @@ link: "https://github.com/sameerasw/essentials/releases/tag/v22.1"
 ### Island
 - [Island extension plugin](https://sameerasw.com/essentials/open/island-placement/island_attachments)
 - Synced for lyrics support : credits to @isaacsa51
-- [Fix island liquid effect](https://sameerasw.com/essentials/open/island-interactions/island_dismissible)
-- Dismiss island and swap with duo gesture
+- Fix island liquid effect
+- [Dismiss island and swap with duo gesture](https://sameerasw.com/essentials/open/island-interactions/island_dismissible)
 - Island collapse animation improvements
 - Island balancing improvements
 - Island media output switcher in player
