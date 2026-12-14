@@ -2,29 +2,29 @@
   "essentials": {
     "id": "essentials",
     "repo": "sameerasw/essentials",
-    "stars": 4210,
-    "downloads": 802582,
-    "latestVersion": "v22.1-beta.3",
-    "latestReleaseAt": "2026-12-12T07:33:46Z",
-    "updatedAt": "2026-12-13T05:01:08.302Z"
+    "stars": 4233,
+    "downloads": 813586,
+    "latestVersion": "v23.0-beta.1",
+    "latestReleaseAt": "2026-12-13T16:15:51Z",
+    "updatedAt": "2026-12-14T05:01:11.080Z"
   },
   "airsync-mac": {
     "id": "airsync-mac",
     "repo": "sameerasw/airsync-mac",
-    "stars": 921,
-    "downloads": 20331,
+    "stars": 922,
+    "downloads": 20380,
     "latestVersion": "v4.2.0",
     "latestReleaseAt": "2026-11-10T03:54:55Z",
-    "updatedAt": "2026-12-13T05:01:08.988Z"
+    "updatedAt": "2026-12-14T05:01:11.916Z"
   },
   "medrop": {
     "id": "medrop",
     "repo": "sameerasw/MeDrop",
     "stars": 56,
-    "downloads": 665,
+    "downloads": 666,
     "latestVersion": "v1.0-beta2",
     "latestReleaseAt": "2026-09-01T17:08:55Z",
-    "updatedAt": "2026-12-13T05:01:09.475Z"
+    "updatedAt": "2026-12-14T05:01:12.512Z"
   },
   "my-internet": {
     "id": "my-internet",
@@ -33,16 +33,16 @@
     "downloads": 0,
     "latestVersion": "pre-release-07a1ecb932cefb23e49dc4959a55fbe15e7b038f",
     "latestReleaseAt": "2025-07-05T09:47:48Z",
-    "updatedAt": "2026-12-13T05:01:10.670Z"
+    "updatedAt": "2026-12-14T05:01:13.824Z"
   },
   "folder-icons": {
     "id": "folder-icons",
     "repo": "sameerasw/folder-icons",
-    "stars": 912,
-    "downloads": 21598,
+    "stars": 913,
+    "downloads": 21602,
     "latestVersion": "v3.1",
     "latestReleaseAt": "2023-09-10T08:57:26Z",
-    "updatedAt": "2026-12-13T05:01:11.286Z"
+    "updatedAt": "2026-12-14T05:01:14.420Z"
   },
   "zeninternet": {
     "id": "zeninternet",
@@ -51,16 +51,16 @@
     "downloads": 0,
     "latestVersion": "2.2.0",
     "latestReleaseAt": "2025-05-08T20:29:25Z",
-    "updatedAt": "2026-12-13T05:01:11.955Z"
+    "updatedAt": "2026-12-14T05:01:15.029Z"
   },
   "canvas": {
     "id": "canvas",
     "repo": "sameerasw/Canvas",
     "stars": 102,
-    "downloads": 1229,
+    "downloads": 1230,
     "latestVersion": "v2.0",
     "latestReleaseAt": "2026-02-10T03:29:13Z",
-    "updatedAt": "2026-12-13T05:01:12.993Z"
+    "updatedAt": "2026-12-14T05:01:16.160Z"
   },
   "tasks": {
     "id": "tasks",
@@ -69,16 +69,16 @@
     "downloads": 330,
     "latestVersion": "v3.0.0",
     "latestReleaseAt": "2026-03-10T05:55:56Z",
-    "updatedAt": "2026-12-13T05:01:13.624Z"
+    "updatedAt": "2026-12-14T05:01:16.799Z"
   },
   "Browser": {
     "id": "Browser",
     "repo": "sameerasw/Browser",
     "stars": 137,
-    "downloads": 614,
+    "downloads": 615,
     "latestVersion": "v1.0.0-BETA-02",
     "latestReleaseAt": "2025-10-09T17:41:27Z",
-    "updatedAt": "2026-12-13T05:01:14.144Z"
+    "updatedAt": "2026-12-14T05:01:17.379Z"
   },
   "daily": {
     "id": "daily",
@@ -87,7 +87,7 @@
     "downloads": 51,
     "latestVersion": "v1.0",
     "latestReleaseAt": "2026-07-09T17:55:51Z",
-    "updatedAt": "2026-12-13T05:01:12.461Z"
+    "updatedAt": "2026-12-14T05:01:15.596Z"
   },
   "watchfaces": {
     "id": "watchfaces",
@@ -96,7 +96,7 @@
     "downloads": 262,
     "latestVersion": "v1.0",
     "latestReleaseAt": "2026-02-11T14:56:56Z",
-    "updatedAt": "2026-12-13T05:01:14.629Z"
+    "updatedAt": "2026-12-14T05:01:17.933Z"
   },
   "macro": {
     "id": "macro",
@@ -105,15 +105,15 @@
     "downloads": 0,
     "latestVersion": "",
     "latestReleaseAt": "2026-07-17T09:45:46Z",
-    "updatedAt": "2026-12-13T05:01:14.991Z"
+    "updatedAt": "2026-12-14T05:01:18.453Z"
   },
   "overcast": {
     "id": "overcast",
     "repo": "sameerasw/Overcast",
-    "stars": 144,
-    "downloads": 8558,
+    "stars": 145,
+    "downloads": 8593,
     "latestVersion": "v2.1",
     "latestReleaseAt": "2026-12-08T14:39:02Z",
-    "updatedAt": "2026-12-13T05:01:09.993Z"
+    "updatedAt": "2026-12-14T05:01:13.146Z"
   }
 }
