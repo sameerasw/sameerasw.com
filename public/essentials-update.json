@@ -3,9 +3,9 @@
     "changelog": "https://github.com/sameerasw/essentials/releases/tag/v22.1",
     "apk_url": "https://github.com/sameerasw/essentials/releases/download/v22.1/app-release.apk",
     "wear": {
-        "latest_version": "10.0-beta.1",
-        "changelog": "https://github.com/sameerasw/essentials-wear/releases/tag/v10.0-beta.1",
-        "apk_url": "https://github.com/sameerasw/essentials-wear/releases/download/v10.0-beta.1/app-release.apk",
-        "sha256": "4bf5f7aab35975136bdf6ded5c0c1f563ec71a895826543838c7f87364c9d68f"
+        "latest_version": "10.0-beta.2",
+        "changelog": "https://github.com/sameerasw/essentials-wear/releases/tag/v10.0-beta.2",
+        "apk_url": "https://github.com/sameerasw/essentials-wear/releases/download/v10.0-beta.2/app-release.apk",
+        "sha256": "20679456e40097a1c16ae2eca770c44883c0e81e89b0af51044b5133eebbfbfd"
     }
 }
