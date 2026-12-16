@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useRef, Suspense } from "react";
 import Navbar from "@/components/Navbar";
-import LastFmWidget from "@/components/LastFmWidget";
+import ListenBrainzWidget from "@/components/ListenBrainzWidget";
 import SocialsChips from "@/components/SocialsChips";
 import { GitHubCalendar } from "react-github-calendar";
 import GitHubChips from "@/components/GitHubChips";
@@ -13,7 +13,7 @@ import PhotographyCarousel, { PhotoItem } from "@/components/PhotographyCarousel
 import "@/styles/index/photos-switcher.css";
 import "@/styles/index/highlights.css";
 import "@/styles/index/form.css";
-import "@/styles/index/lastfm.css";
+import "@/styles/index/listenbrainz.css";
 import "@/styles/index/github-stats.css";
 
 interface Activity {
@@ -407,7 +407,7 @@ export default function HomeClient({
                 )}
               </div>
               <GitHubChips />
-              <LastFmWidget />
+              <ListenBrainzWidget />
             </div>
           </div>
         </section>

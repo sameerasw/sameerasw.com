@@ -1,0 +1,370 @@
+"use client";
+
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+
+const LB_USER = "sameerasw.com";
+const API = "https://api.listenbrainz.org/1";
+const POLL_MS = 30_000;
+
+type Tab = "now" | "recent" | "top";
+type Range = "week" | "month" | "all_time";
+
+interface Track {
+  key: string;
+  name: string;
+  artist: string;
+  album?: string;
+  art?: string;
+  listenedAt?: number;
+}
+
+interface TopItem {
+  name: string;
+  sub?: string;
+  count: number;
+}
+
+interface Stats {
+  total?: number;
+  artists: TopItem[];
+  tracks: TopItem[];
+}
+
+const RANGES: { id: Range; label: string }[] = [
+  { id: "week", label: "Week" },
+  { id: "month", label: "Month" },
+  { id: "all_time", label: "All time" },
+];
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+function parseListen(l: any): Track {
+  const m = l.track_metadata ?? {};
+  const info = m.additional_info ?? {};
+  const map = m.mbid_mapping ?? {};
+  const caaRelease = map.caa_release_mbid ?? info.release_mbid ?? info.lastfm_release_mbid;
+  const art =
+    map.caa_id && map.caa_release_mbid
+      ? `https://archive.org/download/mbid-${map.caa_release_mbid}/mbid-${map.caa_release_mbid}-${map.caa_id}_thumb250.jpg`
+      : caaRelease
+        ? `https://coverartarchive.org/release/${caaRelease}/front-250`
+        : undefined;
+  return {
+    key: `${l.listened_at ?? "now"}-${m.track_name}`,
+    name: m.track_name,
+    artist: m.artist_name,
+    album: m.release_name,
+    art,
+    listenedAt: l.listened_at,
+  };
+}
+
+const trackId = (t: Track) => `${t.artist}|${t.name}`.toLowerCase();
+
+async function getJson(path: string) {
+  const res = await fetch(`${API}${path}`);
+  if (res.status === 204 || !res.ok) return null;
+  return (await res.json())?.payload ?? null;
+}
+
+function timeAgo(ts?: number) {
+  if (!ts) return "";
+  const s = Math.max(0, Math.floor(Date.now() / 1000 - ts));
+  if (s < 60) return "just now";
+  if (s < 3600) return `${Math.floor(s / 60)}m ago`;
+  if (s < 86400) return `${Math.floor(s / 3600)}h ago`;
+  return `${Math.floor(s / 86400)}d ago`;
+}
+
+function Art({ src, size }: { src?: string; size: number }) {
+  const [failed, setFailed] = useState(false);
+  const style = { width: size, height: size };
+  if (!src || failed) {
+    return (
+      <div className="lb-art lb-art-empty" style={style}>
+        <span className="material-symbols-rounded">music_note</span>
+      </div>
+    );
+  }
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      className="lb-art"
+      style={style}
+      src={src}
+      alt=""
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
+export default function ListenBrainzWidget() {
+  const [tab, setTab] = useState<Tab>("now");
+  const [range, setRange] = useState<Range>("week");
+  const [playing, setPlaying] = useState<Track | null>(null);
+  const [recent, setRecent] = useState<Track[]>([]);
+  const [stats, setStats] = useState<Record<Range, Stats | null>>({
+    week: null,
+    month: null,
+    all_time: null,
+  });
+  const [ready, setReady] = useState(false);
+  const [bodyHeight, setBodyHeight] = useState<number | undefined>();
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const [indicator, setIndicator] = useState<{ x: number; w: number } | null>(null);
+
+  useLayoutEffect(() => {
+    const wrap = tabsRef.current;
+    if (!wrap) return;
+    const measure = () => {
+      const el = wrap.querySelector<HTMLElement>("button.active");
+      if (el) setIndicator({ x: el.offsetLeft, w: el.offsetWidth });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(wrap);
+    document.fonts?.ready.then(measure);
+    return () => ro.disconnect();
+  }, [tab]);
+
+  useLayoutEffect(() => {
+    const el = bodyRef.current;
+    if (!el) return;
+    setBodyHeight(el.offsetHeight);
+    const ro = new ResizeObserver(() => setBodyHeight(el.offsetHeight));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const refresh = useCallback(async () => {
+    try {
+      const [now, listens] = await Promise.all([
+        getJson(`/user/${LB_USER}/playing-now`),
+        getJson(`/user/${LB_USER}/listens?count=40`),
+      ]);
+      const parsed: Track[] = (listens?.listens ?? []).map(parseListen);
+      const artByTrack = new Map<string, string>();
+      for (const t of parsed) {
+        if (t.art && !artByTrack.has(trackId(t))) artByTrack.set(trackId(t), t.art);
+      }
+      const withArt = (t: Track): Track => ({ ...t, art: t.art ?? artByTrack.get(trackId(t)) });
+      const nowListen = now?.listens?.[0];
+      setPlaying(nowListen ? withArt(parseListen(nowListen)) : null);
+      setRecent(
+        parsed
+          .map(withArt)
+          .filter((t, i, arr) => i === 0 || trackId(t) !== trackId(arr[i - 1]))
+          .slice(0, 8),
+      );
+    } catch (err) {
+      console.error("ListenBrainz fetch error", err);
+    } finally {
+      setReady(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    const first = setTimeout(refresh, 1500);
+    const poll = setInterval(refresh, POLL_MS);
+    return () => {
+      clearTimeout(first);
+      clearInterval(poll);
+    };
+  }, [refresh]);
+
+  useEffect(() => {
+    if (tab !== "top" || stats[range]) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const [artists, tracks, count] = await Promise.all([
+          getJson(`/stats/user/${LB_USER}/artists?range=${range}&count=5`),
+          getJson(`/stats/user/${LB_USER}/recordings?range=${range}&count=5`),
+          getJson(`/user/${LB_USER}/listen-count`),
+        ]);
+        if (cancelled) return;
+        setStats((s) => ({
+          ...s,
+          [range]: {
+            total: count?.count,
+            artists: (artists?.artists ?? []).map((a: any) => ({
+              name: a.artist_name,
+              count: a.listen_count,
+            })),
+            tracks: (tracks?.recordings ?? []).map((t: any) => ({
+              name: t.track_name,
+              sub: t.artist_name,
+              count: t.listen_count,
+            })),
+          },
+        }));
+      } catch (err) {
+        console.error("ListenBrainz stats error", err);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [tab, range, stats]);
+
+  const current = playing ?? recent[0] ?? null;
+  const isLive = !!playing;
+  const topStats = stats[range];
+
+  const renderTop = (title: string, items: TopItem[]) => {
+    const max = Math.max(1, ...items.map((i) => i.count));
+    return (
+      <div className="lb-top-block">
+        <h4>{title}</h4>
+        {items.length === 0 && <p className="lb-empty">No data yet</p>}
+        {items.map((item, i) => (
+          <div className="lb-top-row" key={`${item.name}-${i}`}>
+            <div
+              className="lb-top-fill"
+              style={{ width: `${(item.count / max) * 100}%` }}
+            />
+            <span className="lb-top-rank">{i + 1}</span>
+            <span className="lb-top-name">
+              {item.name}
+              {item.sub && <em> · {item.sub}</em>}
+            </span>
+            <span className="lb-top-count">{item.count}</span>
+          </div>
+        ))}
+      </div>
+    );
+  };
+
+  return (
+    <div
+      id="listenbrainz"
+      className="item"
+      data-collapsible={tab === "now"}
+    >
+      <div id="lb-card" className={ready ? "show" : ""}>
+        <div className="lb-head">
+          <div className="lb-head-inner">
+            <div className="lb-head-row">
+                <div className="lb-tabs" role="tablist" ref={tabsRef}>
+                  {indicator && (
+                    <span
+                      className="lb-indicator"
+                      style={{ transform: `translateX(${indicator.x}px)`, width: indicator.w }}
+                    />
+                  )}
+                  {(
+                    [
+                      ["now", "Now", "graphic_eq"],
+                      ["recent", "Recent", "history"],
+                      ["top", "Top", "leaderboard"],
+                    ] as const
+                  ).map(([id, label, icon]) => (
+                    <button
+                      key={id}
+                      role="tab"
+                      aria-selected={tab === id}
+                      className={tab === id ? "active" : ""}
+                      onClick={() => setTab(id)}
+                    >
+                      <span className="material-symbols-rounded">{icon}</span>
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <a
+                  className="lb-link"
+                  href={`https://listenbrainz.org/user/${LB_USER}/`}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Open ListenBrainz profile"
+                >
+                  <span className="material-symbols-rounded">open_in_new</span>
+                </a>
+            </div>
+          </div>
+        </div>
+
+        <div
+          className="lb-body"
+          style={bodyHeight != null ? { height: bodyHeight } : undefined}
+        >
+          <div className="lb-body-inner" ref={bodyRef}>
+<div className="lb-panel" key={tab}>
+        {tab === "now" && (
+          <div className="lb-now">
+            {current ? (
+              <>
+                <Art src={current.art} size={120} />
+                <div className="lb-meta">
+                  <span className={`lb-status ${isLive ? "live" : ""}`}>
+                    {isLive ? (
+                      <span className="lb-bars">
+                        <i />
+                        <i />
+                        <i />
+                      </span>
+                    ) : null}
+                    {isLive ? "Listening now" : `Last played ${timeAgo(current.listenedAt)}`}
+                  </span>
+                  <strong title={current.name}>{current.name}</strong>
+                  <span title={current.artist}>{current.artist}</span>
+                  {current.album && <span className="lb-album">{current.album}</span>}
+                </div>
+              </>
+            ) : (
+              <p className="lb-empty">{ready ? "Nothing played yet" : "Loading…"}</p>
+            )}
+          </div>
+        )}
+
+        {tab === "recent" && (
+          <ul className="lb-recent">
+            {recent.length === 0 && <li className="lb-empty">No listens yet</li>}
+            {recent.slice(0, 6).map((t) => (
+              <li key={t.key}>
+                <Art src={t.art} size={48} />
+                <div className="lb-meta">
+                  <strong title={t.name}>{t.name}</strong>
+                  <span title={t.artist}>{t.artist}</span>
+                </div>
+                <time>{timeAgo(t.listenedAt)}</time>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {tab === "top" && (
+          <div className="lb-top">
+            <div className="lb-ranges">
+              {RANGES.map((r) => (
+                <button
+                  key={r.id}
+                  className={range === r.id ? "active" : ""}
+                  onClick={() => setRange(r.id)}
+                >
+                  {r.label}
+                </button>
+              ))}
+              {topStats?.total != null && (
+                <span className="lb-total">
+                  {topStats.total.toLocaleString()} listens
+                </span>
+              )}
+            </div>
+            {topStats ? (
+              <>
+                {renderTop("Artists", topStats.artists)}
+                {renderTop("Tracks", topStats.tracks)}
+              </>
+            ) : (
+              <p className="lb-empty">Loading…</p>
+            )}
+          </div>
+        )}
+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

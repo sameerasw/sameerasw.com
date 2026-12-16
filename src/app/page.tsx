@@ -7,7 +7,7 @@ import HomeClient from "@/components/HomeClient";
 import "@/styles/index/photos-switcher.css";
 import "@/styles/index/highlights.css";
 import "@/styles/index/form.css";
-import "@/styles/index/lastfm.css";
+import "@/styles/index/listenbrainz.css";
 import "@/styles/index/photography-carousel.css";
 
 export default async function Home() {
