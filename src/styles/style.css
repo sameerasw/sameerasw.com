@@ -439,13 +439,13 @@ section:not(#intro, #apps) {
 }
 
 #bg-image.show-image {
-  opacity: 0.5;
+  opacity: 0.15;
   transform: scale(1);
 }
 
 @media (prefers-color-scheme: dark) {
   #bg-image.show-image {
-    opacity: 0.5;
+    opacity: 0.22;
   }
 }
 
