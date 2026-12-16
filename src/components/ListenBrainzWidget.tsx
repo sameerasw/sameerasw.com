@@ -60,6 +60,49 @@ function parseListen(l: any): Track {
 
 const trackId = (t: Track) => `${t.artist}|${t.name}`.toLowerCase();
 
+function sampleAccent(src: string): Promise<{ light: string; dark: string } | null> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onerror = () => resolve(null);
+    img.onload = () => {
+      try {
+        const size = 32;
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = size;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        if (!ctx) return resolve(null);
+        ctx.drawImage(img, 0, 0, size, size);
+        const { data } = ctx.getImageData(0, 0, size, size);
+        const buckets = Array.from({ length: 12 }, () => ({ w: 0, h: 0, s: 0 }));
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i + 3] < 128) continue;
+          const r = data[i] / 255, g = data[i + 1] / 255, b = data[i + 2] / 255;
+          const max = Math.max(r, g, b), min = Math.min(r, g, b);
+          const l = (max + min) / 2, d = max - min;
+          if (d === 0) continue;
+          const sat = d / (1 - Math.abs(2 * l - 1));
+          let h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+          h = (h * 60 + 360) % 360;
+          const w = sat * (1 - Math.abs(2 * l - 1)) ** 2;
+          const bk = buckets[Math.floor(h / 30)];
+          bk.w += w;
+          bk.h += w * h;
+          bk.s += w * sat;
+        }
+        const best = buckets.reduce((a, c) => (c.w > a.w ? c : a));
+        if (best.w < 0.5) return resolve({ light: "hsl(0 0% 30%)", dark: "hsl(0 0% 78%)" });
+        const h = Math.round(best.h / best.w);
+        const sat = Math.round(Math.min(0.85, Math.max(0.5, best.s / best.w)) * 100);
+        resolve({ light: `hsl(${h} ${sat}% 30%)`, dark: `hsl(${h} ${sat}% 68%)` });
+      } catch {
+        resolve(null);
+      }
+    };
+    img.src = src;
+  });
+}
+
 const itunesArt = new Map<string, Promise<string | null>>();
 
 function lookupArt(t: Track): Promise<string | null> {
@@ -85,10 +128,15 @@ function lookupArt(t: Track): Promise<string | null> {
   return hit;
 }
 
-async function getJson(path: string) {
-  const res = await fetch(`${API}${path}`);
-  if (res.status === 204 || !res.ok) return null;
-  return (await res.json())?.payload ?? null;
+async function getJson(path: string): Promise<any | null | undefined> {
+  try {
+    const res = await fetch(`${API}${path}`);
+    if (res.status === 204) return null;
+    if (!res.ok) return undefined;
+    return (await res.json())?.payload ?? null;
+  } catch {
+    return undefined;
+  }
 }
 
 function timeAgo(ts?: number) {
@@ -133,6 +181,7 @@ export default function ListenBrainzWidget() {
     all_time: null,
   });
   const [ready, setReady] = useState(false);
+  const [sampled, setSampled] = useState<{ light: string; dark: string } | null>(null);
   const [fallbackArt, setFallbackArt] = useState<Record<string, string>>({});
   const [bodyHeight, setBodyHeight] = useState<number | undefined>();
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -168,6 +217,7 @@ export default function ListenBrainzWidget() {
         getJson(`/user/${LB_USER}/playing-now`),
         getJson(`/user/${LB_USER}/listens?count=40`),
       ]);
+      if (now === undefined || listens === undefined) return;
       const parsed: Track[] = (listens?.listens ?? []).map(parseListen);
       const artByTrack = new Map<string, string>();
       for (const t of parsed) {
@@ -208,7 +258,7 @@ export default function ListenBrainzWidget() {
           getJson(`/stats/user/${LB_USER}/recordings?range=${range}&count=5`),
           getJson(`/user/${LB_USER}/listen-count`),
         ]);
-        if (cancelled) return;
+        if (cancelled || artists === undefined || tracks === undefined) return;
         setStats((s) => ({
           ...s,
           [range]: {
@@ -249,6 +299,18 @@ export default function ListenBrainzWidget() {
   const current = playing ?? recent[0] ?? null;
   const isLive = !!playing;
   const glowArt = current ? artOf(current) : undefined;
+
+  useEffect(() => {
+    if (!glowArt) return;
+    let cancelled = false;
+    sampleAccent(glowArt).then((a) => {
+      if (!cancelled) setSampled(a);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [glowArt]);
+  const accent = glowArt ? sampled : null;
   const topStats = stats[range];
 
   const renderTop = (title: string, items: TopItem[]) => {
@@ -285,10 +347,16 @@ export default function ListenBrainzWidget() {
           : undefined
       }
     >
-      <div id="lb-card" className={ready ? "show" : ""}>
+      <div
+        id="lb-card"
+        className={ready ? "show" : ""}
+        style={
+          accent
+            ? ({ "--primary-color": `light-dark(${accent.light}, ${accent.dark})` } as React.CSSProperties)
+            : undefined
+        }
+      >
         <div className="lb-glow" key={glowArt ?? "accent"} aria-hidden>
-          <i style={glowArt ? { backgroundImage: `url(${glowArt})` } : undefined} />
-          <i style={glowArt ? { backgroundImage: `url(${glowArt})` } : undefined} />
         </div>
         <div className="lb-head">
           <div className="lb-head-inner">
