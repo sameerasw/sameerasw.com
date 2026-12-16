@@ -1,28 +1,28 @@
 {
-  "id": "VL_xWJZJlJY",
-  "url": "https://images.unsplash.com/photo-1686491969573-fc4db1f350e7?ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258NzQzfExxTzlrblU5ejJBfHx8fHwyfHwxNzk3MzEwODY2fA&ixlib=rb-4.1.0&w=2560&q=90",
-  "url_full": "https://images.unsplash.com/photo-1686491969573-fc4db1f350e7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258NzQzfExxTzlrblU5ejJBfHx8fHwyfHwxNzk3MzEwODY2fA&ixlib=rb-4.1.0&q=85",
+  "id": "3mdHgIGJdrM",
+  "url": "https://images.unsplash.com/photo-1771450092348-5f33e2cc2963?ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258NTE1fExxTzlrblU5ejJBfHx8fHwyfHwxNzk3Mzk3MjYzfA&ixlib=rb-4.1.0&w=2560&q=90",
+  "url_full": "https://images.unsplash.com/photo-1771450092348-5f33e2cc2963?crop=entropy&cs=srgb&fm=jpg&ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258NTE1fExxTzlrblU5ejJBfHx8fHwyfHwxNzk3Mzk3MjYzfA&ixlib=rb-4.1.0&q=85",
   "author": {
-    "name": "Martin Martz",
-    "username": "martz90",
-    "link": "https://unsplash.com/@martz90?utm_source=Glance&utm_medium=referral"
+    "name": "Klaus Birner",
+    "username": "thebrowny",
+    "link": "https://unsplash.com/@thebrowny?utm_source=Glance&utm_medium=referral"
   },
-  "link": "https://unsplash.com/photos/a-black-background-with-a-red-stripe-on-it-VL_xWJZJlJY?utm_source=Glance&utm_medium=referral",
-  "updatedAt": "2026-12-15T05:01:06.855Z",
+  "link": "https://unsplash.com/photos/aerial-view-of-a-city-skyline-at-dusk-3mdHgIGJdrM?utm_source=Glance&utm_medium=referral",
+  "updatedAt": "2026-12-16T05:01:03.533Z",
   "themeColors": {
-    "light": "hsl(0, 65%, 38%)",
-    "dark": "hsl(0, 70%, 58%)"
+    "light": "hsl(200, 59%, 25%)",
+    "dark": "hsl(200, 70%, 55%)"
   },
   "mobile": {
-    "id": "0P9b11jN8yc",
-    "url": "https://images.unsplash.com/photo-1701052726515-60e1d18a1c2e?ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258NzczfExxTzlrblU5ejJBfHx8fHwyfHwxNzk3MjM5MzUxfA&ixlib=rb-4.1.0&w=1080&q=90",
-    "url_full": "https://images.unsplash.com/photo-1701052726515-60e1d18a1c2e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258NzczfExxTzlrblU5ejJBfHx8fHwyfHwxNzk3MjM5MzUxfA&ixlib=rb-4.1.0&q=85",
+    "id": "JQy1_SUjops",
+    "url": "https://images.unsplash.com/photo-1764649841485-82d7bd92760a?ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258NTk0fExxTzlrblU5ejJBfHx8fHwyfHwxNzk3MzcyNjI0fA&ixlib=rb-4.1.0&w=1080&q=90",
+    "url_full": "https://images.unsplash.com/photo-1764649841485-82d7bd92760a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w1NDQ2OTZ8MHwxfGNvbGxlY3Rpb258NTk0fExxTzlrblU5ejJBfHx8fHwyfHwxNzk3MzcyNjI0fA&ixlib=rb-4.1.0&q=85",
     "author": {
-      "name": "Saffu",
-      "username": "saffu",
-      "link": "https://unsplash.com/@saffu?utm_source=Glance&utm_medium=referral"
+      "name": "Angel Maldonado",
+      "username": "angelmalrey",
+      "link": "https://unsplash.com/@angelmalrey?utm_source=Glance&utm_medium=referral"
     },
-    "link": "https://unsplash.com/photos/a-purple-flower-with-a-purple-background-0P9b11jN8yc?utm_source=Glance&utm_medium=referral",
-    "updatedAt": "2026-12-15T05:01:07.241Z"
+    "link": "https://unsplash.com/photos/green-neon-sign-with-asian-characters-on-brick-wall-JQy1_SUjops?utm_source=Glance&utm_medium=referral",
+    "updatedAt": "2026-12-16T05:01:03.993Z"
   }
 }
