@@ -1,7 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
-import { createPortal } from "react-dom";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 const LB_USER = "sameerasw.com";
 const API = "https://api.listenbrainz.org/1";
@@ -149,6 +148,25 @@ function timeAgo(ts?: number) {
   return `${Math.floor(s / 86400)}d ago`;
 }
 
+interface Snap {
+  top: number;
+  left: number;
+  width: number;
+  height: number;
+  radius: number;
+}
+
+function snap(el: HTMLElement): Snap {
+  const r = el.getBoundingClientRect();
+  return {
+    top: r.top,
+    left: r.left,
+    width: r.width,
+    height: r.height,
+    radius: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0,
+  };
+}
+
 function IslandArt({ src }: { src?: string }) {
   const [failed, setFailed] = useState(false);
   if (!src || failed) {
@@ -199,17 +217,17 @@ export default function ListenBrainzWidget() {
     all_time: null,
   });
   const [ready, setReady] = useState(false);
+  const [sampled, setSampled] = useState<{ light: string; dark: string } | null>(null);
+  const [fallbackArt, setFallbackArt] = useState<Record<string, string>>({});
   const [past, setPast] = useState(false);
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
-  const islandRef = useRef<HTMLDivElement>(null);
-  const mounted = useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false,
-  );
-  const [sampled, setSampled] = useState<{ light: string; dark: string } | null>(null);
-  const [fallbackArt, setFallbackArt] = useState<Record<string, string>>({});
+  const cardRef = useRef<HTMLDivElement>(null);
+  const rectRef = useRef<Snap | null>(null);
+  const animRef = useRef<Animation | null>(null);
+  const wrapHRef = useRef(0);
+  const prevIsland = useRef(false);
+  const pastRef = useRef(false);
   const [bodyHeight, setBodyHeight] = useState<number | undefined>();
   const bodyRef = useRef<HTMLDivElement>(null);
   const tabsRef = useRef<HTMLDivElement>(null);
@@ -331,7 +349,7 @@ export default function ListenBrainzWidget() {
   const current = playing ?? recent[0] ?? null;
   const isLive = !!playing;
   const glowArt = current ? artOf(current) : undefined;
-  const showIsland = past && isLive;
+  const island = past && isLive;
 
   const activateIsland = () => {
     const canHover = window.matchMedia("(hover: hover)").matches;
@@ -340,34 +358,112 @@ export default function ListenBrainzWidget() {
       return;
     }
     setOpen(false);
+    (document.activeElement as HTMLElement | null)?.blur();
     wrapRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   };
 
   useEffect(() => {
-    const el = wrapRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => {
-      const passed = !e.isIntersecting && e.boundingClientRect.bottom < 0;
-      setPast(passed);
-      if (!passed) setOpen(false);
-    });
-    io.observe(el);
-    return () => io.disconnect();
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const wrap = wrapRef.current;
+      const card = cardRef.current;
+      if (!wrap || !card) return;
+      const top = wrap.getBoundingClientRect().top;
+      const next = pastRef.current ? top <= 24 : top <= 8;
+      rectRef.current = snap(card);
+      if (next !== pastRef.current) {
+        pastRef.current = next;
+        setPast(next);
+        if (!next) setOpen(false);
+      }
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(check);
+    };
+    raf = requestAnimationFrame(check);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
+
+  useLayoutEffect(() => {
+    const card = cardRef.current;
+    const wrap = wrapRef.current;
+    if (!card || !wrap) return;
+    if (prevIsland.current !== island) {
+      const entering = island;
+      const first = rectRef.current;
+      prevIsland.current = island;
+      animRef.current?.cancel();
+      delete card.dataset.morph;
+      card.dataset.settle = "1";
+      if (entering) wrap.style.height = `${wrapHRef.current}px`;
+      card.style.transition = "none";
+      const last = snap(card);
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (first && !reduce) {
+        card.dataset.morph = "1";
+        const frame = (v: Snap) => ({
+          top: `${v.top}px`,
+          left: `${v.left}px`,
+          width: `${v.width}px`,
+          height: `${v.height}px`,
+          borderRadius: `${v.radius}px`,
+        });
+        const anim = card.animate([frame(first), frame(last)], {
+          duration: 560,
+          easing: "cubic-bezier(0.34, 1.15, 0.64, 1)",
+        });
+        animRef.current = anim;
+        let raf = 0;
+        if (!entering) {
+          const origin = wrap.getBoundingClientRect();
+          const follow = () => {
+            if (anim.playState !== "running") return;
+            const now = wrap.getBoundingClientRect();
+            (anim.effect as KeyframeEffect).setKeyframes([
+              frame(first),
+              frame({ ...last, top: last.top + now.top - origin.top, left: last.left + now.left - origin.left }),
+            ]);
+            raf = requestAnimationFrame(follow);
+          };
+          raf = requestAnimationFrame(follow);
+        }
+        anim.onfinish = () => {
+          cancelAnimationFrame(raf);
+          delete card.dataset.morph;
+          delete card.dataset.settle;
+          if (!entering) wrap.style.height = "";
+        };
+        anim.oncancel = () => cancelAnimationFrame(raf);
+      } else {
+        delete card.dataset.settle;
+        if (!entering) wrap.style.height = "";
+      }
+      card.style.transition = "";
+    }
+    if (!prevIsland.current && !card.dataset.morph) wrapHRef.current = wrap.offsetHeight;
+    rectRef.current = snap(card);
+  });
 
   useEffect(() => {
     const root = document.documentElement;
-    if (showIsland) root.dataset.lbIsland = "on";
+    if (island) root.dataset.lbIsland = "on";
     else delete root.dataset.lbIsland;
     return () => {
       delete root.dataset.lbIsland;
     };
-  }, [showIsland]);
+  }, [island]);
 
   useEffect(() => {
     if (!open) return;
     const close = (e: PointerEvent) => {
-      if (!islandRef.current?.contains(e.target as Node)) setOpen(false);
+      if (!cardRef.current?.contains(e.target as Node)) setOpen(false);
     };
     document.addEventListener("pointerdown", close);
     return () => document.removeEventListener("pointerdown", close);
@@ -411,10 +507,8 @@ export default function ListenBrainzWidget() {
   };
 
   return (
-    <>
     <div
       id="listenbrainz"
-      className="item"
       ref={wrapRef}
       style={
         bodyHeight != null
@@ -424,12 +518,33 @@ export default function ListenBrainzWidget() {
     >
       <div
         id="lb-card"
+        ref={cardRef}
+        className={island ? (open ? "island open" : "island") : undefined}
         style={
           accent
-            ? ({ "--primary-color": `light-dark(${accent.light}, ${accent.dark})` } as React.CSSProperties)
+            ? ({
+                "--primary-color": `light-dark(${accent.light}, ${accent.dark})`,
+                "--lb-island-accent": accent.dark,
+              } as React.CSSProperties)
+            : undefined
+        }
+        role={island ? "button" : undefined}
+        tabIndex={island ? 0 : undefined}
+        aria-expanded={island ? open : undefined}
+        aria-label={island ? "Now playing" : undefined}
+        onClick={island ? activateIsland : undefined}
+        onKeyDown={
+          island
+            ? (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  activateIsland();
+                }
+              }
             : undefined
         }
       >
+        <div className="lb-full">
         <div className="lb-glow" key={glowArt ?? "accent"} aria-hidden>
         </div>
         <div className="lb-head">
@@ -580,26 +695,8 @@ export default function ListenBrainzWidget() {
 </div>
           </div>
         </div>
-      </div>
-    </div>
-    {mounted &&
-      createPortal(
-        <div
-          ref={islandRef}
-          className={`lb-island${showIsland ? " on" : ""}${open ? " open" : ""}`}
-          style={accent ? ({ "--lb-island-accent": accent.dark } as React.CSSProperties) : undefined}
-          role="button"
-          tabIndex={showIsland ? 0 : -1}
-          aria-expanded={open}
-          aria-label="Now playing"
-          onClick={activateIsland}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              activateIsland();
-            }
-          }}
-        >
+        </div>
+        <div className="lb-island-ui" aria-hidden={!island}>
           <IslandArt src={current ? artOf(current) : undefined} />
           <span className="lb-island-bars">
             <i />
@@ -611,9 +708,8 @@ export default function ListenBrainzWidget() {
             <span>{current?.artist}</span>
             {current?.album && <em>{current.album}</em>}
           </div>
-        </div>,
-        document.body,
-      )}
-    </>
+        </div>
+      </div>
+    </div>
   );
 }
