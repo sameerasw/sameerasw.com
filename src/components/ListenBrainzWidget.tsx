@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 
 const LB_USER = "sameerasw.com";
 const API = "https://api.listenbrainz.org/1";
@@ -148,6 +149,21 @@ function timeAgo(ts?: number) {
   return `${Math.floor(s / 86400)}d ago`;
 }
 
+function IslandArt({ src }: { src?: string }) {
+  const [failed, setFailed] = useState(false);
+  if (!src || failed) {
+    return (
+      <div className="lb-island-art lb-island-art-empty">
+        <span className="material-symbols-rounded">music_note</span>
+      </div>
+    );
+  }
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img className="lb-island-art" src={src} alt="" onError={() => setFailed(true)} />
+  );
+}
+
 function Art({ src, size }: { src?: string; size: number }) {
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -183,6 +199,15 @@ export default function ListenBrainzWidget() {
     all_time: null,
   });
   const [ready, setReady] = useState(false);
+  const [past, setPast] = useState(false);
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const islandRef = useRef<HTMLDivElement>(null);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
   const [sampled, setSampled] = useState<{ light: string; dark: string } | null>(null);
   const [fallbackArt, setFallbackArt] = useState<Record<string, string>>({});
   const [bodyHeight, setBodyHeight] = useState<number | undefined>();
@@ -306,6 +331,47 @@ export default function ListenBrainzWidget() {
   const current = playing ?? recent[0] ?? null;
   const isLive = !!playing;
   const glowArt = current ? artOf(current) : undefined;
+  const showIsland = past && isLive;
+
+  const activateIsland = () => {
+    const canHover = window.matchMedia("(hover: hover)").matches;
+    if (!canHover && !open) {
+      setOpen(true);
+      return;
+    }
+    setOpen(false);
+    wrapRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      const passed = !e.isIntersecting && e.boundingClientRect.bottom < 0;
+      setPast(passed);
+      if (!passed) setOpen(false);
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (showIsland) root.dataset.lbIsland = "on";
+    else delete root.dataset.lbIsland;
+    return () => {
+      delete root.dataset.lbIsland;
+    };
+  }, [showIsland]);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: PointerEvent) => {
+      if (!islandRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, [open]);
 
   useEffect(() => {
     if (!glowArt) return;
@@ -345,9 +411,11 @@ export default function ListenBrainzWidget() {
   };
 
   return (
+    <>
     <div
       id="listenbrainz"
       className="item"
+      ref={wrapRef}
       style={
         bodyHeight != null
           ? ({ "--lb-collapsed-h": `${bodyHeight + 20}px` } as React.CSSProperties)
@@ -514,5 +582,38 @@ export default function ListenBrainzWidget() {
         </div>
       </div>
     </div>
+    {mounted &&
+      createPortal(
+        <div
+          ref={islandRef}
+          className={`lb-island${showIsland ? " on" : ""}${open ? " open" : ""}`}
+          style={accent ? ({ "--lb-island-accent": accent.dark } as React.CSSProperties) : undefined}
+          role="button"
+          tabIndex={showIsland ? 0 : -1}
+          aria-expanded={open}
+          aria-label="Now playing"
+          onClick={activateIsland}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              activateIsland();
+            }
+          }}
+        >
+          <IslandArt src={current ? artOf(current) : undefined} />
+          <span className="lb-island-bars">
+            <i />
+            <i />
+            <i />
+          </span>
+          <div className="lb-island-text">
+            <strong>{current?.name}</strong>
+            <span>{current?.artist}</span>
+            {current?.album && <em>{current.album}</em>}
+          </div>
+        </div>,
+        document.body,
+      )}
+    </>
   );
 }

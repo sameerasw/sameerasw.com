@@ -90,3 +90,13 @@
       transform: rotate(360deg);
     }
   }
+html[data-lb-island="on"] #logo.scrolled {
+  scale: 0.152;
+  margin: 14px 0;
+  filter: none;
+  pointer-events: none;
+
+  @media screen and (max-height: 850px) {
+    scale: 0.253;
+  }
+}
