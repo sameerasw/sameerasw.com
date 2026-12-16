@@ -8,6 +8,16 @@
   to { opacity: 1; }
 }
 
+@keyframes lb-skel {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes lb-bar-lg {
+  0%, 100% { height: 6px; }
+  50% { height: 28px; }
+}
+
 @keyframes lb-bar {
   0%, 100% { height: 4px; }
   50% { height: 14px; }
@@ -50,10 +60,7 @@
   display: flex;
   flex-direction: column;
   text-align: left;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-
-  &.show { opacity: 1; }
+  animation: lb-glow-in 0.6s ease both;
 
   .lb-glow {
     position: absolute;
@@ -189,6 +196,36 @@
     border-radius: var(--lb-r);
     object-fit: cover;
     flex-shrink: 0;
+  }
+
+  .lb-art-img {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    &.loaded { opacity: 1; }
+  }
+
+  .lb-art-loading { animation: lb-skel 1.4s ease-in-out infinite; }
+
+  .lb-bars.lb-bars-lg {
+    height: 28px;
+    gap: 4px;
+    i { width: 5px; animation-name: lb-bar-lg; }
+  }
+
+  .lb-skeleton {
+    gap: 8px;
+    justify-content: center;
+    .lb-skel {
+      display: block;
+      height: 12px;
+      border-radius: 6px;
+      background: color-mix(in srgb, var(--text-color) 22%, transparent);
+      animation: lb-skel 1.4s ease-in-out infinite;
+      &.lb-skel-lg { height: 18px; }
+      &:nth-child(2) { animation-delay: 0.15s; }
+      &:nth-child(3) { animation-delay: 0.3s; }
+      &:nth-child(4) { animation-delay: 0.45s; }
+    }
   }
 
   .lb-art-empty {

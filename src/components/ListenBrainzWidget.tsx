@@ -150,6 +150,7 @@ function timeAgo(ts?: number) {
 
 function Art({ src, size }: { src?: string; size: number }) {
   const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const style = { width: size, height: size };
   if (!src || failed) {
     return (
@@ -161,10 +162,11 @@ function Art({ src, size }: { src?: string; size: number }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      className="lb-art"
+      className={`lb-art lb-art-img${loaded ? " loaded" : ""}`}
       style={style}
       src={src}
       alt=""
+      onLoad={() => setLoaded(true)}
       onError={() => setFailed(true)}
     />
   );
@@ -211,13 +213,18 @@ export default function ListenBrainzWidget() {
     return () => ro.disconnect();
   }, []);
 
-  const refresh = useCallback(async () => {
+  const retry = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  const refresh = useCallback(async function refresh(): Promise<void> {
     try {
       const [now, listens] = await Promise.all([
         getJson(`/user/${LB_USER}/playing-now`),
         getJson(`/user/${LB_USER}/listens?count=40`),
       ]);
-      if (now === undefined || listens === undefined) return;
+      if (now === undefined || listens === undefined) {
+        retry.current = setTimeout(refresh, 5000);
+        return;
+      }
       const parsed: Track[] = (listens?.listens ?? []).map(parseListen);
       const artByTrack = new Map<string, string>();
       for (const t of parsed) {
@@ -232,18 +239,18 @@ export default function ListenBrainzWidget() {
           .filter((t, i, arr) => i === 0 || trackId(t) !== trackId(arr[i - 1]))
           .slice(0, 8),
       );
-    } catch (err) {
-      console.error("ListenBrainz fetch error", err);
-    } finally {
       setReady(true);
+    } catch {
+      retry.current = setTimeout(refresh, 5000);
     }
   }, []);
 
   useEffect(() => {
-    const first = setTimeout(refresh, 1500);
+    const first = setTimeout(refresh, 0);
     const poll = setInterval(refresh, POLL_MS);
     return () => {
       clearTimeout(first);
+      clearTimeout(retry.current);
       clearInterval(poll);
     };
   }, [refresh]);
@@ -349,7 +356,6 @@ export default function ListenBrainzWidget() {
     >
       <div
         id="lb-card"
-        className={ready ? "show" : ""}
         style={
           accent
             ? ({ "--primary-color": `light-dark(${accent.light}, ${accent.dark})` } as React.CSSProperties)
@@ -405,10 +411,26 @@ export default function ListenBrainzWidget() {
           style={bodyHeight != null ? { height: bodyHeight } : undefined}
         >
           <div className="lb-body-inner" ref={bodyRef}>
-<div className="lb-panel" key={tab}>
+<div className="lb-panel" key={`${tab}-${ready}`}>
         {tab === "now" && (
           <div className="lb-now">
-            {current ? (
+            {!ready ? (
+              <>
+                <div className="lb-art lb-art-empty lb-art-loading" style={{ width: 120, height: 120 }}>
+                  <span className="lb-bars lb-bars-lg">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                </div>
+                <div className="lb-meta lb-skeleton">
+                  <span className="lb-skel" style={{ width: "42%" }} />
+                  <span className="lb-skel lb-skel-lg" style={{ width: "78%" }} />
+                  <span className="lb-skel" style={{ width: "55%" }} />
+                  <span className="lb-skel" style={{ width: "35%" }} />
+                </div>
+              </>
+            ) : current ? (
               <>
                 <Art src={artOf(current)} size={120} />
                 <div className="lb-meta">
@@ -428,14 +450,24 @@ export default function ListenBrainzWidget() {
                 </div>
               </>
             ) : (
-              <p className="lb-empty">{ready ? "Nothing played yet" : "Loading…"}</p>
+              <p className="lb-empty">Nothing played yet</p>
             )}
           </div>
         )}
 
         {tab === "recent" && (
           <ul className="lb-recent">
-            {recent.length === 0 && <li className="lb-empty">No listens yet</li>}
+            {!ready &&
+              [0, 1, 2, 3].map((n) => (
+                <li key={n}>
+                  <div className="lb-art lb-art-empty lb-art-loading" style={{ width: 48, height: 48 }} />
+                  <div className="lb-meta lb-skeleton">
+                    <span className="lb-skel" style={{ width: `${60 - n * 8}%` }} />
+                    <span className="lb-skel" style={{ width: `${38 + n * 5}%` }} />
+                  </div>
+                </li>
+              ))}
+            {ready && recent.length === 0 && <li className="lb-empty">No listens yet</li>}
             {recent.slice(0, 6).map((t) => (
               <li key={t.key}>
                 <Art src={artOf(t)} size={48} />
