@@ -60,6 +60,31 @@ function parseListen(l: any): Track {
 
 const trackId = (t: Track) => `${t.artist}|${t.name}`.toLowerCase();
 
+const itunesArt = new Map<string, Promise<string | null>>();
+
+function lookupArt(t: Track): Promise<string | null> {
+  const id = trackId(t);
+  let hit = itunesArt.get(id);
+  if (!hit) {
+    const term = encodeURIComponent(`${t.artist} ${t.name}`);
+    hit = fetch(`https://itunes.apple.com/search?term=${term}&entity=song&limit=5`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        const results: any[] = d?.results ?? [];
+        const norm = (v: string) => v.toLowerCase().replace(/[^a-z0-9]/g, "");
+        const artist = norm(t.artist);
+        const best =
+          results.find(
+            (r) => norm(r.trackName ?? "") === norm(t.name) && norm(r.artistName ?? "").includes(artist.slice(0, 5)),
+          ) ?? results.find((r) => norm(r.artistName ?? "").includes(artist.slice(0, 5)));
+        return best?.artworkUrl100?.replace("100x100bb", "300x300bb") ?? null;
+      })
+      .catch(() => null);
+    itunesArt.set(id, hit);
+  }
+  return hit;
+}
+
 async function getJson(path: string) {
   const res = await fetch(`${API}${path}`);
   if (res.status === 204 || !res.ok) return null;
@@ -108,6 +133,7 @@ export default function ListenBrainzWidget() {
     all_time: null,
   });
   const [ready, setReady] = useState(false);
+  const [fallbackArt, setFallbackArt] = useState<Record<string, string>>({});
   const [bodyHeight, setBodyHeight] = useState<number | undefined>();
   const bodyRef = useRef<HTMLDivElement>(null);
   const tabsRef = useRef<HTMLDivElement>(null);
@@ -207,8 +233,22 @@ export default function ListenBrainzWidget() {
     };
   }, [tab, range, stats]);
 
+  useEffect(() => {
+    const missing = [playing, ...recent].filter(
+      (t): t is Track => !!t && !t.art && !(trackId(t) in fallbackArt),
+    );
+    const unique = [...new Map(missing.map((t) => [trackId(t), t])).values()];
+    unique.forEach((t) =>
+      lookupArt(t).then((url) => {
+        if (url) setFallbackArt((a) => ({ ...a, [trackId(t)]: url }));
+      }),
+    );
+  }, [playing, recent, fallbackArt]);
+
+  const artOf = (t: Track) => t.art ?? fallbackArt[trackId(t)];
   const current = playing ?? recent[0] ?? null;
   const isLive = !!playing;
+  const glowArt = current ? artOf(current) : undefined;
   const topStats = stats[range];
 
   const renderTop = (title: string, items: TopItem[]) => {
@@ -239,9 +279,17 @@ export default function ListenBrainzWidget() {
     <div
       id="listenbrainz"
       className="item"
-      data-collapsible={tab === "now"}
+      style={
+        bodyHeight != null
+          ? ({ "--lb-collapsed-h": `${bodyHeight + 20}px` } as React.CSSProperties)
+          : undefined
+      }
     >
       <div id="lb-card" className={ready ? "show" : ""}>
+        <div className="lb-glow" key={glowArt ?? "accent"} aria-hidden>
+          <i style={glowArt ? { backgroundImage: `url(${glowArt})` } : undefined} />
+          <i style={glowArt ? { backgroundImage: `url(${glowArt})` } : undefined} />
+        </div>
         <div className="lb-head">
           <div className="lb-head-inner">
             <div className="lb-head-row">
@@ -294,7 +342,7 @@ export default function ListenBrainzWidget() {
           <div className="lb-now">
             {current ? (
               <>
-                <Art src={current.art} size={120} />
+                <Art src={artOf(current)} size={120} />
                 <div className="lb-meta">
                   <span className={`lb-status ${isLive ? "live" : ""}`}>
                     {isLive ? (
@@ -322,7 +370,7 @@ export default function ListenBrainzWidget() {
             {recent.length === 0 && <li className="lb-empty">No listens yet</li>}
             {recent.slice(0, 6).map((t) => (
               <li key={t.key}>
-                <Art src={t.art} size={48} />
+                <Art src={artOf(t)} size={48} />
                 <div className="lb-meta">
                   <strong title={t.name}>{t.name}</strong>
                   <span title={t.artist}>{t.artist}</span>
