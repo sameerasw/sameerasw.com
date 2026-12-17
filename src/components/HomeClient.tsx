@@ -140,17 +140,40 @@ export default function HomeClient({
     const rawUrl = wallpaperData.url;
     if (!rawUrl) return;
 
+    let cancelled = false;
+    let raf1 = 0;
+    let raf2 = 0;
+
     const isMobile = window.innerWidth < 768;
     // Optimize background image size & quality for performance
     const targetWidth = isMobile ? 800 : 1280;
     const optimizedUrl = getOptimizedUrl(rawUrl, targetWidth, 70);
 
+    setBgLoaded(false);
     setBgUrl(optimizedUrl);
+
+    const reveal = () => {
+      raf1 = window.requestAnimationFrame(() => {
+        raf2 = window.requestAnimationFrame(() => {
+          if (!cancelled) {
+            setBgLoaded(true);
+          }
+        });
+      });
+    };
 
     const img = new Image();
     img.src = optimizedUrl;
-    img.onload = () => {
-      setBgLoaded(true);
+    if (img.complete) {
+      reveal();
+    } else {
+      img.onload = reveal;
+    }
+
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
     };
   }, [wallpaperData]);
 

@@ -421,30 +421,44 @@ section:not(#intro, #apps) {
 }
 
 /* --- Daily Unsplash Wallpaper Background Cover & Previews --- */
+@keyframes bgFadeZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: var(--bg-opacity, 0.15);
+    transform: scale(1);
+  }
+}
+
 #bg-image {
   position: fixed;
   inset: -64px;
   background-size: cover;
   background-position: center;
   z-index: -2;
+  --bg-opacity: 0.15;
   opacity: 0;
   pointer-events: none;
   filter: blur(var(--bg-blur, 32px));
-  will-change: opacity, transform, filter;
+  scale: var(--bg-scale, 1.15);
+  will-change: opacity, transform, scale, filter;
   transition:
-    opacity 7s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.2s ease-out,
+    scale 0.2s ease-out,
     filter 0.2s ease-out;
-  transform: scale(var(--bg-scale, 1.15));
+  transform: scale(0.92);
 }
 
 #bg-image.show-image {
-  opacity: 0.15;
+  opacity: var(--bg-opacity);
+  transform: scale(1);
+  animation: bgFadeZoomIn 2.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @media (prefers-color-scheme: dark) {
-  #bg-image.show-image {
-    opacity: 0.22;
+  #bg-image {
+    --bg-opacity: 0.22;
   }
 }
 
