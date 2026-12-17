@@ -41,6 +41,7 @@ export default function HomeClient({
   const [isInitialLoading, setIsInitialLoading] = useState(true);
   const [tick, setTick] = useState(0);
   const calendarRef = useRef<HTMLDivElement>(null);
+  const bgImageRef = useRef<HTMLDivElement>(null);
 
   const [bgUrl, setBgUrl] = useState("");
   const [bgLoaded, setBgLoaded] = useState(false);
@@ -236,6 +237,64 @@ export default function HomeClient({
     };
   }, []);
 
+  useEffect(() => {
+    const MAX_BG_BLUR_PX = 32;
+    let rafId: number | null = null;
+    let lastBlur = "";
+
+    const updateBgBlur = () => {
+      rafId = null;
+      const bgEl = bgImageRef.current;
+      if (!bgEl) return;
+
+      const photoSection = document.getElementById("photography");
+      const viewportHeight = window.innerHeight;
+      let progress = 0;
+
+      if (photoSection) {
+        const rect = photoSection.getBoundingClientRect();
+        const startTop = viewportHeight * 1.15;
+        const endTop = viewportHeight + 60 - rect.height;
+        const range = Math.max(1, startTop - endTop);
+        progress = Math.min(1, Math.max(0, (startTop - rect.top) / range));
+      } else {
+        const maxScroll = document.documentElement.scrollHeight - viewportHeight;
+        if (maxScroll > 0) {
+          const distanceToBottom = maxScroll - window.scrollY;
+          progress = Math.min(
+            1,
+            Math.max(0, 1 - distanceToBottom / (viewportHeight * 0.6)),
+          );
+        }
+      }
+
+      const eased = progress * progress * (3 - 2 * progress);
+      const blurValue = `${((1 - eased) * MAX_BG_BLUR_PX).toFixed(2)}px`;
+      if (blurValue !== lastBlur) {
+        lastBlur = blurValue;
+        bgEl.style.setProperty("--bg-blur", blurValue);
+      }
+    };
+
+    const scheduleUpdate = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateBgBlur);
+      }
+    };
+
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    updateBgBlur();
+
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+    };
+  }, [showAllProjects, wallpaperData, photosData]);
+
   const transformData = (data: Array<Activity>) => {
     if (!isMounted || data.length === 0) return data;
 
@@ -345,6 +404,7 @@ export default function HomeClient({
       />
       <div
         id="bg-image"
+        ref={bgImageRef}
         className={bgLoaded ? "show-image" : ""}
         style={{ backgroundImage: bgUrl ? `url(${bgUrl})` : "none" }}
       />

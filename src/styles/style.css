@@ -423,18 +423,18 @@ section:not(#intro, #apps) {
 /* --- Daily Unsplash Wallpaper Background Cover & Previews --- */
 #bg-image {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  inset: -64px;
   background-size: cover;
   background-position: center;
   z-index: -2;
   opacity: 0;
   pointer-events: none;
+  filter: blur(var(--bg-blur, 32px));
+  will-change: opacity, transform, filter;
   transition:
     opacity 7s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 7s cubic-bezier(0.16, 1, 0.3, 1);
+    transform 7s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.2s ease-out;
   transform: scale(1.08);
 }
 
