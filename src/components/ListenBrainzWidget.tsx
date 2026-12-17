@@ -568,11 +568,20 @@ export default function ListenBrainzWidget() {
                       key={id}
                       role="tab"
                       aria-selected={tab === id}
+                      aria-label={label}
                       className={tab === id ? "active" : ""}
                       onClick={() => setTab(id)}
                     >
-                      <span className="material-symbols-rounded">{icon}</span>
-                      {label}
+                      {id === "now" && isLive ? (
+                        <span className="lb-bars" aria-hidden="true">
+                          <i />
+                          <i />
+                          <i />
+                        </span>
+                      ) : (
+                        <span className="material-symbols-rounded">{icon}</span>
+                      )}
+                      {tab === id && <span>{label}</span>}
                     </button>
                   ))}
                 </div>
@@ -617,16 +626,11 @@ export default function ListenBrainzWidget() {
               <>
                 <Art src={artOf(current)} size={120} />
                 <div className="lb-meta">
-                  <span className={`lb-status ${isLive ? "live" : ""}`}>
-                    {isLive ? (
-                      <span className="lb-bars">
-                        <i />
-                        <i />
-                        <i />
-                      </span>
-                    ) : null}
-                    {isLive ? "Listening now" : `Last played ${timeAgo(current.listenedAt)}`}
-                  </span>
+                  {!isLive && (
+                    <span className="lb-status">
+                      {`Last played ${timeAgo(current.listenedAt)}`}
+                    </span>
+                  )}
                   <strong title={current.name}>{current.name}</strong>
                   <span title={current.artist}>{current.artist}</span>
                   {current.album && <span className="lb-album">{current.album}</span>}

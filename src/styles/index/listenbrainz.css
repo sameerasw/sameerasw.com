@@ -171,6 +171,10 @@
       &:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
 
       &.active { color: light-dark(#fff, #00251a); }
+
+      .lb-bars i {
+        background: currentColor;
+      }
     }
   }
 
