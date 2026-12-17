@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 interface SupportBottomSheetProps {
   isOpen: boolean;
@@ -127,9 +128,13 @@ export default function SupportBottomSheet({
 
   if (!rendered) return null;
 
-  return (
+  return createPortal(
     <div
       className={`support-sheet-backdrop ${visible ? "visible" : ""}`}
+      style={{
+        backdropFilter: "blur(16px)",
+        WebkitBackdropFilter: "blur(16px)",
+      }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -197,6 +202,7 @@ export default function SupportBottomSheet({
           ))}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

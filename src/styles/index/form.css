@@ -121,26 +121,23 @@
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    background: rgba(0, 0, 0, 0);
-    backdrop-filter: blur(0px);
-    -webkit-backdrop-filter: blur(0px);
-    transition: background 0.32s cubic-bezier(0.2, 0, 0, 1),
-                backdrop-filter 0.32s cubic-bezier(0.2, 0, 0, 1),
-                -webkit-backdrop-filter 0.32s cubic-bezier(0.2, 0, 0, 1);
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    opacity: 0;
+    transition: opacity 0.32s cubic-bezier(0.2, 0, 0, 1);
     touch-action: none;
 }
 
 .support-sheet-backdrop.visible {
-    background: rgba(0, 0, 0, 0.55);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    opacity: 1;
 }
 
 .support-sheet {
     width: min(100vw, 560px);
     max-height: 88dvh;
     overflow-y: auto;
-    background-color: light-dark(#f3f5f4, #181a19);
+    background-color: color-mix(in srgb, light-dark(#f3f5f4, #161817) 90%, var(--primary-color));
     color: var(--text-color);
     border-radius: 28px 28px 0 0;
     padding: 12px 20px calc(24px + env(safe-area-inset-bottom, 0px));
@@ -220,7 +217,7 @@
     padding: 14px 16px;
     text-decoration: none;
     color: var(--text-color);
-    background-color: light-dark(#ffffff, #242726);
+    background-color: color-mix(in srgb, light-dark(#ffffff, #242726) 92%, var(--primary-color));
     border-radius: 6px;
     transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1),
                 background-color 0.2s ease,
@@ -238,7 +235,7 @@
 }
 
 .support-sheet-item:hover {
-    background-color: light-dark(#e8ecea, #2f3331);
+    background-color: color-mix(in srgb, light-dark(#ffffff, #2e3230) 84%, var(--primary-color));
     border-radius: 16px;
 }
 
@@ -254,7 +251,7 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    background-color: light-dark(#e3e8e6, #323634);
+    background-color: color-mix(in srgb, light-dark(#e3e8e6, #323634) 85%, var(--primary-color));
     color: var(--text-color);
     font-size: 1.35rem;
 }
