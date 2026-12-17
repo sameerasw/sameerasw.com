@@ -68,6 +68,8 @@
     text-decoration: none;
     box-sizing: border-box;
     width: 100%;
+    border: none;
+    font-family: inherit;
     background-color: var(--primary-color);
     color: var(--background-color-primary);
     border-radius: var(--radius-out);
@@ -109,6 +111,194 @@
     filter: brightness(1.08);
     transform: scale(1.01);
     border-radius: var(--radius-in);
+}
+
+/* ── Material You Expressive Support Bottom Sheet ────────── */
+.support-sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0);
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+    transition: background 0.32s cubic-bezier(0.2, 0, 0, 1),
+                backdrop-filter 0.32s cubic-bezier(0.2, 0, 0, 1),
+                -webkit-backdrop-filter 0.32s cubic-bezier(0.2, 0, 0, 1);
+    touch-action: none;
+}
+
+.support-sheet-backdrop.visible {
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.support-sheet {
+    width: min(100vw, 560px);
+    max-height: 88dvh;
+    overflow-y: auto;
+    background-color: light-dark(#f3f5f4, #181a19);
+    color: var(--text-color);
+    border-radius: 28px 28px 0 0;
+    padding: 12px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+    box-sizing: border-box;
+    box-shadow: 0 -12px 48px rgba(0, 0, 0, 0.35);
+    transform: translateY(100%);
+    transition: transform 0.38s cubic-bezier(0.2, 0, 0, 1);
+    will-change: transform;
+}
+
+.support-sheet.visible {
+    transform: translateY(0);
+}
+
+.support-sheet.dragging {
+    transition: none;
+}
+
+.support-sheet-drag-zone {
+    touch-action: none;
+    user-select: none;
+    padding-bottom: 16px;
+}
+
+.support-sheet-handle {
+    width: 36px;
+    height: 4px;
+    border-radius: 999px;
+    background-color: var(--text-color);
+    opacity: 0.28;
+    margin: 4px auto 16px;
+}
+
+.support-sheet-header {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.support-sheet-kaomoji {
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 4px;
+}
+
+.support-sheet-header h2 {
+    margin: 0;
+    padding: 0;
+    font-size: 1.5rem;
+    text-transform: none;
+    font-weight: 600;
+    font-variation-settings: "wdth" 115, "ROND" 100;
+    color: var(--text-color);
+}
+
+.support-sheet-header p {
+    margin: 0;
+    font-size: 0.92rem;
+    opacity: 0.7;
+}
+
+.support-sheet-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.support-sheet-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    text-decoration: none;
+    color: var(--text-color);
+    background-color: light-dark(#ffffff, #242726);
+    border-radius: 6px;
+    transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1),
+                background-color 0.2s ease,
+                border-radius 0.2s ease;
+}
+
+.support-sheet-item:first-child {
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+}
+
+.support-sheet-item:last-child {
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+}
+
+.support-sheet-item:hover {
+    background-color: light-dark(#e8ecea, #2f3331);
+    border-radius: 16px;
+}
+
+.support-sheet-item:active {
+    transform: scale(0.985);
+}
+
+.support-sheet-item-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background-color: light-dark(#e3e8e6, #323634);
+    color: var(--text-color);
+    font-size: 1.35rem;
+}
+
+.support-sheet-logo-img {
+    width: 26px;
+    height: 26px;
+    display: block;
+    object-fit: contain;
+}
+
+.support-sheet-item-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    flex: 1;
+    min-width: 0;
+    gap: 2px;
+}
+
+.support-sheet-item-title {
+    font-size: 1rem;
+    font-weight: 600;
+    font-variation-settings: "ROND" 100;
+    color: var(--text-color);
+}
+
+.support-sheet-item-sub {
+    font-size: 0.82rem;
+    opacity: 0.72;
+    color: var(--text-color);
+}
+
+.support-sheet-item-arrow {
+    font-size: 1.2rem;
+    opacity: 0.55;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.support-sheet-item:hover .support-sheet-item-arrow {
+    opacity: 1;
+    transform: translateX(2px);
 }
 
 #contact {

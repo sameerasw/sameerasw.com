@@ -7,6 +7,7 @@ import SocialsChips from "@/components/SocialsChips";
 import { GitHubCalendar } from "react-github-calendar";
 import GitHubChips from "@/components/GitHubChips";
 import ContactForm from "@/components/ContactForm";
+import SupportBottomSheet from "@/components/SupportBottomSheet";
 
 import PhotographyCarousel, { PhotoItem } from "@/components/PhotographyCarousel";
 
@@ -37,6 +38,7 @@ export default function HomeClient({
   const [photosData, setPhotosData] = useState(initialPhotosData);
   const [isScrolled, setIsScrolled] = useState(false);
   const [showAllProjects, setShowAllProjects] = useState(false);
+  const [isSupportSheetOpen, setIsSupportSheetOpen] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
   const [isInitialLoading, setIsInitialLoading] = useState(true);
   const [tick, setTick] = useState(0);
@@ -946,20 +948,19 @@ export default function HomeClient({
                   <h3>Business? Send an email</h3>
                 </a>
               </div>
-              <a
-                href="https://www.buymeacoffee.com/sameerasw"
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
                 id="love-btn"
-                aria-label="Buy me a coffee"
+                aria-label="Show some love and support the projects"
                 className="item"
+                onClick={() => setIsSupportSheetOpen(true)}
               >
                 <span className="love-btn-kaomoji" aria-hidden="true">(‘∀’●)♡</span>
                 <div className="love-btn-text">
                   <h3>Show some love</h3>
-                  <span className="love-btn-subtitle">Support on buymeacoffee.com</span>
+                  <span className="love-btn-subtitle">And support the projects</span>
                 </div>
-              </a>
+              </button>
             </div>
           </div>
         </section>
@@ -970,6 +971,10 @@ export default function HomeClient({
           photos={photosData}
         />
       </div>
+      <SupportBottomSheet
+        isOpen={isSupportSheetOpen}
+        onClose={() => setIsSupportSheetOpen(false)}
+      />
     </>
   );
 }
