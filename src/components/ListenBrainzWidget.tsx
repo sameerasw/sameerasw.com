@@ -545,7 +545,7 @@ export default function ListenBrainzWidget() {
         }
       >
         <div className="lb-full">
-        <div className="lb-glow" key={glowArt ?? "accent"} aria-hidden>
+        <div className="lb-glow" aria-hidden>
         </div>
         <div className="lb-head">
           <div className="lb-head-inner">
@@ -572,7 +572,7 @@ export default function ListenBrainzWidget() {
                       className={tab === id ? "active" : ""}
                       onClick={() => setTab(id)}
                     >
-                      {id === "now" && isLive ? (
+                      {id === "now" ? (
                         <span className="lb-bars" aria-hidden="true">
                           <i />
                           <i />
