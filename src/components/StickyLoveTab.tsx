@@ -1,4 +1,11 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+
 export default function StickyLoveTab() {
+  const pathname = usePathname();
+  if (pathname === "/") return null;
+
   return (
     <div id="love-tab" className="love-tab">
       <a

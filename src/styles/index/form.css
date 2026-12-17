@@ -58,6 +58,59 @@
     width: 100%;
 }
 
+#love-btn {
+    margin-top: 1em;
+    padding: 1.75em 1.5em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    text-decoration: none;
+    box-sizing: border-box;
+    width: 100%;
+    background-color: var(--primary-color);
+    color: var(--background-color-primary);
+    border-radius: var(--radius-out);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#love-btn .love-btn-kaomoji {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--background-color-primary);
+}
+
+#love-btn .love-btn-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 2px;
+}
+
+#love-btn h3 {
+    color: var(--background-color-primary);
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    padding: 0;
+    margin: 0;
+}
+
+#love-btn .love-btn-subtitle {
+    font-size: 0.85rem;
+    opacity: 0.85;
+    color: var(--background-color-primary);
+}
+
+#love-btn:hover {
+    filter: brightness(1.08);
+    transform: scale(1.01);
+    border-radius: var(--radius-in);
+}
+
 #contact {
     margin-bottom: 0; /* Handled by .contact-actions margin-bottom */
 }

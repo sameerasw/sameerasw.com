@@ -946,6 +946,20 @@ export default function HomeClient({
                   <h3>Business? Send an email</h3>
                 </a>
               </div>
+              <a
+                href="https://www.buymeacoffee.com/sameerasw"
+                target="_blank"
+                rel="noopener noreferrer"
+                id="love-btn"
+                aria-label="Buy me a coffee"
+                className="item"
+              >
+                <span className="love-btn-kaomoji" aria-hidden="true">(‘∀’●)♡</span>
+                <div className="love-btn-text">
+                  <h3>Show some love</h3>
+                  <span className="love-btn-subtitle">Support on buymeacoffee.com</span>
+                </div>
+              </a>
             </div>
           </div>
         </section>
