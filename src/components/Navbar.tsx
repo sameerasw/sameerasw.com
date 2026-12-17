@@ -58,6 +58,9 @@ export default function Navbar({ isArticle = false, extraLinks = [], backHref = 
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= line) current = id;
       });
+      if (!isArticle && current === "updates") {
+        current = "projects";
+      }
       const atBottom =
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
       if (atBottom) current = idsToObserve[idsToObserve.length - 1];
@@ -101,7 +104,7 @@ export default function Navbar({ isArticle = false, extraLinks = [], backHref = 
 
   const sectionIds = isArticle
     ? extraLinks.map((l) => l.href.replace("#", ""))
-    : ["intro", "updates", "projects", "about-me", "contact"];
+    : ["intro", "projects", "about-me", "contact"];
   const sectionIndex = sectionIds.indexOf(activeSegment);
   const activeIndex = sectionIndex < 0 ? -1 : sectionIndex + (isArticle ? 1 : 0);
 
@@ -136,12 +139,6 @@ export default function Navbar({ isArticle = false, extraLinks = [], backHref = 
               <a href="#" id="home-nav" className={activeSegment === "intro" ? "active" : ""} aria-label="Home">
                 <span className="material-symbols-rounded">home</span>
                 <span className="caption">Home</span>
-              </a>
-            </li>
-            <li key="updates-nav">
-              <a href="#updates" id="updates-nav" className={activeSegment === "updates" ? "active" : ""} aria-label="Updates">
-                <span className="material-symbols-rounded">inbox</span>
-                <span className="caption">Updates</span>
               </a>
             </li>
             <li key="projects-nav">
