@@ -239,6 +239,7 @@ export default function HomeClient({
 
   useEffect(() => {
     const MAX_BG_BLUR_PX = 32;
+    const MAX_BG_EXTRA_SCALE = 0.15;
     let rafId: number | null = null;
     let lastBlur = "";
 
@@ -271,9 +272,11 @@ export default function HomeClient({
       const eased = progress * progress * (3 - 2 * progress);
       const bgBlurPx = ((1 - eased) * MAX_BG_BLUR_PX).toFixed(2);
       const uiBlurPx = (eased * MAX_BG_BLUR_PX).toFixed(2);
+      const bgScale = (1 + (1 - eased) * MAX_BG_EXTRA_SCALE).toFixed(4);
       if (bgBlurPx !== lastBlur) {
         lastBlur = bgBlurPx;
         bgEl.style.setProperty("--bg-blur", `${bgBlurPx}px`);
+        bgEl.style.setProperty("--bg-scale", bgScale);
         document.documentElement.style.setProperty("--blur", `${uiBlurPx}px`);
       }
     };

@@ -433,14 +433,13 @@ section:not(#intro, #apps) {
   will-change: opacity, transform, filter;
   transition:
     opacity 7s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.2s ease-out,
     filter 0.2s ease-out;
-  transform: scale(1.08);
+  transform: scale(var(--bg-scale, 1.15));
 }
 
 #bg-image.show-image {
   opacity: 0.15;
-  transform: scale(1);
 }
 
 @media (prefers-color-scheme: dark) {
