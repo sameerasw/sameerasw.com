@@ -209,6 +209,9 @@ export default function PhotographyCarousel({
   return (
     <>
       <section id="photography">
+        <div className="heading item">
+          <h2>Media</h2>
+        </div>
         <div className="photo-carousel-wrapper">
           {/* Navigation Buttons for Desktop */}
           <div className="photo-nav-btns">

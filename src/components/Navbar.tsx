@@ -49,7 +49,7 @@ export default function Navbar({ isArticle = false, extraLinks = [], backHref = 
 
     const idsToObserve = isArticle
       ? extraLinks.map((l) => l.href.replace("#", ""))
-      : ["intro", "updates", "projects", "about-me", "contact"];
+      : ["intro", "updates", "projects", "about-me", "contact", "photography"];
 
     const updateActive = () => {
       const line = window.innerHeight * 0.35;
@@ -109,7 +109,7 @@ export default function Navbar({ isArticle = false, extraLinks = [], backHref = 
     <nav
       id="nav"
       className={isMini ? "mini" : ""}
-      style={{ "--i": activeIndex } as React.CSSProperties}
+      style={{ "--i": activeIndex < 0 ? (activeSegment === "photography" ? sectionIds.length - 1 : 0) : activeIndex } as React.CSSProperties}
     >
       <span className={`nav-indicator${activeIndex < 0 ? " hidden" : ""}`} aria-hidden="true" />
       <ul>
