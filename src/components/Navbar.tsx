@@ -185,7 +185,28 @@ export default function Navbar({
         aria-label="Show some love and support the projects"
         title="Show some love"
       >
-        <span className="material-symbols-rounded">favorite</span>
+        <svg
+          className="nav-fab-heart"
+          viewBox="0 0 24 24"
+          width="26"
+          height="26"
+          aria-hidden="true"
+        >
+          <path
+            className="nav-fab-heart-fill"
+            d="M12 20.3c-.3 0-.6-.1-.8-.3C7.1 16.3 3.5 13.1 3.5 8.9 3.5 6.1 5.7 4 8.4 4c1.5 0 2.9.7 3.6 1.8C12.7 4.7 14.1 4 15.6 4c2.7 0 4.9 2.1 4.9 4.9 0 4.2-3.6 7.4-7.7 11.1-.2.2-.5.3-.8.3z"
+          />
+          <g className="nav-fab-sparkles">
+            <line x1="12" y1="1.2" x2="12" y2="-0.6" />
+            <line x1="19.6" y1="4.4" x2="20.9" y2="3.1" />
+            <line x1="22.8" y1="12" x2="24.6" y2="12" />
+            <line x1="19.6" y1="19.6" x2="20.9" y2="20.9" />
+            <line x1="12" y1="22.8" x2="12" y2="24.6" />
+            <line x1="4.4" y1="19.6" x2="3.1" y2="20.9" />
+            <line x1="1.2" y1="12" x2="-0.6" y2="12" />
+            <line x1="4.4" y1="4.4" x2="3.1" y2="3.1" />
+          </g>
+        </svg>
       </button>
     </div>
   );
