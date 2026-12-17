@@ -4,8 +4,10 @@ nav {
   left: 1em;
   top: 50vh;
   transform: translateY(-50%);
+  --blur: 2em;
   background-color: var(--background-color-tr);
-  backdrop-filter: blur(var(--blur));
+  backdrop-filter: blur(2em) !important;
+  -webkit-backdrop-filter: blur(2em) !important;
   color: var(--background-color-primary);
   width: fit-content;
   height: fit-content;

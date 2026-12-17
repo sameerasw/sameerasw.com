@@ -109,7 +109,14 @@ export default function Navbar({ isArticle = false, extraLinks = [], backHref = 
     <nav
       id="nav"
       className={isMini ? "mini" : ""}
-      style={{ "--i": activeIndex < 0 ? (activeSegment === "photography" ? sectionIds.length - 1 : 0) : activeIndex } as React.CSSProperties}
+      style={
+        {
+          "--i": activeIndex < 0 ? (activeSegment === "photography" ? sectionIds.length - 1 : 0) : activeIndex,
+          "--blur": "2em",
+          backdropFilter: "blur(2em)",
+          WebkitBackdropFilter: "blur(2em)",
+        } as React.CSSProperties
+      }
     >
       <span className={`nav-indicator${activeIndex < 0 ? " hidden" : ""}`} aria-hidden="true" />
       <ul>
