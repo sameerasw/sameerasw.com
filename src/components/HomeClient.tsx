@@ -264,7 +264,7 @@ export default function HomeClient({
     const MAX_BG_BLUR_PX = 32;
     const MAX_BG_EXTRA_SCALE = 0.15;
     let rafId: number | null = null;
-    let lastBlur = "";
+    let lastProgress = -1;
 
     const updateBgBlur = () => {
       rafId = null;
@@ -277,9 +277,8 @@ export default function HomeClient({
 
       if (photoSection) {
         const rect = photoSection.getBoundingClientRect();
-        const startTop = viewportHeight * 1.15;
-        const endTop = viewportHeight + 60 - rect.height;
-        const range = Math.max(1, startTop - endTop);
+        const startTop = viewportHeight * 0.95;
+        const range = Math.max(1, startTop);
         progress = Math.min(1, Math.max(0, (startTop - rect.top) / range));
       } else {
         const maxScroll = document.documentElement.scrollHeight - viewportHeight;
@@ -292,16 +291,16 @@ export default function HomeClient({
         }
       }
 
+      if (progress === lastProgress) return;
+      lastProgress = progress;
+
       const eased = progress * progress * (3 - 2 * progress);
       const bgBlurPx = ((1 - eased) * MAX_BG_BLUR_PX).toFixed(2);
       const uiBlurPx = (eased * MAX_BG_BLUR_PX).toFixed(2);
       const bgScale = (1 + (1 - eased) * MAX_BG_EXTRA_SCALE).toFixed(4);
-      if (bgBlurPx !== lastBlur) {
-        lastBlur = bgBlurPx;
-        bgEl.style.setProperty("--bg-blur", `${bgBlurPx}px`);
-        bgEl.style.setProperty("--bg-scale", bgScale);
-        document.documentElement.style.setProperty("--blur", `${uiBlurPx}px`);
-      }
+      bgEl.style.setProperty("--bg-blur", `${bgBlurPx}px`);
+      bgEl.style.setProperty("--bg-scale", bgScale);
+      document.documentElement.style.setProperty("--blur", `${uiBlurPx}px`);
     };
 
     const scheduleUpdate = () => {
@@ -310,13 +309,18 @@ export default function HomeClient({
       }
     };
 
+    const handleResize = () => {
+      lastProgress = -1;
+      scheduleUpdate();
+    };
+
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", handleResize, { passive: true });
     updateBgBlur();
 
     return () => {
       window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("resize", handleResize);
       document.documentElement.style.removeProperty("--blur");
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId);

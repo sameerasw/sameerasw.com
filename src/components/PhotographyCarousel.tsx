@@ -208,7 +208,7 @@ export default function PhotographyCarousel({
 
   return (
     <>
-      <section id="photography" style={{ width: "100%", margin: "6rem 0 4rem 0" }}>
+      <section id="photography">
         <div className="photo-carousel-wrapper">
           {/* Navigation Buttons for Desktop */}
           <div className="photo-nav-btns">

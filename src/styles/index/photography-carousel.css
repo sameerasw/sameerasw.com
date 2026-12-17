@@ -1,16 +1,21 @@
 /* Photography & Wallpaper Carousel horizontal scrolling wrapper */
 
 .photo-carousel-wrapper {
-  position: relative;
-  width: 100vw;
+  position: sticky;
+  top: max(2rem, calc(50vh - 240px));
+  left: 0;
+  width: 100%;
   margin: 0 0 1em;
-  left: 50%;
-  right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
 }
 
 #photography {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: 6rem;
+  padding-bottom: 4rem;
+  margin: 0;
+  box-sizing: border-box;
   overflow-x: visible !important;
 }
 
