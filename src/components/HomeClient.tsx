@@ -269,10 +269,12 @@ export default function HomeClient({
       }
 
       const eased = progress * progress * (3 - 2 * progress);
-      const blurValue = `${((1 - eased) * MAX_BG_BLUR_PX).toFixed(2)}px`;
-      if (blurValue !== lastBlur) {
-        lastBlur = blurValue;
-        bgEl.style.setProperty("--bg-blur", blurValue);
+      const bgBlurPx = ((1 - eased) * MAX_BG_BLUR_PX).toFixed(2);
+      const uiBlurPx = (eased * MAX_BG_BLUR_PX).toFixed(2);
+      if (bgBlurPx !== lastBlur) {
+        lastBlur = bgBlurPx;
+        bgEl.style.setProperty("--bg-blur", `${bgBlurPx}px`);
+        document.documentElement.style.setProperty("--blur", `${uiBlurPx}px`);
       }
     };
 
@@ -289,6 +291,7 @@ export default function HomeClient({
     return () => {
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleUpdate);
+      document.documentElement.style.removeProperty("--blur");
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId);
       }
