@@ -464,7 +464,7 @@ export default function HomeClient({
           </clipPath>
         </defs>
       </svg>
-      <Navbar />
+      <Navbar onSupportClick={() => setIsSupportSheetOpen(true)} />
       <div className="container">
         <section id="intro">
           <div className="heading">

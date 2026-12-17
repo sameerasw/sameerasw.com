@@ -15,9 +15,15 @@ interface NavbarProps {
   isArticle?: boolean;
   extraLinks?: NavLink[];
   backHref?: string;
+  onSupportClick?: () => void;
 }
 
-export default function Navbar({ isArticle = false, extraLinks = [], backHref = "/" }: NavbarProps) {
+export default function Navbar({
+  isArticle = false,
+  extraLinks = [],
+  backHref = "/",
+  onSupportClick,
+}: NavbarProps) {
   const [isMini, setIsMini] = useState(false);
   const [activeSegment, setActiveSegment] = useState("home");
   const linkKey = extraLinks.map((l) => l.href).join("|");
@@ -108,7 +114,7 @@ export default function Navbar({ isArticle = false, extraLinks = [], backHref = 
   const sectionIndex = sectionIds.indexOf(activeSegment);
   const activeIndex = sectionIndex < 0 ? -1 : sectionIndex + (isArticle ? 1 : 0);
 
-  return (
+  const navElement = (
     <nav
       id="nav"
       className={isMini ? "mini" : ""}
@@ -163,5 +169,24 @@ export default function Navbar({ isArticle = false, extraLinks = [], backHref = 
         )}
       </ul>
     </nav>
+  );
+
+  if (!onSupportClick) {
+    return navElement;
+  }
+
+  return (
+    <div className={`nav-dock${isMini ? " mini" : ""}`}>
+      {navElement}
+      <button
+        type="button"
+        className="nav-fab"
+        onClick={onSupportClick}
+        aria-label="Show some love and support the projects"
+        title="Show some love"
+      >
+        <span className="material-symbols-rounded">favorite</span>
+      </button>
+    </div>
   );
 }
