@@ -438,7 +438,7 @@ section:not(#intro, #apps) {
   background-size: cover;
   background-position: center;
   z-index: -2;
-  --bg-opacity: 0.15;
+  --bg-opacity: 0.3;
   opacity: 0;
   pointer-events: none;
   filter: blur(var(--bg-blur, 32px));
@@ -458,7 +458,7 @@ section:not(#intro, #apps) {
 
 @media (prefers-color-scheme: dark) {
   #bg-image {
-    --bg-opacity: 0.22;
+    --bg-opacity: 0.38;
   }
 }
 
