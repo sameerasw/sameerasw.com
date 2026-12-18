@@ -182,6 +182,22 @@ const HISTORY_FILE = path.join(PUBLIC_DIR, 'unsplash-history.json');
 const MOBILE_HISTORY_FILE = path.join(PUBLIC_DIR, 'unsplash-mobile-history.json');
 const MAX_HISTORY_LENGTH = 150;
 
+function isStagedEntry(item) {
+  return Boolean(item && item.id && item.url);
+}
+
+function readStagedQueue(data) {
+  if (Array.isArray(data.queue)) {
+    return data.queue.filter(isStagedEntry);
+  }
+  return isStagedEntry(data.mobile) ? [data.mobile] : [];
+}
+
+function writeStagedQueue(queue) {
+  const payload = queue.length > 0 ? { mobile: queue[0], queue } : {};
+  fs.writeFileSync(NEXT_FILE, JSON.stringify(payload, null, 2), 'utf8');
+}
+
 async function run() {
   if (!ACCESS_KEY) {
     console.error('Error: UNSPLASH_ACCESS_KEY environment variable is not set.');
@@ -363,35 +379,35 @@ async function run() {
 
     // ---- Mobile Portrait Wallpaper Selection ----
     if (shouldUpdateMobile) {
-      // 1. Check if a staged mobile wallpaper is queued in unsplash-next.json
-      let stagedNext = null;
+      // 1. Check if staged mobile wallpapers are queued in unsplash-next.json
+      let stagedQueue = [];
       if (fs.existsSync(NEXT_FILE)) {
         try {
-          stagedNext = JSON.parse(fs.readFileSync(NEXT_FILE, 'utf8'));
+          stagedQueue = readStagedQueue(JSON.parse(fs.readFileSync(NEXT_FILE, 'utf8')));
         } catch (e) {
           console.warn('Failed to parse unsplash-next.json:', e);
         }
       }
 
-      if (stagedNext && stagedNext.mobile && stagedNext.mobile.id && stagedNext.mobile.url) {
-        console.log(`Using user-staged mobile wallpaper pick from unsplash-next.json: ${stagedNext.mobile.id}`);
+      if (stagedQueue.length > 0) {
+        const stagedNext = stagedQueue[0];
+        console.log(`Using user-staged mobile wallpaper from unsplash-next.json queue: ${stagedNext.id} (${stagedQueue.length - 1} left in queue)`);
         outputData.mobile = {
-          ...stagedNext.mobile,
+          ...stagedNext,
           updatedAt: new Date().toISOString()
         };
 
-        mobileHistory.push(stagedNext.mobile.id);
+        mobileHistory.push(stagedNext.id);
         if (mobileHistory.length > MAX_HISTORY_LENGTH) {
           mobileHistory.shift();
         }
         fs.writeFileSync(MOBILE_HISTORY_FILE, JSON.stringify(mobileHistory, null, 2), 'utf8');
 
-        // Clear or reset the staged mobile wallpaper
         try {
-          fs.writeFileSync(NEXT_FILE, JSON.stringify({}, null, 2), 'utf8');
-          console.log('Cleared unsplash-next.json after successfully applying staged mobile wallpaper.');
+          writeStagedQueue(stagedQueue.slice(1));
+          console.log('Removed applied wallpaper from the front of the unsplash-next.json queue.');
         } catch (e) {
-          console.warn('Failed to reset unsplash-next.json:', e);
+          console.warn('Failed to update unsplash-next.json queue:', e);
         }
       } else {
         // Fallback to random candidate from collection
