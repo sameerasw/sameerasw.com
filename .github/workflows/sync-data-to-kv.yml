@@ -14,18 +14,21 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
 
       - name: Push changed JSON to KV
         env:
+          BEFORE_SHA: ${{ github.event.before }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CF_KV_NAMESPACE_ID: ${{ secrets.CF_KV_NAMESPACE_ID }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || ! git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null; then
             files=$(ls public/*.json)
           else
-            files=$(git diff --name-only HEAD~1 HEAD -- 'public/*.json')
+            files=$(git diff --name-only --diff-filter=d "$BEFORE_SHA" HEAD -- 'public/*.json')
           fi
           echo "Syncing: $files"
-          [ -n "$files" ] && .github/scripts/push-data-to-kv.sh $files
+          if [ -n "$files" ]; then
+            .github/scripts/push-data-to-kv.sh $files
+          fi
