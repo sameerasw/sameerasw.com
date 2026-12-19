@@ -44,6 +44,8 @@ link: "https://play.google.com/store/apps/details?id=com.sameerasw.overcast&pcam
 
 **Full Changelog**: https://github.com/sameerasw/Overcast/compare/v2.2...v3.0
 
+[<img width="350" alt="image" src="https://github.com/user-attachments/assets/babf6b39-5634-406b-9ecd-1cab2e61276b" />](https://play.google.com/store/apps/details?id=com.sameerasw.overcast&pcampaignid=web_share)
+
 
 ---
 
