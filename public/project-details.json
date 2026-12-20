@@ -2,47 +2,47 @@
   "essentials": {
     "id": "essentials",
     "repo": "sameerasw/essentials",
-    "stars": 4281,
-    "downloads": 831035,
-    "latestVersion": "v23.0-beta.4",
-    "latestReleaseAt": "2026-12-18T14:36:41Z",
-    "updatedAt": "2026-12-19T05:01:06.604Z"
+    "stars": 4292,
+    "downloads": 838311,
+    "latestVersion": "v23.0",
+    "latestReleaseAt": "2026-12-19T17:32:07Z",
+    "updatedAt": "2026-12-20T05:01:12.469Z"
   },
   "airsync-mac": {
     "id": "airsync-mac",
     "repo": "sameerasw/airsync-mac",
     "stars": 925,
-    "downloads": 20596,
+    "downloads": 20649,
     "latestVersion": "v4.2.0",
     "latestReleaseAt": "2026-11-10T03:54:55Z",
-    "updatedAt": "2026-12-19T05:01:07.290Z"
+    "updatedAt": "2026-12-20T05:01:13.171Z"
   },
   "medrop": {
     "id": "medrop",
     "repo": "sameerasw/MeDrop",
     "stars": 56,
-    "downloads": 679,
+    "downloads": 684,
     "latestVersion": "v1.0-beta2",
     "latestReleaseAt": "2026-09-01T17:08:55Z",
-    "updatedAt": "2026-12-19T05:01:07.783Z"
+    "updatedAt": "2026-12-20T05:01:13.723Z"
   },
   "my-internet": {
     "id": "my-internet",
     "repo": "sameerasw/my-internet",
-    "stars": 491,
+    "stars": 494,
     "downloads": 0,
     "latestVersion": "pre-release-07a1ecb932cefb23e49dc4959a55fbe15e7b038f",
     "latestReleaseAt": "2025-07-05T09:47:48Z",
-    "updatedAt": "2026-12-19T05:01:09.056Z"
+    "updatedAt": "2026-12-20T05:01:14.919Z"
   },
   "folder-icons": {
     "id": "folder-icons",
     "repo": "sameerasw/folder-icons",
-    "stars": 918,
-    "downloads": 21639,
+    "stars": 919,
+    "downloads": 21801,
     "latestVersion": "v3.1",
     "latestReleaseAt": "2023-09-10T08:57:26Z",
-    "updatedAt": "2026-12-19T05:01:09.695Z"
+    "updatedAt": "2026-12-20T05:01:15.574Z"
   },
   "zeninternet": {
     "id": "zeninternet",
@@ -51,16 +51,16 @@
     "downloads": 0,
     "latestVersion": "2.2.0",
     "latestReleaseAt": "2025-05-08T20:29:25Z",
-    "updatedAt": "2026-12-19T05:01:10.224Z"
+    "updatedAt": "2026-12-20T05:01:16.208Z"
   },
   "canvas": {
     "id": "canvas",
     "repo": "sameerasw/Canvas",
     "stars": 103,
-    "downloads": 1240,
+    "downloads": 1243,
     "latestVersion": "v2.0",
     "latestReleaseAt": "2026-02-10T03:29:13Z",
-    "updatedAt": "2026-12-19T05:01:11.228Z"
+    "updatedAt": "2026-12-20T05:01:17.350Z"
   },
   "tasks": {
     "id": "tasks",
@@ -69,34 +69,34 @@
     "downloads": 330,
     "latestVersion": "v3.0.0",
     "latestReleaseAt": "2026-03-10T05:55:56Z",
-    "updatedAt": "2026-12-19T05:01:11.791Z"
+    "updatedAt": "2026-12-20T05:01:17.952Z"
   },
   "Browser": {
     "id": "Browser",
     "repo": "sameerasw/Browser",
-    "stars": 139,
+    "stars": 141,
     "downloads": 616,
     "latestVersion": "v1.0.0-BETA-02",
     "latestReleaseAt": "2025-10-09T17:41:27Z",
-    "updatedAt": "2026-12-19T05:01:12.338Z"
+    "updatedAt": "2026-12-20T05:01:18.536Z"
   },
   "daily": {
     "id": "daily",
     "repo": "sameerasw/Daily",
     "stars": 14,
-    "downloads": 52,
+    "downloads": 53,
     "latestVersion": "v1.0",
     "latestReleaseAt": "2026-07-09T17:55:51Z",
-    "updatedAt": "2026-12-19T05:01:10.739Z"
+    "updatedAt": "2026-12-20T05:01:16.772Z"
   },
   "watchfaces": {
     "id": "watchfaces",
     "repo": "sameerasw/watchfaces",
-    "stars": 21,
+    "stars": 22,
     "downloads": 267,
     "latestVersion": "v1.0",
     "latestReleaseAt": "2026-02-11T14:56:56Z",
-    "updatedAt": "2026-12-19T05:01:12.910Z"
+    "updatedAt": "2026-12-20T05:01:19.123Z"
   },
   "macro": {
     "id": "macro",
@@ -105,15 +105,15 @@
     "downloads": 0,
     "latestVersion": "",
     "latestReleaseAt": "2026-07-17T09:45:46Z",
-    "updatedAt": "2026-12-19T05:01:13.453Z"
+    "updatedAt": "2026-12-20T05:01:19.570Z"
   },
   "overcast": {
     "id": "overcast",
     "repo": "sameerasw/Overcast",
     "stars": 148,
-    "downloads": 9182,
-    "latestVersion": "v2.2",
-    "latestReleaseAt": "2026-12-16T12:06:25Z",
-    "updatedAt": "2026-12-19T05:01:08.398Z"
+    "downloads": 9621,
+    "latestVersion": "v3.0",
+    "latestReleaseAt": "2026-12-19T17:32:32Z",
+    "updatedAt": "2026-12-20T05:01:14.354Z"
   }
 }
