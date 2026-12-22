@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 const REPO = "sameerasw/essentials";
 
@@ -14,6 +15,47 @@ export default function InstallSplitButton({ version, noteSlug, releaseUrl }: Pr
   const [open, setOpen] = useState(false);
   const [betaUrl, setBetaUrl] = useState(`https://github.com/${REPO}/releases`);
   const rootRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const [host, setHost] = useState<Element | null>(null);
+
+  // Rendered at page level so no parent can clip the menu
+  useEffect(() => {
+    setHost(rootRef.current?.closest(".essentials-page") ?? document.body);
+  }, []);
+
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    const menu = menuRef.current;
+    if (!open || !root || !menu) return;
+
+    const place = () => {
+      const gap = 8;
+      const edge = 12;
+      const anchor = root.getBoundingClientRect();
+      const { clientWidth, clientHeight } = document.documentElement;
+      menu.style.maxHeight = `${clientHeight - edge * 2}px`;
+      const width = menu.offsetWidth;
+      const height = menu.offsetHeight;
+
+      const below = anchor.bottom + gap;
+      const above = anchor.top - gap - height;
+      const fitsBelow = below + height <= clientHeight - edge;
+      const top = fitsBelow ? below : above >= edge ? above : clientHeight - edge - height;
+      const left = Math.min(anchor.right - width, clientWidth - edge - width);
+
+      menu.style.top = `${Math.max(edge, top)}px`;
+      menu.style.left = `${Math.max(edge, left)}px`;
+      menu.style.transformOrigin = fitsBelow ? "top right" : "bottom right";
+    };
+
+    place();
+    window.addEventListener("resize", place);
+    window.addEventListener("scroll", place, true);
+    return () => {
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place, true);
+    };
+  }, [open]);
 
   useEffect(() => {
     fetch(`https://api.github.com/repos/${REPO}/releases?per_page=1`)
@@ -25,7 +67,8 @@ export default function InstallSplitButton({ version, noteSlug, releaseUrl }: Pr
   useEffect(() => {
     if (!open) return;
     const onDown = (e: PointerEvent) => {
-      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+      const target = e.target as Node;
+      if (!rootRef.current?.contains(target) && !menuRef.current?.contains(target)) setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     document.addEventListener("pointerdown", onDown);
@@ -64,20 +107,23 @@ export default function InstallSplitButton({ version, noteSlug, releaseUrl }: Pr
         <span className="material-symbols-rounded">keyboard_arrow_down</span>
       </button>
 
-      <div className={`es-menu${open ? " is-open" : ""}`} role="menu">
-        <button type="button" role="menuitem" className="es-menu-item" onClick={openNote}>
-          <span className="material-symbols-rounded">description</span>
-          View release note
-        </button>
-        <a role="menuitem" className="es-menu-item" href={releaseUrl} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
-          <span className="material-symbols-rounded">code</span>
-          View on GitHub
-        </a>
-        <a role="menuitem" className="es-menu-item" href={betaUrl} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
-          <span className="material-symbols-rounded">science</span>
-          Help testing Beta
-        </a>
-      </div>
+      {host && createPortal(
+        <div ref={menuRef} className={`es-menu${open ? " is-open" : ""}`} role="menu">
+          <button type="button" role="menuitem" className="es-menu-item" onClick={openNote}>
+            <span className="material-symbols-rounded">description</span>
+            View release note
+          </button>
+          <a role="menuitem" className="es-menu-item" href={releaseUrl} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
+            <span className="material-symbols-rounded">code</span>
+            View on GitHub
+          </a>
+          <a role="menuitem" className="es-menu-item" href={betaUrl} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
+            <span className="material-symbols-rounded">science</span>
+            Help testing Beta
+          </a>
+        </div>,
+        host
+      )}
     </div>
   );
 }
