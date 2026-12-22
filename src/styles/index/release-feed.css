@@ -407,7 +407,7 @@
   color: var(--primary-color);
   text-decoration: underline;
   text-underline-offset: 2px;
-  word-break: break-all;
+  overflow-wrap: anywhere;
 }
 
 .release-prose a:hover {
@@ -440,14 +440,18 @@
 }
 
 .release-prose img {
-  display: block;
+  display: inline-block;
+  vertical-align: top;
   height: auto;
   border-radius: 12px;
-  margin: 1.5rem 0;
+  margin: 0.75rem 0;
+}
+
+.release-prose video:not([width]) {
+  width: 100%;
 }
 
 .release-prose video {
-  width: 100%;
   max-width: 100%;
   height: auto;
   border-radius: 12px;
@@ -541,6 +545,16 @@
   backdrop-filter: none !important;
   border-radius: 0 !important;
   text-align: left;
+  width: auto;
+  line-height: 1.3;
+}
+
+.release-prose blockquote > :first-child {
+  margin-top: 0;
+}
+
+.release-prose blockquote > :last-child {
+  margin-bottom: 0;
 }
 
 .release-prose h1 { font-size: 1.5rem; }
@@ -646,26 +660,12 @@
   border-radius: 2px;
 }
 
-/* Ensure images and links in <p align="center"> or other wrappers work properly */
+/* Inline layout so percentage widths resolve like they do on GitHub */
 .release-prose [align="center"] {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
   text-align: center;
   margin: 1.5rem 0;
 }
 
-.release-prose [align="center"] a {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-}
-
 .release-prose [align="center"] img {
-  margin: 0 !important;
-  height: auto;
-  display: inline-block;
+  margin: 0;
 }
-

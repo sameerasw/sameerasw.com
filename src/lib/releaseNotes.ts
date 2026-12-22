@@ -9,6 +9,35 @@ import rehypeStringify from "rehype-stringify";
 
 const notesDirectory = path.join(process.cwd(), "content/release-notes");
 
+// GitHub release notes treat single newlines as line breaks
+function remarkLineBreaks() {
+  const walk = (node: any) => {
+    if (!node.children) return;
+    node.children = node.children.flatMap((child: any) => {
+      if (child.type !== "text") {
+        walk(child);
+        return child;
+      }
+      return child.value
+        .split("\n")
+        .flatMap((value: string, i: number) =>
+          i ? [{ type: "break" }, { type: "text", value }] : [{ type: "text", value }]
+        );
+    });
+  };
+  return walk;
+}
+
+function rehypeVideoControls() {
+  const walk = (node: any) => {
+    if (node.tagName === "video") {
+      Object.assign(node.properties, { controls: true, playsInline: true, preload: "metadata" });
+    }
+    node.children?.forEach(walk);
+  };
+  return walk;
+}
+
 export type AppTag = "airsync" | "essentials" | "medrop" | "canvas" | "tasks" | "blog" | "daily" | "draft" | "overcast";
 
 export interface ReleaseNote {
@@ -40,8 +69,10 @@ export async function getAllReleaseNotes(): Promise<ReleaseNote[]> {
       // Process markdown to HTML supporting raw HTML tags and GFM features
       const processedContent = await remark()
         .use(remarkGfm)
+        .use(remarkLineBreaks)
         .use(remarkRehype, { allowDangerousHtml: true })
         .use(rehypeRaw)
+        .use(rehypeVideoControls)
         .use(rehypeStringify)
         .process(content);
       

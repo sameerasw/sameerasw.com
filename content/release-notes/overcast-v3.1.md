@@ -25,7 +25,7 @@ link: "https://play.google.com/store/apps/details?id=com.sameerasw.overcast&pcam
 - Moon phase color fix in light theme
 - More bug fixes and QoL improvements
 
-https://github.com/user-attachments/assets/612a2192-cd90-42e5-81cb-f76929164e3f
+<video width="100%" src="https://github.com/user-attachments/assets/612a2192-cd90-42e5-81cb-f76929164e3f"></video>
 
 
 
@@ -56,6 +56,6 @@ https://github.com/user-attachments/assets/612a2192-cd90-42e5-81cb-f76929164e3f
 > **GitHub:** [sameerasw/Overcast](https://github.com/sameerasw/Overcast)
 > **More projects:** [sameerasw.com](https://sameerasw.com/#updates)
 > **Show some love:** 
-> <a href=https://buymeacoffee.com/sameerasw><img width="130" alt="buymeacoffee Small" src="https://github.com/user-attachments/assets/a9d92253-d41e-4281-8cb3-13cac6cdab57" /></a> <a href="https://github.com/sponsors/sameerasw"><img width="130" alt="github-sponsor Small" src="https://github.com/user-attachments/assets/42c3cf2c-3eba-4450-9110-d1d4bd1f41e4" /></a>
+> <a href="https://buymeacoffee.com/sameerasw"><img width="130" alt="buymeacoffee Small" src="https://github.com/user-attachments/assets/a9d92253-d41e-4281-8cb3-13cac6cdab57" /></a> <a href="https://github.com/sponsors/sameerasw"><img width="130" alt="github-sponsor Small" src="https://github.com/user-attachments/assets/42c3cf2c-3eba-4450-9110-d1d4bd1f41e4" /></a>
 > 
 > <img width="400" alt="madeby Medium" src="https://github.com/user-attachments/assets/cea162a1-4cbb-4b5b-b21b-80be522ab646" />
