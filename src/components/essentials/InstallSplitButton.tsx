@@ -43,7 +43,7 @@ export default function InstallSplitButton({ version, noteSlug, releaseUrl }: Pr
       const top = fitsBelow ? below : above >= edge ? above : clientHeight - edge - height;
       const left = Math.min(anchor.right - width, clientWidth - edge - width);
 
-      menu.style.top = `${Math.max(edge, top)}px`;
+      menu.style.top = `${Math.max(edge, Math.min(top, clientHeight - edge - height))}px`;
       menu.style.left = `${Math.max(edge, left)}px`;
       menu.style.transformOrigin = fitsBelow ? "top right" : "bottom right";
     };
