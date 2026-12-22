@@ -7,6 +7,8 @@ date: "2026-12-22"
 link: "https://sameerasw.com/airsync"
 ---
 
+<video width="100%" src="https://github.com/user-attachments/assets/d122d54d-28ac-4284-82d2-b1f5f70a29d3"></video>
+
 # What's New?
 
 ## General 
@@ -56,7 +58,6 @@ link: "https://sameerasw.com/airsync"
 
 > # It is highly recommended to update both apps as there will be some incompatibility with older versions.
 
-<video width="100%" src="https://github.com/user-attachments/assets/59676bcb-b90b-4c5f-92d2-5303b579c053"></video>
 <div align="center">
 <img width="49%" align="center" alt="airsync-island" src="https://github.com/user-attachments/assets/e386a5d2-b7be-4ff1-bd24-f7c4db684937" />
 <img width="49%" align="center" alt="airsync-native-mirroring" src="https://github.com/user-attachments/assets/aec56789-d29c-4b73-9dd1-a9bb5a0baff7" />
