@@ -44,13 +44,18 @@ export default {
     if (key) {
       const value = await env.DATA.get(key, { cacheTtl: 300 });
       const body = value ?? (await (await env.ASSETS.fetch(new URL(`/${key}`, url))).text());
-      return new Response(body, {
-        headers: {
-          "Content-Type": "application/json; charset=utf-8",
-          "Cache-Control": "public, max-age=300",
-          "Access-Control-Allow-Origin": "*",
-        },
-      });
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(body));
+      const etag = `"${[...new Uint8Array(digest)].slice(0, 16).map((b) => b.toString(16).padStart(2, "0")).join("")}"`;
+      const headers = {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "public, max-age=300",
+        "Access-Control-Allow-Origin": "*",
+        ETag: etag,
+      };
+      // Cloudflare marks the tag as weak (W/) when it compresses the response.
+      const known = (request.headers.get("If-None-Match") ?? "").split(",").map((tag) => tag.trim().replace(/^W\//, ""));
+      if (known.includes(etag)) return new Response(null, { status: 304, headers });
+      return new Response(body, { headers });
     }
 
     return env.ASSETS.fetch(request);
