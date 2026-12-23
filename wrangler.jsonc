@@ -23,6 +23,7 @@
       "/api/*",
       "/.well-known/assetlinks.json",
       "/essentials/open/*",
+      "/island/open/*",
       "/.netlify/*"
     ],
 		"not_found_handling": "404-page",

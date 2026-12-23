@@ -18,7 +18,10 @@ export default async function nextConfig(phase: string): Promise<NextConfig> {
     images: { unoptimized: true },
     ...(isDev && {
       async rewrites() {
-        return [{ source: "/essentials/open/:path+", destination: "/essentials/open" }];
+        return [
+          { source: "/essentials/open/:path+", destination: "/essentials/open" },
+          { source: "/island/open/:path+", destination: "/island/open" },
+        ];
       },
     }),
   };

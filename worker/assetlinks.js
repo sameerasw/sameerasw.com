@@ -5,6 +5,13 @@ const ESSENTIALS_FINGERPRINTS = [
   "D1:2B:AA:88:55:DD:7C:54:04:4D:72:0D:66:92:CE:4A:1D:1D:95:8A:0C:A9:64:8B:E1:00:33:5B:8D:EF:4A:58",
 ];
 
+const ISLAND_FINGERPRINTS = [
+  // upload key, for builds installed outside Google Play
+  "84:FC:0D:79:2F:0A:E1:29:EE:42:6A:07:9F:5A:1E:C7:3C:68:8C:7D:72:8E:91:80:E5:AD:95:B4:1B:89:E3:E7",
+  // local debug builds
+  "D1:2B:AA:88:55:DD:7C:54:04:4D:72:0D:66:92:CE:4A:1D:1D:95:8A:0C:A9:64:8B:E1:00:33:5B:8D:EF:4A:58",
+];
+
 const ASSET_LINKS = [
   {
     relation: ["delegate_permission/common.handle_all_urls"],
@@ -12,6 +19,14 @@ const ASSET_LINKS = [
       namespace: "android_app",
       package_name: "com.sameerasw.essentials",
       sha256_cert_fingerprints: ESSENTIALS_FINGERPRINTS,
+    },
+  },
+  {
+    relation: ["delegate_permission/common.handle_all_urls"],
+    target: {
+      namespace: "android_app",
+      package_name: "com.sameerasw.island",
+      sha256_cert_fingerprints: ISLAND_FINGERPRINTS,
     },
   },
 ];

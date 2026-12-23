@@ -1,4 +1,4 @@
-const CONFIG_PATH = /^\/essentials\/open\/config\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/;
+const CONFIG_PATH = /^\/(?:essentials|island)\/open\/config\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/;
 
 const escapeHtml = (text) => text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 

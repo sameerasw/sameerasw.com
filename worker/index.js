@@ -33,6 +33,11 @@ export default {
       return withConfigPreview(page, url, env);
     }
 
+    if (url.pathname.startsWith("/island/open/")) {
+      const page = await env.ASSETS.fetch(new Request(new URL("/island/open", url), request));
+      return withConfigPreview(page, url, env);
+    }
+
     const key = DATA_FILES[url.pathname.replace(/\/$/, "")];
 
     if (key) {
