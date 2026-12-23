@@ -1,0 +1,209 @@
+body:has(.privacy-page) {
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.privacy-page {
+  --privacy-soft: color-mix(in srgb, var(--text-color) 72%, transparent);
+  --privacy-line: color-mix(in srgb, var(--text-color) 14%, transparent);
+  --privacy-surface: color-mix(in srgb, var(--text-color) 6%, transparent);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 808px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 7rem;
+  color: var(--text-color);
+  font-size: 1rem;
+  line-height: 1.65;
+  text-align: left;
+}
+
+.privacy-page section {
+  overflow: visible;
+}
+
+.privacy-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--privacy-soft);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.privacy-back:hover {
+  color: var(--primary-color);
+}
+
+.privacy-header {
+  margin: 2.5rem 0 3rem;
+}
+
+.privacy-header img {
+  display: block;
+  margin-bottom: 1.25rem;
+}
+
+.privacy-page :is(h1, h2, h3) {
+  width: auto;
+  height: auto;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  color: var(--text-color);
+  text-align: left;
+  text-transform: none;
+  font-weight: 650;
+  font-variation-settings: "wdth" 100, "ROND" 100;
+  line-height: 1.2;
+}
+
+.privacy-page h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.privacy-page h2 {
+  margin: 0 0 1rem;
+  font-size: 1.6rem;
+}
+
+.privacy-page h3 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.2rem;
+}
+
+.privacy-page p {
+  margin: 0 0 1rem;
+  text-align: left;
+}
+
+.privacy-page .privacy-intro {
+  margin: 1.25rem 0 0.75rem;
+  font-size: 1.15rem;
+}
+
+.privacy-page .privacy-date {
+  margin: 0;
+  color: var(--privacy-soft);
+  font-size: 0.95rem;
+}
+
+.privacy-page ul {
+  margin: 0 0 1rem;
+  padding-left: 1.3rem;
+}
+
+.privacy-page li {
+  margin-bottom: 0.6rem;
+}
+
+.privacy-page li::marker {
+  color: var(--primary-color);
+}
+
+.privacy-page hr {
+  height: 1px;
+  margin: 2.5rem 0;
+  border: 0;
+  background: var(--privacy-line);
+}
+
+.privacy-page a:not(.privacy-back) {
+  color: var(--primary-color);
+}
+
+.privacy-page a:focus-visible {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.privacy-page .note {
+  margin: 0 0 1.25rem;
+  padding: 1.1rem 1.35rem;
+  border-radius: var(--radius-out);
+  background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+}
+
+.privacy-page .note p {
+  margin: 0;
+}
+
+.privacy-page table {
+  width: 100%;
+  margin: 0 0 1.25rem;
+  border: 1px solid var(--privacy-line);
+  border-spacing: 0;
+  border-radius: var(--radius-out);
+  overflow: hidden;
+}
+
+.privacy-page :is(th, td) {
+  padding: 0.8rem 1.1rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.privacy-page th {
+  background: var(--privacy-surface);
+  font-weight: 650;
+}
+
+.privacy-page td {
+  border-top: 1px solid var(--privacy-line);
+}
+
+.privacy-page td:first-child {
+  width: 40%;
+}
+
+.privacy-page code {
+  padding: 0.15em 0.45em;
+  border-radius: 6px;
+  background: var(--privacy-surface);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .privacy-page {
+    padding: 1.5rem 1.25rem 6rem;
+  }
+
+  .privacy-header {
+    margin: 1.75rem 0 2.25rem;
+  }
+
+  .privacy-page thead {
+    display: none;
+  }
+
+  .privacy-page table,
+  .privacy-page tbody,
+  .privacy-page tr,
+  .privacy-page td {
+    display: block;
+  }
+
+  .privacy-page tr + tr {
+    border-top: 1px solid var(--privacy-line);
+  }
+
+  .privacy-page td,
+  .privacy-page td:first-child {
+    width: auto;
+    padding: 0.35rem 1rem;
+    border: 0;
+  }
+
+  .privacy-page td:first-child {
+    padding-top: 0.85rem;
+  }
+
+  .privacy-page td:last-child {
+    padding-bottom: 0.85rem;
+  }
+}

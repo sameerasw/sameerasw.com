@@ -21,6 +21,7 @@ export default async function nextConfig(phase: string): Promise<NextConfig> {
         return [
           { source: "/essentials/open/:path+", destination: "/essentials/open" },
           { source: "/island/open/:path+", destination: "/island/open" },
+          { source: "/overcast/scenes.json", destination: "/overcast-scenes.json" },
         ];
       },
     }),

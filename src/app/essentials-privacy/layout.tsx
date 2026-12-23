@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import "@/styles/essentials/privacy.css";
 
 export const metadata: Metadata = {
   title: "Essentials - Privacy Policy",
