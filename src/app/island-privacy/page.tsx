@@ -46,7 +46,9 @@ export default function IslandPrivacy() {
           <div className="note">
             <p>
               <strong>Important:</strong> The developer does not receive any of
-              your data, and Island does not share it with third parties.
+              your data, and Island does not share it with third parties. If you
+              connect Island to the Essentials app, the two exchange some
+              information on your phone, as described below.
             </p>
           </div>
 
@@ -176,6 +178,35 @@ export default function IslandPrivacy() {
           <p>
             Island also sees which apps you can launch, for app search, app icons
             and choosing apps in settings. This list stays on your phone.
+          </p>
+
+          <hr />
+
+          <h2>Connecting to Essentials</h2>
+          <p>
+            Essentials is a separate app by the same developer. Connecting it is
+            optional, and nothing is exchanged until you approve Island in
+            Essentials. After that, on your phone only:
+          </p>
+          <ul>
+            <li>
+              <strong>Island tells Essentials</strong> whether the island is on,
+              can be dismissed or is dismissed, and which status bar icons or
+              notification banners to hide. It also sends the brightness and
+              sound mode you choose, and the name of an app when app search
+              checks, unfreezes or bubbles it.
+            </li>
+            <li>
+              <strong>Essentials tells Island</strong> about Bluetooth device
+              names, addresses and battery levels, the active mode, hotspot use,
+              the VPN app, the charging limit, your long press action, and your
+              island settings if you import them.
+            </li>
+          </ul>
+          <p>
+            Island does not send Essentials your notifications, calendar events
+            or anything read through the accessibility service. You can
+            disconnect Island at any time in the island settings in Essentials.
           </p>
 
           <hr />
