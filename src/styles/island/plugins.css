@@ -3,6 +3,18 @@
   --es-accent-glow: light-dark(rgba(58, 85, 200, 0.25), rgba(157, 184, 255, 0.18));
   --es-bg: light-dark(#f6f7fd, #0c0e15);
   --es-card-bg: light-dark(#e7eaf6, #1a1d28);
+  display: flex;
+  flex-direction: column;
+}
+
+.ip-page > .ec-main {
+  flex: 1 0 auto;
+  width: 100%;
+  min-height: 0;
+}
+
+.ip-page > .es-footer {
+  flex-shrink: 0;
 }
 
 .ip-section {
@@ -73,37 +85,8 @@
   font-size: 2rem;
 }
 
-.ip-steps {
-  display: grid;
-  gap: 3px;
-  margin: 0 0 1.25rem;
-  padding: 0;
-  list-style: none;
-  counter-reset: step;
-}
-
-.ip-steps li {
-  position: relative;
-  margin: 0;
-  padding: 1rem 1.2rem 1rem 3rem;
-  border-radius: 6px;
-  background: var(--es-card-bg);
-  line-height: 1.5;
-  counter-increment: step;
-}
-
-.ip-steps li::before {
-  content: counter(step);
-  position: absolute;
-  left: 1.3rem;
-  color: var(--es-accent);
-  font-weight: 700;
-}
-
-.ip-steps li:first-child {
-  border-radius: 20px 20px 6px 6px;
-}
-
-.ip-steps li:last-child {
-  border-radius: 6px 6px 20px 20px;
+.ip-author {
+  color: var(--es-text-soft);
+  font-size: 0.9rem;
+  font-weight: 500;
 }

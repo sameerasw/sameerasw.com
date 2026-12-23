@@ -31,11 +31,7 @@ function PluginCard({ plugin }: { plugin: IslandPlugin }) {
           )}
         </span>
         <h3>{plugin.name}</h3>
-        <p>{plugin.description}</p>
-        <span className="ec-card-meta">
-          {plugin.worksWithIsland ? "Works with Island and Essentials" : "Works with Essentials, needs an update for Island"}
-          <span>By {plugin.author}</span>
-        </span>
+        <span className="ip-author">By {plugin.author}</span>
       </a>
     </li>
   );
@@ -82,20 +78,6 @@ export default function IslandPlugins() {
             note="Made by the community and installed outside Google Play. Check each project before you install it."
             source="github"
           />
-
-          <section className="ip-section">
-            <h2>Turn one on</h2>
-            <ol className="ip-steps">
-              <li>Install the plugin.</li>
-              <li>
-                In Island, scroll to <strong>Island apps</strong> and turn it on. In Essentials, it&apos;s on the Island page.
-              </li>
-              <li>Check the app&apos;s name and tap <strong>Allow</strong>.</li>
-            </ol>
-            <p>
-              If you see that the app doesn&apos;t trust Island, it needs an update from its developer first.
-            </p>
-          </section>
         </main>
         <footer className="es-footer">
           <div className="es-wrap">
