@@ -90,7 +90,8 @@ export default function OvercastPrivacy() {
         <li>
           <strong>Scene catalogue</strong>: When location visualization is on, or
           when you open the scene globe in the app, it downloads a catalogue of scenes from
-          sameerasw.com, at most once a day. Everyone receives the same complete file
+          sameerasw.com, at most once a day or when you refresh the weather yourself.
+          Everyone receives the same complete file
           and your place is matched on your device, so the request does not contain
           your location. As with any website, our hosting provider, Cloudflare,
           processes your IP address to deliver the file. You can see every scene on
