@@ -20,6 +20,7 @@
       "/github-stats.json",
       "/essentials-contributors.json",
       "/essentials-update.json",
+      "/overcast/scenes.json",
       "/api/*",
       "/.well-known/assetlinks.json",
       "/essentials/open/*",

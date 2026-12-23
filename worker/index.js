@@ -12,6 +12,7 @@ const DATA_FILES = {
   "/github-stats.json": "github-stats.json",
   "/essentials-contributors.json": "essentials-contributors.json",
   "/essentials-update.json": "essentials-update.json",
+  "/overcast/scenes.json": "overcast-scenes.json",
   "/api/github-stats": "github-stats.json",
   "/api/essentials-contributors": "essentials-contributors.json",
 };
