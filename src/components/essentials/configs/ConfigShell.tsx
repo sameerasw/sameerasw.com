@@ -1,9 +1,8 @@
 import Link from "next/link";
+import BackgroundShapes from "@/components/essentials/BackgroundShapes";
 import EssentialsClient from "@/components/essentials/EssentialsClient";
 import "@/styles/essentials/essentials.css";
 import "@/styles/essentials/configs.css";
-
-const SHAPES = ["", " es-bg-cookie", " es-bg-burst"];
 
 export default function ConfigShell({
   back,
@@ -15,11 +14,7 @@ export default function ConfigShell({
   return (
     <EssentialsClient>
       <div className="essentials-page">
-        {SHAPES.map((shape) => (
-          <svg key={shape} className={`es-bg-flower${shape}`} viewBox="-2 -2 204 204" fill="none" aria-hidden="true">
-            <path stroke="currentColor" strokeWidth={1} vectorEffect="non-scaling-stroke" />
-          </svg>
-        ))}
+        <BackgroundShapes />
         <main className="es-wrap ec-main">
           <Link href={back.href} className="ec-back">
             <span className="material-symbols-rounded" aria-hidden="true">arrow_back</span>
