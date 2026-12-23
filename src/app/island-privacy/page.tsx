@@ -211,6 +211,25 @@ export default function IslandPrivacy() {
 
           <hr />
 
+          <h2>Other Apps on Your Island</h2>
+          <p>
+            Apps that support Island, such as Overcast and AirSync, can show
+            their own content on it. This is optional, and nothing happens until
+            you allow an app in Island. Island then sends that app only how to
+            draw its content: the island&apos;s size, layout and accent colour,
+            the screen density and font size, whether power saving is on, and
+            your taps on that app&apos;s own content.
+          </p>
+          <p>
+            It does not send your notifications, calendar events or settings.
+            You can turn an app off at any time. What the app itself does is
+            covered by its own privacy policy. If you also allow Essentials
+            here, it shows Conscious gate, Caffeinate and your trips the same
+            way.
+          </p>
+
+          <hr />
+
           <h2>Network Use</h2>
           <p>
             Island only makes its own network requests to a Starlink dish on your
