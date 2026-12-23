@@ -33,7 +33,7 @@ export default function OvercastPrivacy() {
                 designed as a clean, local-first weather forecast app for Android.
                 Your location and personal details stay entirely in your control.
                 <br />
-                <strong>Effective date</strong>: October 8, 2026
+                <strong>Effective date</strong>: December 24, 2026
               </p>
             </div>
           </div>
@@ -55,9 +55,9 @@ export default function OvercastPrivacy() {
           <p>Overcast guarantees that:</p>
           <ul>
             <li>
-              <strong>Zero server tracking or telemetry</strong>: We do not operate
-              any intermediate servers, analytics SDKs, advertising frameworks, or
-              tracking libraries.
+              <strong>Zero server tracking or telemetry</strong>: Your location and
+              weather requests never pass through a server of ours, and the app has no
+              analytics SDKs, advertising frameworks, or tracking libraries.
             </li>
             <li>
               <strong>No account required</strong>: No login, email signup, or user
@@ -92,6 +92,42 @@ export default function OvercastPrivacy() {
               <strong>Manual City Search</strong>: If you choose not to grant location
               permissions, you can search for and select cities manually.
             </li>
+            <li>
+              <strong>Precise Location</strong>: Optional. If granted, it is used in
+              place of your approximate location to pinpoint the forecast, radar and
+              wind for where you are.
+            </li>
+          </ul>
+
+          <hr />
+
+          <h2>Location Scenes</h2>
+          <p>
+            If you turn on location visualization, Overcast shows a landscape that
+            matches your place behind the weather:
+          </p>
+          <ul>
+            <li>
+              <strong>Scene catalogue</strong>: When location visualization is on, or
+              when you open the scene globe, the app downloads a catalogue of scenes from
+              sameerasw.com, at most once a day. Everyone receives the same complete file
+              and your place is matched on your device, so the request does not contain
+              your location. As with any website, our hosting provider, Cloudflare,
+              processes your IP address to deliver the file.
+            </li>
+            <li>
+              <strong>Other places</strong>: If the catalogue has no scene for your
+              place, its coordinates and name are sent to Open-Meteo to choose a general
+              landscape, such as a coast or mountains.
+            </li>
+            <li>
+              <strong>Contributing a scene</strong>: This is optional and opens a GitHub
+              issue in your browser with the place you searched for filled in. Issues,
+              including any photos you attach, are public and handled under
+              GitHub&apos;s privacy policy. Photos can contain hidden details such as
+              where they were taken, so remove those first if you do not want to share
+              them.
+            </li>
           </ul>
 
           <hr />
@@ -121,6 +157,15 @@ export default function OvercastPrivacy() {
               </tr>
               <tr>
                 <td>
+                  <code>ACCESS_FINE_LOCATION</code>
+                </td>
+                <td>
+                  Optional. Used to pinpoint the forecast, radar and wind for exactly
+                  where you are.
+                </td>
+              </tr>
+              <tr>
+                <td>
                   <code>ACCESS_BACKGROUND_LOCATION</code>
                 </td>
                 <td>
@@ -134,7 +179,16 @@ export default function OvercastPrivacy() {
                 </td>
                 <td>
                   Required to connect to weather data providers and download current
-                  forecasts, alerts, and hourly details.
+                  forecasts, alerts, hourly details, and location scenes.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code>CAMERA</code>
+                </td>
+                <td>
+                  Optional. Shows a live camera view behind the sky view. The app does
+                  not save or send what the camera sees.
                 </td>
               </tr>
               <tr>
