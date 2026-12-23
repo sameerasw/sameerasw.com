@@ -139,8 +139,8 @@ export default function IslandPrivacy() {
                   <code>ACCESS_LOCAL_NETWORK</code>, <code>INTERNET</code>
                 </td>
                 <td>
-                  Optional feature. Reads the status of a Starlink dish on your
-                  own network.
+                  Optional features. Reads the status of a Starlink dish on your
+                  own network, and downloads a shared config when you open one.
                 </td>
               </tr>
               <tr>
@@ -237,9 +237,23 @@ export default function IslandPrivacy() {
 
           <h2>Network Use</h2>
           <p>
-            Island only makes its own network requests to a Starlink dish on your
-            local network, and only when you turn that feature on. Links you tap
-            open in another app, which has its own privacy policy.
+            Island only makes its own network requests in two cases, and only when
+            you choose to:
+          </p>
+          <ul>
+            <li>
+              <strong>Starlink:</strong> to a dish on your local network, when you
+              turn that feature on.
+            </li>
+            <li>
+              <strong>Configs from the website:</strong> when you open a shared
+              config in Island, it downloads that file from sameerasw.com. As with
+              any website, the server receives your IP address. None of your
+              settings are sent.
+            </li>
+          </ul>
+          <p>
+            Links you tap open in another app, which has its own privacy policy.
           </p>
 
           <hr />

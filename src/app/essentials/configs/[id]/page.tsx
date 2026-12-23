@@ -4,8 +4,10 @@ import ConfigPreview from "@/components/essentials/configs/ConfigPreview";
 import ConfigShell from "@/components/essentials/configs/ConfigShell";
 import FeaturedBadge from "@/components/essentials/configs/FeaturedBadge";
 import ImportButton from "@/components/essentials/configs/ImportButton";
+import IslandImportButton from "@/components/essentials/configs/IslandImportButton";
 import { getConfigParams, getConfigs, getPlugins, getSettings } from "@/lib/essentialsConfigs";
 import { CARD_SIZE, CONFIG_REPO_URL, FEATURES, SECTIONS, deviceName, formatDate } from "@/lib/essentialsFeatures";
+import { ISLAND_FEATURES } from "@/lib/islandLink";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -38,6 +40,7 @@ export default async function EssentialsConfigPage(props: Props) {
   const feature = FEATURES[config.feature];
   const plugins = getPlugins(config);
   const device = deviceName(config.device);
+  const inIsland = ISLAND_FEATURES.includes(config.feature);
   const reportUrl = `${CONFIG_REPO_URL}/issues/new?template=report-config.yml&config=${config.id}`;
 
   return (
@@ -60,6 +63,7 @@ export default async function EssentialsConfigPage(props: Props) {
 
           <div className="ec-actions">
             <ImportButton id={config.id} />
+            {inIsland && <IslandImportButton id={config.id} />}
             <a
               href={`/essentials/configs/data/${config.id}.json`}
               download={`${config.id}.essentials.json`}
@@ -70,8 +74,9 @@ export default async function EssentialsConfigPage(props: Props) {
             </a>
           </div>
           <p className="ec-hint">
-            You can choose which sections to apply in the app. If importing doesn&apos;t work, update Essentials, or
-            download the file and import it from the {feature.label} help sheet.
+            You can choose which sections to apply in the app. If importing doesn&apos;t work, update{" "}
+            {inIsland ? "the app" : "Essentials"}, or download the file and import it from the {feature.label} help sheet
+            {inIsland && " in Essentials, or from Settings in Island"}.
           </p>
 
           {config.displays.length > 0 && (
