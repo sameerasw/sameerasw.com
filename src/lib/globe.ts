@@ -28,7 +28,7 @@ export function wrapDegrees(degrees: number): number {
   return wrapped <= -180 ? wrapped + 360 : wrapped;
 }
 
-function wrapRadians(radians: number): number {
+export function wrapRadians(radians: number): number {
   return radians - 2 * Math.PI * Math.round(radians / (2 * Math.PI));
 }
 
@@ -42,6 +42,18 @@ export function projection(latitude: number, longitude: number) {
     const along = x * cosLon + y * sinLon;
     return [y * cosLon - x * sinLon, cosLat * z - sinLat * along, sinLat * z + cosLat * along];
   };
+}
+
+const UPRIGHT_RADIUS = 0.35;
+const OUTWARD_RADIUS = 0.7;
+
+// Clockwise from up. Upright around the middle of the globe, easing to point away from its centre towards the rim.
+export function outwardAngle(x: number, y: number): number {
+  const distance = Math.hypot(x, y);
+  if (distance <= UPRIGHT_RADIUS) return 0;
+  const t = Math.min(1, (distance - UPRIGHT_RADIUS) / (OUTWARD_RADIUS - UPRIGHT_RADIUS));
+  const outward = t * t * (3 - 2 * t);
+  return Math.atan2((x / distance) * outward, (y / distance) * outward + 1 - outward);
 }
 
 export type Project = ReturnType<typeof projection>;

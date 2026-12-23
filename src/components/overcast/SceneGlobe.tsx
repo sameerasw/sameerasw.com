@@ -8,9 +8,11 @@ import {
   type Vec3,
   parseLand,
   projection,
+  outwardAngle,
   traceLand,
   unit,
   wrapDegrees,
+  wrapRadians,
 } from "@/lib/globe";
 
 const CONTRIBUTE_URL = "https://github.com/sameerasw/Overcast/issues/new?template=scene_contribution.yml";
@@ -42,6 +44,8 @@ type Marker = {
 
 type Focus = { from: [number, number, number]; turn: number; to: [number, number]; start: number };
 
+const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
 
 function makeStars(count: number): { point: Vec3; size: number }[] {
@@ -66,7 +70,11 @@ export default function SceneGlobe() {
   const [scenes, setScenes] = useState<PlaceScene[]>([]);
   const [failed, setFailed] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [listOpen, setListOpen] = useState(false);
+  const [query, setQuery] = useState("");
   const selected = scenes.find((scene) => scene.id === selectedId) ?? null;
+  const needle = plain(query.trim());
+  const matches = scenes.filter((scene) => plain(`${scene.name} ${scene.country}`).includes(needle));
 
   const select = useCallback((id: string | null) => {
     selectedRef.current = id;
@@ -112,7 +120,7 @@ export default function SceneGlobe() {
           pop: 0,
           speed: 0,
         }));
-        setScenes(catalog.scenes);
+        setScenes([...catalog.scenes].sort((a, b) => a.name.localeCompare(b.name)));
       })
       .catch((error) => {
         if (!controller.signal.aborted) {
@@ -125,7 +133,9 @@ export default function SceneGlobe() {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && selectedRef.current) select(null);
+      if (event.key !== "Escape") return;
+      if (selectedRef.current) select(null);
+      else setListOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -179,7 +189,13 @@ export default function SceneGlobe() {
     const markerAt = (x: number, y: number) => {
       const markers = markersRef.current;
       const landmark = markers
-        .filter((m) => m.shown && Math.abs(x - m.x) < MARKER_SIZE / 2 && y > m.y - MARKER_SIZE && y < m.y + 12)
+        .filter((m) => {
+          const dx = x - m.x;
+          const dy = y - m.y;
+          const along = dx * Math.sin(m.tilt) - dy * Math.cos(m.tilt);
+          const across = dx * Math.cos(m.tilt) + dy * Math.sin(m.tilt);
+          return m.shown && Math.abs(across) < MARKER_SIZE / 2 && along > -12 && along < MARKER_SIZE;
+        })
         .sort((a, b) => b.depth - a.depth)[0];
       if (landmark) return landmark;
       return markers
@@ -279,7 +295,8 @@ export default function SceneGlobe() {
         const [x, y, depth] = project(marker.point);
         marker.x = width / 2 + x * scale;
         marker.y = height * center - y * scale;
-        marker.tilt = (x * 38 * Math.PI) / 180;
+        const turnBy = wrapRadians(outwardAngle(x, y) - marker.tilt);
+        marker.tilt += marker.pop < 0.01 || still.matches ? turnBy : turnBy * (1 - Math.exp(-8 * dt));
         marker.depth = depth;
       }
       // Landmarks already standing keep their spot, so crowded ones don't trade places while the globe turns.
@@ -365,7 +382,7 @@ export default function SceneGlobe() {
         context.fillStyle = colors.shade;
         context.globalAlpha = 0.35 * fade;
         context.beginPath();
-        context.ellipse(marker.x, marker.y, 19 * scale, 4 * scale, 0, 0, Math.PI * 2);
+        context.ellipse(marker.x, marker.y, 19 * scale, 5 * scale, marker.tilt, 0, Math.PI * 2);
         context.fill();
         context.save();
         context.translate(marker.x, marker.y);
@@ -405,10 +422,63 @@ export default function SceneGlobe() {
       <canvas ref={canvasRef} className="og-canvas" aria-hidden="true" />
 
       <header className="og-header">
-        <Link href="/" className="og-round" aria-label="Home">
-          <span className="material-symbols-rounded" aria-hidden="true">arrow_back</span>
-        </Link>
-        <h1>Scene globe</h1>
+        <div className={`og-panel${listOpen ? " is-open" : ""}`}>
+          <div className="og-panel-bar">
+            <Link href="/" className="og-icon" aria-label="Home">
+              <span className="material-symbols-rounded" aria-hidden="true">arrow_back</span>
+            </Link>
+            <h1>Scene globe</h1>
+            <button
+              type="button"
+              className="og-icon og-toggle"
+              aria-label={listOpen ? "Hide places" : "Show places"}
+              aria-expanded={listOpen}
+              aria-controls="og-list"
+              onClick={() => setListOpen(!listOpen)}
+            >
+              <span className="material-symbols-rounded" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+          <div id="og-list" className="og-list" inert={!listOpen}>
+            <div className="og-list-inner">
+              <label className="og-search">
+                <span className="material-symbols-rounded" aria-hidden="true">search</span>
+                <input
+                  type="search"
+                  value={query}
+                  placeholder="Search places"
+                  aria-label="Search places"
+                  onChange={(event) => setQuery(event.target.value)}
+                />
+              </label>
+              <ul>
+                {matches.map((scene) => (
+                  <li key={scene.id}>
+                    <button
+                      type="button"
+                      aria-pressed={scene.id === selectedId}
+                      onClick={() => {
+                        select(scene.id);
+                        if (window.matchMedia("(max-width: 750px)").matches) setListOpen(false);
+                      }}
+                    >
+                      <svg viewBox="0 0 64 64" aria-hidden="true">
+                        {scene.landmark.map((layer, index) => (
+                          <path key={index} d={layer.path} fillOpacity={layer.alpha} fillRule={layer.evenOdd ? "evenodd" : "nonzero"} />
+                        ))}
+                      </svg>
+                      <span>
+                        <strong>{scene.name}</strong>
+                        <small>{scene.country}</small>
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              {scenes.length > 0 && matches.length === 0 && <p>No places found</p>}
+            </div>
+          </div>
+        </div>
         <a href={CONTRIBUTE_URL} target="_blank" rel="noopener noreferrer" className="og-contribute">
           <span className="material-symbols-rounded" aria-hidden="true">photo_camera</span>
           Contribute
@@ -435,19 +505,6 @@ export default function SceneGlobe() {
             </div>
           </section>
         )}
-        <ul className="og-places">
-          {scenes.map((scene) => (
-            <li key={scene.id}>
-              <button
-                type="button"
-                aria-pressed={scene.id === selectedId}
-                onClick={() => select(scene.id === selectedId ? null : scene.id)}
-              >
-                {scene.name}
-              </button>
-            </li>
-          ))}
-        </ul>
         <footer className="og-footer">
           <span>Overcast</span>
           <a href={PLAY_URL} target="_blank" rel="noopener noreferrer">Google Play</a>
