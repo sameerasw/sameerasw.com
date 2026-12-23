@@ -194,13 +194,18 @@ export default function IslandPrivacy() {
               can be dismissed or is dismissed, and which status bar icons or
               notification banners to hide. It also sends the brightness and
               sound mode you choose, and the name of an app when app search
-              checks, unfreezes or bubbles it.
+              checks, unfreezes or bubbles it. With Duo, it sends whether Duo is
+              on, which gesture you made, and where the ring is if adaptive
+              contrast is on.
             </li>
             <li>
               <strong>Essentials tells Island</strong> about Bluetooth device
               names, addresses and battery levels, the active mode, hotspot use,
-              the VPN app, the charging limit, your long press action, and your
-              island settings if you import them.
+              the VPN app, the charging limit, your long press and Duo
+              actions, and your island settings if you import them. With
+              adaptive contrast on, Essentials measures how bright the screen
+              behind the ring is, and tells Island only whether it is light or
+              dark.
             </li>
           </ul>
           <p>
