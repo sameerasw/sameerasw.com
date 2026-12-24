@@ -2,6 +2,9 @@
     "latest_version": "23.2",
     "changelog": "https://github.com/sameerasw/essentials/releases/tag/v23.2",
     "apk_url": "https://github.com/sameerasw/essentials/releases/download/v23.2/app-release.apk",
+    "full": {
+        "apk_url": "https://github.com/sameerasw/essentials/releases/download/v23.2/app-release-full.apk"
+    },
     "wear": {
         "latest_version": "10.0-beta.2",
         "changelog": "https://github.com/sameerasw/essentials-wear/releases/tag/v10.0-beta.2",
