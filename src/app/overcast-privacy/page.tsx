@@ -81,6 +81,37 @@ export default function OvercastPrivacy() {
 
       <hr />
 
+      <h2>AI Features</h2>
+      <p>
+        The Weather Brief and Ask Overcast are off until you choose an AI provider in
+        settings:
+      </p>
+      <ul>
+        <li>
+          <strong>What is sent</strong>: The forecast for the place you are viewing,
+          including its local times and active weather alerts and, for Ask Overcast, the
+          questions you type and the earlier messages in that conversation. The app does not add the
+          place name or its coordinates, although an alert can mention an area.
+        </li>
+        <li>
+          <strong>Where it goes</strong>: Directly to the provider you chose, such as
+          Gemini, OpenAI or OpenRouter, using your own API key and under that
+          provider&apos;s privacy policy. With on-device AI, it is processed on your
+          phone.
+        </li>
+        <li>
+          <strong>When it is sent</strong>: The Weather Brief updates while you use the
+          app. Ask Overcast only sends something when you ask a question.
+        </li>
+        <li>
+          <strong>What is kept</strong>: The latest briefs are stored on your device. Ask
+          Overcast conversations are not saved by the app and disappear when you close
+          them.
+        </li>
+      </ul>
+
+      <hr />
+
       <h2>Location Scenes</h2>
       <p>
         If you turn on location visualization, Overcast shows a landscape that
