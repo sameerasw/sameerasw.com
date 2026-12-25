@@ -7,6 +7,9 @@
 	"triggers": {
 		"crons": ["0 5 * * *"]
 	},
+	// The image renderer builds a fallback font URL as it loads, which needs a base
+	"define": { "import.meta.url": "\"https://sameerasw.com/\"" },
+	"rules": [{ "type": "Data", "globs": ["**/*.ttf"], "fallthrough": true }],
 	"assets": {
 		"directory": "./out",
 		"binding": "ASSETS",
@@ -25,6 +28,7 @@
       "/.well-known/assetlinks.json",
       "/essentials/open/*",
       "/island/open/*",
+      "/og/link/*",
       "/.netlify/*"
     ],
 		"not_found_handling": "404-page",

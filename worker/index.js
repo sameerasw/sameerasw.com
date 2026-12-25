@@ -1,6 +1,7 @@
 import handleTrial from "./trial.js";
 import handleAssetLinks from "./assetlinks.js";
 import withLinkPreview from "./configPreview.js";
+import handleLinkCard from "./linkCard.jsx";
 import handleGumroadPing from "./gumroadPing.js";
 import { handleCoffeeWebhook, handleCoffeeEvents } from "./coffee.js";
 
@@ -20,7 +21,7 @@ const DATA_FILES = {
 };
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     if (url.pathname.replace(/\/$/, "") === "/.netlify/functions/trial") {
@@ -41,6 +42,10 @@ export default {
 
     if (url.pathname === "/.well-known/assetlinks.json") {
       return handleAssetLinks();
+    }
+
+    if (url.pathname.startsWith("/og/link/")) {
+      return handleLinkCard(request, env, ctx);
     }
 
     if (url.pathname.startsWith("/essentials/open/")) {

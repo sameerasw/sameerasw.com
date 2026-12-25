@@ -3,7 +3,9 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
 import { CARD_SIZE } from "@/lib/essentialsFeatures";
-import { BRANDS, getShareCards, logoFile, type ShareCard } from "@/lib/shareCards";
+import type { ShareCard } from "@/lib/brands";
+import cardLayout from "@/lib/cardLayout";
+import { getShareCards, logoFile } from "@/lib/shareCards";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -40,26 +42,7 @@ function logo(app: ShareCard["app"]) {
 export async function GET(_: Request, { params }: { params: Promise<{ slug: string[] }> }) {
   const { slug } = await params;
   const card = (await getShareCards())[slug.join("/").replace(/\.jpg$/, "")];
-  const brand = BRANDS[card.app];
-  const mark = await logo(card.app);
-  const description = card.description && card.description.length > 130 ? `${card.description.slice(0, 127).trimEnd()}…` : card.description;
-
-  const image = new ImageResponse(
-    (
-      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", gap: 56, padding: 80, background: brand.background, color: "#f0f0f0", fontFamily: "Text" }}>
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", flex: 1, gap: 24 }}>
-          <div style={{ display: "flex", color: brand.accent, fontSize: 30 }}>{card.eyebrow}</div>
-          <div style={{ display: "block", fontFamily: "Wide", fontSize: card.title.length > 28 ? 60 : 80, lineHeight: 1.1, letterSpacing: -1, lineClamp: 3 }}>
-            {card.title}
-          </div>
-          {description ? <div style={{ display: "flex", color: "#aebbb5", fontSize: 32, lineHeight: 1.35 }}>{description}</div> : null}
-          <div style={{ display: "flex", color: "#6f7d77", fontSize: 26, marginTop: 16 }}>sameerasw.com</div>
-        </div>
-        <img src={mark} width={280} height={280} alt="" />
-      </div>
-    ),
-    { ...CARD_SIZE, fonts },
-  );
+  const image = new ImageResponse(cardLayout(card, await logo(card.app)), { ...CARD_SIZE, fonts });
   const jpeg = await sharp(Buffer.from(await image.arrayBuffer())).jpeg({ quality: 85 }).toBuffer();
   return new Response(new Uint8Array(jpeg), { headers: { "Content-Type": "image/jpeg" } });
 }

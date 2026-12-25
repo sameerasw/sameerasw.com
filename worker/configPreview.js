@@ -21,7 +21,7 @@ async function describeConfig(url, env) {
 /** Gives a link that opens in an app a preview of where it leads. */
 export default async function withLinkPreview(page, url, env) {
   if (!page.ok) return page;
-  const preview = (await describeConfig(url, env)) ?? describeDeepLink(url.pathname);
+  const preview = (await describeConfig(url, env)) ?? (await describeDeepLink(url.pathname));
   if (!preview) return page;
 
   const { title, description } = preview;
