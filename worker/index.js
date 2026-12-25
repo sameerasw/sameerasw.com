@@ -2,6 +2,7 @@ import handleTrial from "./trial.js";
 import handleAssetLinks from "./assetlinks.js";
 import withConfigPreview from "./configPreview.js";
 import handleGumroadPing from "./gumroadPing.js";
+import { handleCoffeeWebhook, handleCoffeeEvents } from "./coffee.js";
 
 const DATA_FILES = {
   "/unsplash-today.json": "unsplash-today.json",
@@ -28,6 +29,14 @@ export default {
 
     if (url.pathname.replace(/\/$/, "") === "/api/gumroad/ping") {
       return handleGumroadPing(request, env);
+    }
+
+    if (url.pathname.replace(/\/$/, "") === "/api/coffee/webhook") {
+      return handleCoffeeWebhook(request, env);
+    }
+
+    if (url.pathname.replace(/\/$/, "") === "/api/coffee/events") {
+      return handleCoffeeEvents(request, env);
     }
 
     if (url.pathname === "/.well-known/assetlinks.json") {
