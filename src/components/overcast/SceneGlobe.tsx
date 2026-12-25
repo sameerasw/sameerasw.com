@@ -18,7 +18,8 @@ import {
 const CONTRIBUTE_URL = "https://github.com/sameerasw/Overcast/issues/new?template=scene_contribution.yml";
 const PLAY_URL = "https://play.google.com/store/apps/details?id=com.sameerasw.overcast";
 const MIN_ZOOM = 0.8;
-const MAX_ZOOM = 16;
+const MAX_ZOOM = 64;
+const SPIN_MAX_ZOOM = 3;
 const FOCUS_ZOOM = 2.4;
 const MARKER_SIZE = 72;
 const LANDMARK_SIZE = 64;
@@ -281,7 +282,7 @@ export default function SceneGlobe() {
         view.latitude = clamp(view.latitude + spinY * dt, -85, 85);
         spinX *= Math.exp(-2.4 * dt);
         spinY *= Math.exp(-2.4 * dt);
-        if (!still.matches && !selectedRef.current) {
+        if (!still.matches && !selectedRef.current && view.zoom <= SPIN_MAX_ZOOM) {
           view.longitude = wrapDegrees(view.longitude + (5 * clamp((idle - 2.5) / 2, 0, 1) * dt) / view.zoom);
         }
       }
