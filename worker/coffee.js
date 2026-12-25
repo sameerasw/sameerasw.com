@@ -93,6 +93,7 @@ function toRecord({ type, created, data }) {
     coffees: family === "donation" ? data.coffee_count : undefined,
     name: data.supporter_name || undefined,
     title: titleOf(data) || undefined,
+    txn: (isPayment ? data.transaction_id : data.psp_id) || undefined,
     note: data.support_note || undefined,
   });
 }
