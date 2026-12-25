@@ -1,6 +1,7 @@
 import handleTrial from "./trial.js";
 import handleAssetLinks from "./assetlinks.js";
 import withConfigPreview from "./configPreview.js";
+import handleGumroadPing from "./gumroadPing.js";
 
 const DATA_FILES = {
   "/unsplash-today.json": "unsplash-today.json",
@@ -23,6 +24,10 @@ export default {
 
     if (url.pathname.replace(/\/$/, "") === "/.netlify/functions/trial") {
       return handleTrial(request, env);
+    }
+
+    if (url.pathname.replace(/\/$/, "") === "/api/gumroad/ping") {
+      return handleGumroadPing(request, env);
     }
 
     if (url.pathname === "/.well-known/assetlinks.json") {
