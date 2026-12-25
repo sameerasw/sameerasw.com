@@ -1,6 +1,6 @@
 import handleTrial from "./trial.js";
 import handleAssetLinks from "./assetlinks.js";
-import withConfigPreview from "./configPreview.js";
+import withLinkPreview from "./configPreview.js";
 import handleGumroadPing from "./gumroadPing.js";
 import { handleCoffeeWebhook, handleCoffeeEvents } from "./coffee.js";
 
@@ -45,12 +45,12 @@ export default {
 
     if (url.pathname.startsWith("/essentials/open/")) {
       const page = await env.ASSETS.fetch(new Request(new URL("/essentials/open", url), request));
-      return withConfigPreview(page, url, env);
+      return withLinkPreview(page, url, env);
     }
 
     if (url.pathname.startsWith("/island/open/")) {
       const page = await env.ASSETS.fetch(new Request(new URL("/island/open", url), request));
-      return withConfigPreview(page, url, env);
+      return withLinkPreview(page, url, env);
     }
 
     const key = DATA_FILES[url.pathname.replace(/\/$/, "")];

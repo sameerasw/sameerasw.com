@@ -1,0 +1,3156 @@
+{
+ "essentials": {
+  "sound-mode-tile": {
+   "title": "Sound mode tile",
+   "description": "QS tile to toggle sound mode"
+  },
+  "sound-mode-tile/sound_mode_show_slider": {
+   "title": "Show slider",
+   "description": "Show volume slider in tile",
+   "parent": "Sound mode tile"
+  },
+  "sound-mode-tile/sound_mode_cycle_behavior": {
+   "title": "Cycle Behavior",
+   "description": "Choose modes to cycle through",
+   "parent": "Sound mode tile"
+  },
+  "call-vibrations": {
+   "title": "Call vibrations",
+   "description": "Vibrate for call actions"
+  },
+  "disable-safe-volume-warning": {
+   "title": "Disable safe volume warning",
+   "description": "Suppress loud volume dialog"
+  },
+  "sound": {
+   "title": "Sound and Haptics",
+   "description": "Volume and haptic features"
+  },
+  "security": {
+   "title": "Security and Privacy",
+   "description": "Protect and secure your device"
+  },
+  "notifications": {
+   "title": "Notifications and Alerts",
+   "description": "Never miss your priorities"
+  },
+  "input": {
+   "title": "Input and Actions",
+   "description": "Control your device with ease"
+  },
+  "power-and-battery": {
+   "title": "Power and battery",
+   "description": "Optimize the power draw"
+  },
+  "widgets": {
+   "title": "Widgets",
+   "description": "At a glance on your home screen"
+  },
+  "display": {
+   "title": "Display",
+   "description": "Visuals to enhance your experience"
+  },
+  "navigation": {
+   "title": "Navigation",
+   "description": "Gesture bar, navigation gestures and navigation bar tweaks"
+  },
+  "navigation/split_screen_gesture_toggle": {
+   "title": "Split screen gesture",
+   "description": "Swipe up with 2 fingers from the bottom to split or unsplit the current app",
+   "parent": "Navigation"
+  },
+  "back-gesture": {
+   "title": "Back gesture",
+   "description": "Edge widths and per-app back gesture"
+  },
+  "back-gesture/back_gesture_left_width": {
+   "title": "Left edge width",
+   "description": "How far in from the edge a swipe triggers back",
+   "parent": "Back gesture"
+  },
+  "back-gesture/back_gesture_right_width": {
+   "title": "Right edge width",
+   "description": "How far in from the edge a swipe triggers back",
+   "parent": "Back gesture"
+  },
+  "back-gesture/back_gesture_apps": {
+   "title": "Add app",
+   "description": "Use different edge widths while an app is open",
+   "parent": "Back gesture"
+  },
+  "essentials-on-display": {
+   "title": "Essentials On Display",
+   "description": "Glance at media and info on AOD"
+  },
+  "always-on-display": {
+   "title": "Always on Display",
+   "description": "Show time and info while screen off"
+  },
+  "aod-wallpaper": {
+   "title": "Wallpaper on AOD",
+   "description": "Using an overlay"
+  },
+  "text-and-animations": {
+   "title": "Scale and Animations",
+   "description": "Adjust system scale and animations"
+  },
+  "screen-refresh-rate": {
+   "title": "Screen Refresh Rate",
+   "description": "Set a fixed or ranged screen refresh rate"
+  },
+  "screen-refresh-rate/refresh_rate_mode": {
+   "title": "Refresh Rate Mode",
+   "description": "Switch between fixed and ranged refresh rate control",
+   "parent": "Screen Refresh Rate"
+  },
+  "screen-refresh-rate/refresh_rate_fixed": {
+   "title": "Fixed Refresh Rate",
+   "description": "Lock the display to one custom refresh rate",
+   "parent": "Screen Refresh Rate"
+  },
+  "screen-refresh-rate/refresh_rate_range": {
+   "title": "Refresh Rate Range",
+   "description": "Configure separate minimum and peak refresh rates",
+   "parent": "Screen Refresh Rate"
+  },
+  "screen-refresh-rate/refresh_rate_reset": {
+   "title": "Reset Refresh Rate",
+   "description": "Clear the custom refresh rate override",
+   "parent": "Screen Refresh Rate"
+  },
+  "lock-screen-clock": {
+   "title": "Lock screen clock",
+   "description": "Customize lock screen clock on Pixels"
+  },
+  "networks": {
+   "title": "Networks",
+   "description": "Control radios and networks"
+  },
+  "network-download-rate-limit": {
+   "title": "Network download rate limit",
+   "description": "Limit system-wide download speed"
+  },
+  "mobile-data-always-on": {
+   "title": "Mobile data always on",
+   "description": "Keep mobile data active even when Wi-Fi is connected"
+  },
+  "wireless-display-certification": {
+   "title": "Wireless display certification",
+   "description": "Show options for wireless display certification"
+  },
+  "stay-on-weak-wi-fi": {
+   "title": "Stay on weak Wi-Fi",
+   "description": "Keep Wi-Fi preferred over mobile data when the signal is weak"
+  },
+  "sim-names": {
+   "title": "SIM names",
+   "description": "Rename carrier display name for active SIM cards"
+  },
+  "watch": {
+   "title": "Watch",
+   "description": "Integrations with WearOS"
+  },
+  "screen-off-widget": {
+   "title": "Screen off widget",
+   "description": "Invisible widget to turn the screen off"
+  },
+  "screen-off-widget/haptic_picker": {
+   "title": "Widget Haptic feedback",
+   "description": "Pick haptic feedback for widget taps",
+   "parent": "Screen off widget"
+  },
+  "pixel-searchbar": {
+   "title": "Replace searchbar",
+   "description": "Replace Pixel Launcher default searchbar."
+  },
+  "statusbar-icons": {
+   "title": "Statusbar icons",
+   "description": "Control statusbar icons visibility"
+  },
+  "statusbar-icons/smart_wifi": {
+   "title": "Smart WiFi",
+   "description": "Hide mobile data when WiFi is connected",
+   "parent": "Statusbar icons"
+  },
+  "statusbar-icons/smart_data": {
+   "title": "Smart Data",
+   "description": "Hide mobile data in certain modes",
+   "parent": "Statusbar icons"
+  },
+  "statusbar-icons/reset_icons": {
+   "title": "Reset All Icons",
+   "description": "Reset status bar icon visibility to default",
+   "parent": "Statusbar icons"
+  },
+  "statusbar-icons/clock_seconds": {
+   "title": "Clock Seconds",
+   "description": "Show seconds in status bar clock",
+   "parent": "Statusbar icons"
+  },
+  "statusbar-icons/battery_percentage": {
+   "title": "Battery Percentage",
+   "description": "Configure battery percentage visibility",
+   "parent": "Statusbar icons"
+  },
+  "statusbar-icons/privacy_chip": {
+   "title": "Privacy Chips",
+   "description": "Show indicator when camera or mic is in use",
+   "parent": "Statusbar icons"
+  },
+  "status-glance": {
+   "title": "Status glance",
+   "description": "At a glance overlay"
+  },
+  "duo": {
+   "title": "Duo",
+   "description": "This doesn't fold"
+  },
+  "island": {
+   "title": "Island",
+   "description": "Dynamic island"
+  },
+  "island/island_show_time_battery": {
+   "title": "Time",
+   "description": "",
+   "parent": "Island"
+  },
+  "island/island_show_battery": {
+   "title": "Battery",
+   "description": "Battery style",
+   "parent": "Island"
+  },
+  "island/island_show_timers": {
+   "title": "Timers and stopwatches",
+   "description": "Stopwatch",
+   "parent": "Island"
+  },
+  "island/island_show_navigation": {
+   "title": "Navigation",
+   "description": "Next turn and distance from Maps and other navigation apps",
+   "parent": "Island"
+  },
+  "island/island_show_hotspot": {
+   "title": "Hotspot",
+   "description": "Shows while your hotspot is on, with connected devices and data shared",
+   "parent": "Island"
+  },
+  "island/island_show_device_state": {
+   "title": "Device state",
+   "description": "Show the lock state of your device",
+   "parent": "Island"
+  },
+  "island/island_show_starlink": {
+   "title": "Starlink",
+   "description": "Shows dish status while connected to a Starlink network",
+   "parent": "Island"
+  },
+  "island/island_show_caffeinate": {
+   "title": "Caffeinate",
+   "description": "Screen is being kept awake",
+   "parent": "Island"
+  },
+  "island/island_show_travel": {
+   "title": "Are we there yet?",
+   "description": "Pause",
+   "parent": "Island"
+  },
+  "island/island_show_alarm": {
+   "title": "Alarm",
+   "description": "Show alarms within",
+   "parent": "Island"
+  },
+  "island/island_show_sound_mode": {
+   "title": "Sound mode",
+   "description": "Vibrate",
+   "parent": "Island"
+  },
+  "island/island_notif_keep_progress": {
+   "title": "Live updates",
+   "description": "Show downloads and other ongoing progress",
+   "parent": "Island"
+  },
+  "island/island_brief_enabled": {
+   "title": "Brief",
+   "description": "Get a brief of what's going on",
+   "parent": "Island"
+  },
+  "island/island_show_devices": {
+   "title": "Devices",
+   "description": "Connected",
+   "parent": "Island"
+  },
+  "island/island_show_network": {
+   "title": "Network",
+   "description": "Connected to",
+   "parent": "Island"
+  },
+  "island/island_show_notifications": {
+   "title": "Notifications",
+   "description": "Notification options",
+   "parent": "Island"
+  },
+  "island/island_notif_hub": {
+   "title": "Notification Hub",
+   "description": "Notification options",
+   "parent": "Island"
+  },
+  "island/island_show_calls": {
+   "title": "Calls",
+   "description": "Incoming call",
+   "parent": "Island"
+  },
+  "island/island_provider_show_on_update": {
+   "title": "Periodically show on updates",
+   "description": "Island apps",
+   "parent": "Island"
+  },
+  "island-placement": {
+   "title": "Placement",
+   "description": "Placement"
+  },
+  "island-placement/island_max_width": {
+   "title": "Maximum width",
+   "description": "Limit expanded width across the screen",
+   "parent": "Placement"
+  },
+  "island-placement/island_peek_width": {
+   "title": "Peek width",
+   "description": "Placement",
+   "parent": "Placement"
+  },
+  "island-placement/island_camera_position": {
+   "title": "Camera position",
+   "description": "Center",
+   "parent": "Placement"
+  },
+  "island-placement/island_statusbar_aware_width": {
+   "title": "Statusbar aware width",
+   "description": "Placement",
+   "parent": "Placement"
+  },
+  "island-placement/island_expanded_scale": {
+   "title": "Expanded scale",
+   "description": "Grow the expanded island evenly on every side",
+   "parent": "Placement"
+  },
+  "island-placement/island_carousel_scale": {
+   "title": "Carousel scale",
+   "description": "",
+   "parent": "Placement"
+  },
+  "island-secondary-bubbles": {
+   "title": "Secondary bubbles",
+   "description": "Secondary bubbles"
+  },
+  "island-secondary-bubbles/island_secondary_bubble": {
+   "title": "Secondary bubbles",
+   "description": "",
+   "parent": "Secondary bubbles"
+  },
+  "island-secondary-bubbles/island_secondary_bubble_side": {
+   "title": "Secondary bubble placement",
+   "description": "Secondary bubbles",
+   "parent": "Secondary bubbles"
+  },
+  "island-secondary-bubbles/island_secondary_bubbles_count": {
+   "title": "Secondary bubbles count",
+   "description": "Secondary bubbles",
+   "parent": "Secondary bubbles"
+  },
+  "island-secondary-bubbles/island_move_live_activities": {
+   "title": "Move live activities to side",
+   "description": "Secondary bubbles",
+   "parent": "Secondary bubbles"
+  },
+  "island-notch": {
+   "title": "Notch",
+   "description": "Notch"
+  },
+  "island-notch/island_bond_edge": {
+   "title": "Bond with notch when inactive",
+   "description": "Notch",
+   "parent": "Notch"
+  },
+  "island-notch/island_bond_scale": {
+   "title": "Bonded island scale",
+   "description": "Notch",
+   "parent": "Notch"
+  },
+  "island-notch/island_always_bond": {
+   "title": "Portrait notch",
+   "description": "Notch",
+   "parent": "Notch"
+  },
+  "island-visuals": {
+   "title": "Visuals",
+   "description": "Visuals"
+  },
+  "island-visuals/island_balance_compact": {
+   "title": "Visually balance compact island",
+   "description": "Visuals",
+   "parent": "Visuals"
+  },
+  "island-visuals/island_persistent_order": {
+   "title": "Persistent ordering",
+   "description": "Visuals",
+   "parent": "Visuals"
+  },
+  "island-visuals/island_motion_blur": {
+   "title": "Motion blur",
+   "description": "Visuals",
+   "parent": "Visuals"
+  },
+  "island-duration": {
+   "title": "Timing",
+   "description": "Timing"
+  },
+  "island-behavior": {
+   "title": "Behavior",
+   "description": "Behavior"
+  },
+  "island-behavior/island_notif_peek_style": {
+   "title": "Peek style",
+   "description": "Full or compact peeks",
+   "parent": "Behavior"
+  },
+  "island-behavior/island_inline_peek": {
+   "title": "Use inline peek",
+   "description": "Shows some alerts inside the island, without taking over the secondary bubbles or as much space.",
+   "parent": "Behavior"
+  },
+  "island-behavior/island_suppress_system_heads_up": {
+   "title": "Hide system notification banner",
+   "description": "Prevent default Android heads-up banners",
+   "parent": "Behavior"
+  },
+  "island-behavior/island_swipe_switch_bubbles": {
+   "title": "Swipe to switch bubbles",
+   "description": "Secondary bubbles",
+   "parent": "Behavior"
+  },
+  "island-interactions": {
+   "title": "Interactions",
+   "description": "Interactions"
+  },
+  "island-interactions/island_dismissible": {
+   "title": "Dismissible island",
+   "description": "Interactions",
+   "parent": "Interactions"
+  },
+  "island-interactions/island_dismiss_direction": {
+   "title": "Dismiss swipe",
+   "description": "Interactions",
+   "parent": "Interactions"
+  },
+  "island-interactions/island_tap_to_open_expanded": {
+   "title": "Tap to open when expanded",
+   "description": "Interactions",
+   "parent": "Interactions"
+  },
+  "island-interactions/island_dismiss_on_outside": {
+   "title": "Dismiss on outside activity",
+   "description": "Interactions",
+   "parent": "Interactions"
+  },
+  "island-interactions/island_gesture_hints": {
+   "title": "Show gesture hints",
+   "description": "Interactions",
+   "parent": "Interactions"
+  },
+  "island-brief": {
+   "title": "Brief",
+   "description": "Get a brief of what's going on"
+  },
+  "island-brief/island_brief_app_search": {
+   "title": "Swipe down on Brief to search apps",
+   "description": "Brief options",
+   "parent": "Brief"
+  },
+  "island-brief/island_brief_section_order": {
+   "title": "Sections",
+   "description": "Brief options",
+   "parent": "Brief"
+  },
+  "island-media": {
+   "title": "Media playback",
+   "description": "Media playback"
+  },
+  "island-media/island_media_player_style": {
+   "title": "Player style",
+   "description": "Media playback",
+   "parent": "Media playback"
+  },
+  "island-media/island_media_peek_song_change": {
+   "title": "Peek song change",
+   "description": "Media playback",
+   "parent": "Media playback"
+  },
+  "island-media/island_media_keep_when_paused": {
+   "title": "Keep in catchup when paused",
+   "description": "Media playback",
+   "parent": "Media playback"
+  },
+  "island-media/island_media_use_art_color": {
+   "title": "Advertise album art color",
+   "description": "Media playback",
+   "parent": "Media playback"
+  },
+  "island-media/island_media_keep_expanded": {
+   "title": "Keep expanded",
+   "description": "Media playback",
+   "parent": "Media playback"
+  },
+  "island-media/island_media_show_previous": {
+   "title": "Show previous track button",
+   "description": "Media playback",
+   "parent": "Media playback"
+  },
+  "island-media/island_media_show_like": {
+   "title": "Show like track button",
+   "description": "Media playback",
+   "parent": "Media playback"
+  },
+  "island-media/island_media_button_shuffle": {
+   "title": "Shuffle",
+   "description": "Media playback",
+   "parent": "Media playback"
+  },
+  "island-media/island_media_button_repeat": {
+   "title": "Repeat",
+   "description": "Media playback",
+   "parent": "Media playback"
+  },
+  "island-media/island_media_button_dislike": {
+   "title": "Dislike",
+   "description": "Media playback",
+   "parent": "Media playback"
+  },
+  "island-media/island_media_button_playlist": {
+   "title": "Add to playlist",
+   "description": "Media playback",
+   "parent": "Media playback"
+  },
+  "island-media/island_media_button_radio": {
+   "title": "Start radio",
+   "description": "Media playback",
+   "parent": "Media playback"
+  },
+  "island-media/island_media_show_other_actions": {
+   "title": "Other",
+   "description": "Media playback",
+   "parent": "Media playback"
+  },
+  "island-notifications": {
+   "title": "Notifications",
+   "description": "Notification options"
+  },
+  "island-notifications/island_notif_filter_apps": {
+   "title": "Filter apps",
+   "description": "Select apps",
+   "parent": "Notifications"
+  },
+  "island-notifications/island_notif_skip_silent": {
+   "title": "Skip silent notifications",
+   "description": "Ignore notifications that arrive without sound",
+   "parent": "Notifications"
+  },
+  "island-notifications/island_notif_show_time": {
+   "title": "Show time",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "island-notifications/island_notif_follow_dnd": {
+   "title": "Follow Do Not Disturb",
+   "description": "Hide notifications that Do Not Disturb silences",
+   "parent": "Notifications"
+  },
+  "island-notifications/island_notif_expand_apps": {
+   "title": "Always expand for",
+   "description": "Heads up",
+   "parent": "Notifications"
+  },
+  "island-notifications/island_notif_queue": {
+   "title": "Notification queue",
+   "description": "Stagger notification previews",
+   "parent": "Notifications"
+  },
+  "island-notifications/island_catch_up": {
+   "title": "Catch up",
+   "description": "Keep last notification in island for longer",
+   "parent": "Notifications"
+  },
+  "island-notifications/island_otp_enabled": {
+   "title": "Detect OTP codes",
+   "description": "Show one-time codes from notifications with a copy button",
+   "parent": "Notifications"
+  },
+  "island-notifications/island_otp_tap_to_copy": {
+   "title": "Tap to copy",
+   "description": "Tapping the peek copies the code",
+   "parent": "Notifications"
+  },
+  "island-notifications/island_otp_dismiss_after_copy": {
+   "title": "Dismiss notification after copy",
+   "description": "OTP codes",
+   "parent": "Notifications"
+  },
+  "island-notifications/island_otp_timeout_ms": {
+   "title": "Show codes for",
+   "description": "OTP codes",
+   "parent": "Notifications"
+  },
+  "island-notifications/island_otp_bypass_filter": {
+   "title": "Show codes from any app",
+   "description": "Codes appear even from apps outside the notification filter",
+   "parent": "Notifications"
+  },
+  "maps-power-saving-mode": {
+   "title": "Maps power saving mode",
+   "description": "For any Android device"
+  },
+  "caffeinate": {
+   "title": "Caffeinate",
+   "description": "Keep the screen awake"
+  },
+  "caffeinate/abort_screen_off": {
+   "title": "Abort Caffeinate with screen off",
+   "description": "Automatically turn off Caffeinate when manually locking the device",
+   "parent": "Caffeinate"
+  },
+  "notification-lighting": {
+   "title": "Notification lighting",
+   "description": "Light up for notifications"
+  },
+  "notification-lighting/style": {
+   "title": "Lighting Style",
+   "description": "Choose between Stroke, Glow, Spinner, and more",
+   "parent": "Notification lighting"
+  },
+  "notification-lighting/corner_radius": {
+   "title": "Corner radius",
+   "description": "Adjust the corner radius of the notification lighting",
+   "parent": "Notification lighting"
+  },
+  "notification-lighting/skip_silent_notifications": {
+   "title": "Skip silent notifications",
+   "description": "Do not show lighting for silent notifications",
+   "parent": "Notification lighting"
+  },
+  "media-chip": {
+   "title": "Media chip",
+   "description": "Show the app and track in a system chip when media plays"
+  },
+  "hilight": {
+   "title": "Hilight",
+   "description": "Light the rear LEDs for notifications and live progress"
+  },
+  "hilight-notifications": {
+   "title": "Notification effects",
+   "description": "Play each app's own effect when its notifications arrive"
+  },
+  "hilight-notifications/hilight_notifications": {
+   "title": "Hilight notifications",
+   "description": "Light the rear LEDs when notifications arrive",
+   "parent": "Notification effects"
+  },
+  "hilight-live-progress": {
+   "title": "Live progress",
+   "description": "Show download and live update progress on the LEDs"
+  },
+  "hilight-live-progress/hilight_progress": {
+   "title": "Hilight live progress",
+   "description": "Show download and live update progress on the rear LEDs",
+   "parent": "Live progress"
+  },
+  "flashlight-pulse": {
+   "title": "Flashlight pulse",
+   "description": "Pulse the flashlight for notifications"
+  },
+  "flashlight-pulse/flashlight_pulse": {
+   "title": "Flashlight pulse",
+   "description": "Slowly pulse flashlight for new notifications",
+   "parent": "Flashlight pulse"
+  },
+  "flashlight-pulse/flashlight_pulse_facedown": {
+   "title": "Only while facing down",
+   "description": "Pulse flashlight only when device is face down",
+   "parent": "Flashlight pulse"
+  },
+  "activity-launcher": {
+   "title": "Activity launcher",
+   "description": "Open or pin any app screen"
+  },
+  "link-actions": {
+   "title": "Link actions",
+   "description": "Handle links with multiple apps"
+  },
+  "link-shorteners": {
+   "title": "Link shorteners",
+   "description": "Send links to shortener apps"
+  },
+  "power-saving": {
+   "title": "Power saving",
+   "description": "Configure the power saving policies"
+  },
+  "flashlight": {
+   "title": "Flashlight",
+   "description": "Brightness, fading and safety controls"
+  },
+  "standby-apps": {
+   "title": "Standby apps",
+   "description": "Optimize app background activities"
+  },
+  "snooze-system-notifications": {
+   "title": "Snooze system notifications",
+   "description": "Snooze persistent notifications"
+  },
+  "notification-snoozing": {
+   "title": "Notification snoozing",
+   "description": "Reschedule notifications"
+  },
+  "quick-settings-tiles": {
+   "title": "Quick settings tiles",
+   "description": "View all"
+  },
+  "quick-settings-tiles/Secure sensitive tiles": {
+   "title": "Secure sensitive tiles",
+   "description": "Request to unlock before triggering sensitive QS tiles while locked",
+   "parent": "Quick settings tiles"
+  },
+  "quick-settings-tiles/UI Blur": {
+   "title": "UI Blur",
+   "description": "Toggle system-wide UI blur",
+   "parent": "Quick settings tiles"
+  },
+  "quick-settings-tiles/Bubbles": {
+   "title": "Bubbles",
+   "description": "Enable floating window bubbles",
+   "parent": "Quick settings tiles"
+  },
+  "quick-settings-tiles/Sensitive Content": {
+   "title": "Sensitive Content",
+   "description": "Hide notification details on lockscreen",
+   "parent": "Quick settings tiles"
+  },
+  "quick-settings-tiles/Tap to Wake": {
+   "title": "Tap to Wake",
+   "description": "Double tap to wake control",
+   "parent": "Quick settings tiles"
+  },
+  "quick-settings-tiles/AOD": {
+   "title": "AOD",
+   "description": "Always On Display toggle",
+   "parent": "Quick settings tiles"
+  },
+  "quick-settings-tiles/Caffeinate": {
+   "title": "Caffeinate",
+   "description": "Keep screen awake toggle",
+   "parent": "Quick settings tiles"
+  },
+  "quick-settings-tiles/Sound Mode": {
+   "title": "Sound Mode",
+   "description": "Cycle sound modes (Ring/Vibrate/Silent)",
+   "parent": "Quick settings tiles"
+  },
+  "quick-settings-tiles/Notification Lighting": {
+   "title": "Notification Lighting",
+   "description": "Toggle notification lighting service",
+   "parent": "Quick settings tiles"
+  },
+  "quick-settings-tiles/Dynamic Night Light": {
+   "title": "Dynamic Night Light",
+   "description": "Night light automation toggle",
+   "parent": "Quick settings tiles"
+  },
+  "quick-settings-tiles/Locked Security": {
+   "title": "Locked Security",
+   "description": "Network security on lockscreen toggle",
+   "parent": "Quick settings tiles"
+  },
+  "quick-settings-tiles/Disable QS Locked": {
+   "title": "Disable QS Locked",
+   "description": "Prevent expanding Quick Settings when device is locked",
+   "parent": "Quick settings tiles"
+  },
+  "quick-settings-tiles/Mono Audio": {
+   "title": "Mono Audio",
+   "description": "Force mono audio output toggle",
+   "parent": "Quick settings tiles"
+  },
+  "quick-settings-tiles/Flashlight": {
+   "title": "Flashlight",
+   "description": "Dedicated flashlight toggle",
+   "parent": "Quick settings tiles"
+  },
+  "quick-settings-tiles/App Freezing": {
+   "title": "App Freezing",
+   "description": "Launch app freezing grid",
+   "parent": "Quick settings tiles"
+  },
+  "quick-settings-tiles/Flashlight Pulse": {
+   "title": "Flashlight Pulse",
+   "description": "Toggle notification flashlight pulse",
+   "parent": "Quick settings tiles"
+  },
+  "quick-settings-tiles/Stay awake": {
+   "title": "Stay awake",
+   "description": "Toggle stay awake developer option",
+   "parent": "Quick settings tiles"
+  },
+  "quick-settings-tiles/Private DNS": {
+   "title": "Private DNS",
+   "description": "Cycle Private DNS modes (Off/Auto/Hostname)",
+   "parent": "Quick settings tiles"
+  },
+  "quick-settings-tiles/Charge optimization": {
+   "title": "Charging",
+   "description": "Optimize your battery life by limiting the maximum charge or using adaptive charging. This is specially designed for Pixel devices to ensure longevity and healthy charging cycles.  Credits: TebbeUbben/ChargeQuickTile",
+   "parent": "Quick settings tiles"
+  },
+  "quick-settings-tiles/USB Debugging": {
+   "title": "USB Debugging",
+   "description": "Toggle USB Debugging developer option",
+   "parent": "Quick settings tiles"
+  },
+  "quick-settings-tiles/Refresh Rate": {
+   "title": "Refresh Rate",
+   "description": "Cycle between the system default and preset screen refresh rates",
+   "parent": "Quick settings tiles"
+  },
+  "quick-settings-tiles/Lockdown": {
+   "title": "Lockdown",
+   "description": "Screen off QS tile",
+   "parent": "Quick settings tiles"
+  },
+  "button-remap": {
+   "title": "Button remap",
+   "description": "Remap hardware button actions"
+  },
+  "button-remap/enable_remap": {
+   "title": "Enable Button Remap",
+   "description": "Master toggle for volume button remapping",
+   "parent": "Button remap"
+  },
+  "button-remap/remap_haptic": {
+   "title": "Remap Haptic Feedback",
+   "description": "Vibration feedback when remapped button is pressed",
+   "parent": "Button remap"
+  },
+  "button-remap/flashlight_toggle": {
+   "title": "Flashlight toggle",
+   "description": "Toggle flashlight with volume buttons",
+   "parent": "Button remap"
+  },
+  "button-remap/power_camera_flip": {
+   "title": "Flip camera with double press",
+   "description": "Double press the power button to switch between front and back cameras",
+   "parent": "Button remap"
+  },
+  "button-remap/power_hold": {
+   "title": "Power button press and hold",
+   "description": "Digital assistant, power menu or custom actions",
+   "parent": "Button remap"
+  },
+  "button-remap/flashlight_options": {
+   "title": "Flashlight pocket detection",
+   "description": "Auto-turn off flashlight when placed in pocket",
+   "parent": "Button remap"
+  },
+  "lock-screen-shortcuts": {
+   "title": "Lock screen shortcuts",
+   "description": "Run your own actions from the lock screen"
+  },
+  "lock-screen-shortcuts/enable_lockscreen_shortcuts": {
+   "title": "Lock screen shortcuts",
+   "description": "Custom shortcut buttons on the lock screen",
+   "parent": "Lock screen shortcuts"
+  },
+  "volume-steps": {
+   "title": "Volume steps",
+   "description": "Change media volume faster with each key press"
+  },
+  "volume-steps/enable_volume_steps": {
+   "title": "Volume steps",
+   "description": "Change how much media volume moves per key press",
+   "parent": "Volume steps"
+  },
+  "volume-steps/volume_steps_per_press": {
+   "title": "Steps per press",
+   "description": "Number of volume steps per key press",
+   "parent": "Volume steps"
+  },
+  "app-volume": {
+   "title": "App volume",
+   "description": "Set a separate volume for each app"
+  },
+  "app-volume/enable_app_volume": {
+   "title": "App volume",
+   "description": "Set a separate volume for each app",
+   "parent": "App volume"
+  },
+  "app-volume/app_volume_apps": {
+   "title": "Apps",
+   "description": "Volume levels for individual apps",
+   "parent": "App volume"
+  },
+  "app-volume/app_volume_overlay": {
+   "title": "Control UI overlay",
+   "description": "Button under the volume panel that opens volume controls for the apps playing now",
+   "parent": "App volume"
+  },
+  "dynamic-night-light": {
+   "title": "Dynamic night light",
+   "description": "Toggle night light based on app"
+  },
+  "dynamic-night-light/dynamic_night_light_toggle": {
+   "title": "Enable Dynamic Night Light",
+   "description": "Master switch for dynamic night light",
+   "parent": "Dynamic night light"
+  },
+  "smart-pixels": {
+   "title": "Smart pixels",
+   "description": "Black out pixels to save power"
+  },
+  "smart-pixels/smart_pixels_enable_toggle": {
+   "title": "Enable smart pixels",
+   "description": "Black out pixels to save power",
+   "parent": "Smart pixels"
+  },
+  "smart-pixels/smart_pixels_intensity_slider": {
+   "title": "Smart pixels intensity",
+   "description": "Adjust pattern density of blacked out pixels",
+   "parent": "Smart pixels"
+  },
+  "smart-pixels/smart_pixels_disable_on_cast_toggle": {
+   "title": "Disable during screen casting",
+   "description": "Automatically pause pixel grid overlay while casting or recording screen",
+   "parent": "Smart pixels"
+  },
+  "livewallpaper": {
+   "title": "Live wallpaper",
+   "description": "Set custom video as live wallpaper"
+  },
+  "other-customizations": {
+   "title": "Other customizations",
+   "description": "Additional system tweaks and modifications"
+  },
+  "screen-locked-security": {
+   "title": "Screen locked security",
+   "description": "Disable quick setting tiles when the device is locked"
+  },
+  "app-ops": {
+   "title": "App Ops",
+   "description": "Control what each app is allowed to do"
+  },
+  "app-lock": {
+   "title": "App lock",
+   "description": "Secure apps with biometrics"
+  },
+  "app-lock/app_lock_enabled": {
+   "title": "Enable app lock",
+   "description": "Master toggle for app locking",
+   "parent": "App lock"
+  },
+  "app-lock/app_lock_selected_apps": {
+   "title": "Select locked apps",
+   "description": "Choose which apps require authentication",
+   "parent": "App lock"
+  },
+  "conscious-gate": {
+   "title": "Conscious gate",
+   "description": "Pause before opening chosen apps"
+  },
+  "conscious-gate/conscious_gate_enabled": {
+   "title": "Enable conscious gate",
+   "description": "Master toggle for the mindful conscious gate screen",
+   "parent": "Conscious gate"
+  },
+  "conscious-gate/conscious_gate_selected_apps": {
+   "title": "Select gated apps",
+   "description": "Choose which apps show the conscious gate screen",
+   "parent": "Conscious gate"
+  },
+  "conscious-gate/conscious_gate_delay_seconds": {
+   "title": "Pause delay",
+   "description": "How long Continue stays disabled",
+   "parent": "Conscious gate"
+  },
+  "shut-up": {
+   "title": "Shut-Up!",
+   "description": "I know what I'm doing"
+  },
+  "pocket-mode": {
+   "title": "Pocket mode",
+   "description": "Prevent accidental touches while in pocket"
+  },
+  "location-reached": {
+   "title": "Are we there yet?",
+   "description": "Destination nearby alerts"
+  },
+  "freeze": {
+   "title": "Freeze",
+   "description": "Disable rarely used apps"
+  },
+  "freeze/freeze_selected_apps": {
+   "title": "Pick apps to freeze",
+   "description": "Choose which apps can be frozen",
+   "parent": "Freeze"
+  },
+  "freeze/freeze_all_manual": {
+   "title": "Freeze all apps",
+   "description": "Immediately freeze all picked apps",
+   "parent": "Freeze"
+  },
+  "freeze/freeze_when_locked_enabled": {
+   "title": "Freeze when locked",
+   "description": "Freeze selected apps when device locks",
+   "parent": "Freeze"
+  },
+  "freeze/freeze_lock_delay_index": {
+   "title": "Freeze delay",
+   "description": "Delay before freezing after locking",
+   "parent": "Freeze"
+  },
+  "system-keyboard": {
+   "title": "Keyboard",
+   "description": "Customize layout and behavior"
+  },
+  "system-keyboard/keyboard_height": {
+   "title": "Keyboard Height",
+   "description": "Adjust the total vertical size of the keyboard",
+   "parent": "Keyboard"
+  },
+  "system-keyboard/keyboard_bottom_padding": {
+   "title": "Bottom Padding",
+   "description": "Add space below the keyboard",
+   "parent": "Keyboard"
+  },
+  "system-keyboard/keyboard_haptics": {
+   "title": "Haptic Feedback",
+   "description": "Vibrate on key press",
+   "parent": "Keyboard"
+  },
+  "text-snippets": {
+   "title": "Text Snippets",
+   "description": "Expand text"
+  },
+  "batteries": {
+   "title": "Batteries",
+   "description": "Monitor your device battery levels"
+  },
+  "widget-stack": {
+   "title": "Widget stack",
+   "description": "Stack widgets and switch between them"
+  },
+  "watermark": {
+   "title": "Watermark",
+   "description": "Add EXIF data and logos to photos"
+  },
+  "daily-wallpaper": {
+   "title": "Wallpaper",
+   "description": "Daily curated and live wallpaper"
+  },
+  "calendar-sync": {
+   "title": "Calendars",
+   "description": "Sync your schedule"
+  },
+  "lock-from-watch": {
+   "title": "Lock from Watch",
+   "description": "Lock your phone remotely"
+  },
+  "watch-controls": {
+   "title": "Customize",
+   "description": "Customize controls"
+  },
+  "watchface": {
+   "title": "Watchface",
+   "description": "Customize the watchface"
+  },
+  "complications": {
+   "title": "Complications",
+   "description": "Customize complication widgets"
+  },
+  "notification-sync": {
+   "title": "Notifications",
+   "description": "For the launcher only"
+  },
+  "call-sync": {
+   "title": "Calls",
+   "description": "For the launcher only"
+  },
+  "watch-esim-installer": {
+   "title": "Install eSIM",
+   "description": "Even in unsupported regions"
+  },
+  "sync-sound-mode": {
+   "title": "Sound mode",
+   "description": "Automatically sync with watch"
+  },
+  "sync-location-reached-status": {
+   "title": "Are we there yet status",
+   "description": "To be shown in device tile"
+  },
+  "app-updates": {
+   "title": "App Updates",
+   "description": "Track and download the latest releases for your favorite apps directly from GitHub."
+  },
+  "ui-blur-tile": {
+   "title": "UI Blur",
+   "description": "View all"
+  },
+  "aod-tile": {
+   "title": "AOD",
+   "description": "View all"
+  },
+  "mono-audio-tile": {
+   "title": "Mono Audio",
+   "description": "View all"
+  },
+  "adaptive-brightness-tile": {
+   "title": "Adaptive Brightness",
+   "description": "View all"
+  },
+  "private-dns-tile": {
+   "title": "Private DNS",
+   "description": "View all"
+  },
+  "usb-debugging-tile": {
+   "title": "Debugging",
+   "description": "View all"
+  },
+  "developer-options-tile": {
+   "title": "Developer Options",
+   "description": "View all"
+  },
+  "charge-optimization-tile": {
+   "title": "Charging",
+   "description": "View all"
+  },
+  "face-unlock-brightness": {
+   "title": "Face illumination",
+   "description": "Bump brightness in low light"
+  },
+  "face-unlock-brightness/face_unlock_max_brightness": {
+   "title": "Max brightness",
+   "description": "Face illumination",
+   "parent": "Face illumination"
+  },
+  "face-unlock-brightness/face_unlock_ambient_threshold": {
+   "title": "Ambient threshold",
+   "description": "Face illumination",
+   "parent": "Face illumination"
+  },
+  "face-unlock-brightness/face_unlock_button_position": {
+   "title": "Button position",
+   "description": "Face illumination",
+   "parent": "Face illumination"
+  },
+  "face-unlock-brightness/face_unlock_auto_illuminate": {
+   "title": "Auto illuminate on wake-up",
+   "description": "Face illumination",
+   "parent": "Face illumination"
+  },
+  "face-unlock-brightness/face_unlock_trigger_unlock": {
+   "title": "Trigger unlock",
+   "description": "Face illumination",
+   "parent": "Face illumination"
+  },
+  "face-unlock-brightness/face_unlock_light_tint": {
+   "title": "Light tint",
+   "description": "Face illumination",
+   "parent": "Face illumination"
+  },
+  "screenshots": {
+   "title": "Screenshot clean-up",
+   "description": "Clean up shared and old screenshots"
+  },
+  "screenshots/screenshot_share_cleanup_enabled": {
+   "title": "Delete shared screenshots",
+   "description": "Screenshot clean-up",
+   "parent": "Screenshot clean-up"
+  },
+  "screenshots/screenshot_share_cleanup_delay": {
+   "title": "Trash after sharing",
+   "description": "Screenshot clean-up",
+   "parent": "Screenshot clean-up"
+  },
+  "screenshots/screenshot_auto_clean_enabled": {
+   "title": "Auto-clean screenshots",
+   "description": "Screenshot clean-up",
+   "parent": "Screenshot clean-up"
+  },
+  "screenshots/screenshot_auto_clean_days": {
+   "title": "Trash new screenshots after",
+   "description": "Screenshot clean-up",
+   "parent": "Screenshot clean-up"
+  },
+  "lockdown-mode": {
+   "title": "Lockdown",
+   "description": "Screen off QS tile"
+  },
+  "tab/essentials": {
+   "title": "Essentials",
+   "description": ""
+  },
+  "tab/freeze": {
+   "title": "Frozen",
+   "description": ""
+  },
+  "tab/your-android": {
+   "title": "Your Android",
+   "description": ""
+  },
+  "tab/diy": {
+   "title": "DIY",
+   "description": ""
+  },
+  "tab/modes": {
+   "title": "Modes",
+   "description": ""
+  },
+  "tab/settings": {
+   "title": "Settings",
+   "description": ""
+  },
+  "settings": {
+   "title": "Settings",
+   "description": ""
+  },
+  "modes": {
+   "title": "Modes",
+   "description": ""
+  },
+  "automations": {
+   "title": "Automations",
+   "description": ""
+  },
+  "island-brief/shade_theme": {
+   "title": "Shade theme",
+   "description": "",
+   "parent": "Brief"
+  },
+  "island-brief/brief_app_search": {
+   "title": "Swipe down on Brief to search apps",
+   "description": "",
+   "parent": "Brief"
+  },
+  "island-brief/brief_carousel_prefers": {
+   "title": "Brief carousel prefers",
+   "description": "",
+   "parent": "Brief"
+  },
+  "island-brief/brief_show_alarm": {
+   "title": "Show upcoming alarm",
+   "description": "",
+   "parent": "Brief"
+  },
+  "island-brief/brief_event_count": {
+   "title": "Calendar events",
+   "description": "",
+   "parent": "Brief"
+  },
+  "island-notifications/notif_show": {
+   "title": "Show notifications",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "island-notifications/notif_hub": {
+   "title": "Notification Hub",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "island-notifications/notif_filter_apps": {
+   "title": "Filter apps",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "island-notifications/action_select_apps": {
+   "title": "Select apps",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "island-notifications/notif_skip_silent": {
+   "title": "Skip silent notifications",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "island-notifications/notif_show_time": {
+   "title": "Show time",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "island-notifications/notif_follow_dnd": {
+   "title": "Follow Do Not Disturb",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "island-notifications/notif_expand_apps": {
+   "title": "Always expand for",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "island-notifications/notif_skip_chat_pictures": {
+   "title": "Skip chat pictures for",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "island-notifications/notif_queue": {
+   "title": "Notification queue",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "island-notifications/catch_up": {
+   "title": "Catch up",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "island-notifications/catch_up_timeout": {
+   "title": "Catch up duration",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "island-notifications/otp_enabled": {
+   "title": "Detect OTP codes",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "island-notifications/otp_timeout": {
+   "title": "Show codes for",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "island-notifications/notif_hub_order": {
+   "title": "Ordering",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "island-notifications/notif_hub_include_silent": {
+   "title": "Include silent notifications",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "island-notifications/notif_hub_group_apps": {
+   "title": "Group by apps",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "island-notifications/notif_force_dismiss_on_open": {
+   "title": "Force notification dismissal once opened",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "island-notifications/notif_hub_chat_pictures": {
+   "title": "Prefer chat pictures",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "island-notifications/notif_themed_bubble": {
+   "title": "App icon color bubbles",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "island-notifications/notif_dismiss_elasticity": {
+   "title": "Dismiss elastic strength",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "island-notifications/notif_preview_lines": {
+   "title": "Preview lines",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "island-notifications/notif_tap_to_expand": {
+   "title": "Tap to expand",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "island-notifications/notif_summaries": {
+   "title": "Group summaries",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "island-notifications/notif_dismissal_undo": {
+   "title": "Dismissal undo",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "island-notifications/notif_hub_overflow": {
+   "title": "More notifications indicator",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "island-media/media_player_style": {
+   "title": "Player style",
+   "description": "",
+   "parent": "Media playback"
+  },
+  "island-media/media_peek_song_change": {
+   "title": "Peek song change",
+   "description": "",
+   "parent": "Media playback"
+  },
+  "island-media/media_keep_when_paused": {
+   "title": "Keep in catchup when paused",
+   "description": "",
+   "parent": "Media playback"
+  },
+  "island-media/media_use_art_color": {
+   "title": "Advertise album art color",
+   "description": "",
+   "parent": "Media playback"
+  },
+  "island-media/media_bubble": {
+   "title": "Show as a bubble",
+   "description": "",
+   "parent": "Media playback"
+  },
+  "island-media/media_bubble_fill_art": {
+   "title": "Fill album art",
+   "description": "",
+   "parent": "Media playback"
+  },
+  "island-media/media_keep_expanded": {
+   "title": "Keep expanded",
+   "description": "",
+   "parent": "Media playback"
+  },
+  "island-media/media_buttons": {
+   "title": "Buttons",
+   "description": "",
+   "parent": "Media playback"
+  },
+  "island-media/media_skip_apps": {
+   "title": "Select apps to skip",
+   "description": "",
+   "parent": "Media playback"
+  },
+  "island-placement/foldable_orientation_profiles": {
+   "title": "Separate portrait and landscape placement",
+   "description": "",
+   "parent": "Placement"
+  },
+  "island-placement/foldable_hide_current_orientation": {
+   "title": "Hide on this screen in this orientation",
+   "description": "",
+   "parent": "Placement"
+  },
+  "island-placement/camera_position": {
+   "title": "Camera position",
+   "description": "",
+   "parent": "Placement"
+  },
+  "island-placement/camera_offset_x": {
+   "title": "Horizontal position",
+   "description": "",
+   "parent": "Placement"
+  },
+  "island-placement/camera_offset_y": {
+   "title": "Vertical position",
+   "description": "",
+   "parent": "Placement"
+  },
+  "island-placement/max_width": {
+   "title": "Maximum width",
+   "description": "",
+   "parent": "Placement"
+  },
+  "island-placement/peek_width": {
+   "title": "Peek width",
+   "description": "",
+   "parent": "Placement"
+  },
+  "island-placement/camera_size": {
+   "title": "Camera size",
+   "description": "",
+   "parent": "Placement"
+  },
+  "island-placement/camera_gap_toggle": {
+   "title": "Camera gap",
+   "description": "",
+   "parent": "Placement"
+  },
+  "island-placement/cutout_gap": {
+   "title": "Camera gap",
+   "description": "",
+   "parent": "Placement"
+  },
+  "island-placement/padding_around": {
+   "title": "Padding around",
+   "description": "",
+   "parent": "Placement"
+  },
+  "island-placement/expanded_scale": {
+   "title": "Expanded scale",
+   "description": "",
+   "parent": "Placement"
+  },
+  "island-placement/carousel_scale": {
+   "title": "Carousel scale",
+   "description": "",
+   "parent": "Placement"
+  },
+  "island-placement/expanded_width": {
+   "title": "Expanded width",
+   "description": "",
+   "parent": "Placement"
+  },
+  "island-placement/expanded_offset_y": {
+   "title": "Expanded vertical offset",
+   "description": "",
+   "parent": "Placement"
+  },
+  "island-placement/expanded_roundness": {
+   "title": "Expanded corner radius",
+   "description": "",
+   "parent": "Placement"
+  },
+  "island-placement/expanded_padding": {
+   "title": "Expanded padding",
+   "description": "",
+   "parent": "Placement"
+  },
+  "island-placement/expanded_top_padding": {
+   "title": "Expanded top padding",
+   "description": "",
+   "parent": "Placement"
+  },
+  "island-placement/expanded_bottom_padding": {
+   "title": "Expanded bottom padding",
+   "description": "",
+   "parent": "Placement"
+  },
+  "island-placement/attachments": {
+   "title": "Allow app attachments",
+   "description": "",
+   "parent": "Placement"
+  },
+  "island-placement/keep_on_landscape": {
+   "title": "Keep on landscape",
+   "description": "",
+   "parent": "Placement"
+  },
+  "island-placement/landscape_top_spacing": {
+   "title": "Landscape top spacing",
+   "description": "",
+   "parent": "Placement"
+  },
+  "island-placement/statusbar_aware_width": {
+   "title": "Statusbar aware width",
+   "description": "",
+   "parent": "Placement"
+  },
+  "island-placement/statusbar_ignore_notifications": {
+   "title": "Ignore notifications",
+   "description": "",
+   "parent": "Placement"
+  },
+  "island-secondary-bubbles/secondary_bubble": {
+   "title": "Secondary bubbles",
+   "description": "",
+   "parent": "Secondary bubbles"
+  },
+  "island-secondary-bubbles/secondary_bubble_side": {
+   "title": "Secondary bubble placement",
+   "description": "",
+   "parent": "Secondary bubbles"
+  },
+  "island-secondary-bubbles/secondary_bubbles_count": {
+   "title": "Secondary bubbles count",
+   "description": "",
+   "parent": "Secondary bubbles"
+  },
+  "island-secondary-bubbles/live_order": {
+   "title": "Ordering",
+   "description": "",
+   "parent": "Secondary bubbles"
+  },
+  "island-notch/bond_edge": {
+   "title": "Bond with notch when inactive",
+   "description": "",
+   "parent": "Notch"
+  },
+  "island-notch/bond_scale": {
+   "title": "Bonded island scale",
+   "description": "",
+   "parent": "Notch"
+  },
+  "island-notch/always_bond": {
+   "title": "Portrait notch",
+   "description": "",
+   "parent": "Notch"
+  },
+  "island-notch/bond_keep_gap": {
+   "title": "Keep camera gap",
+   "description": "",
+   "parent": "Notch"
+  },
+  "island-visuals/balance_compact": {
+   "title": "Visually balance compact island",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/persistent_order": {
+   "title": "Persistent ordering",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/font_scale": {
+   "title": "Font size",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/show_glow": {
+   "title": "Expanded accent glow",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/transparency": {
+   "title": "Island transparency",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/transparency_intensity": {
+   "title": "Transparency intensity",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/backdrop_blur": {
+   "title": "Backdrop blur",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/backdrop_blur_radius": {
+   "title": "Blur amount",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/border_outline": {
+   "title": "Border outline",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/animation_speed": {
+   "title": "Animation speed",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/shadow": {
+   "title": "Island shadow",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/pulse_shadow": {
+   "title": "Pulse for alerts",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/progressive_blur": {
+   "title": "Progressive blur animation",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/neural_expressive": {
+   "title": "Neural Expressive expanded animations",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/neural_expressive_always": {
+   "title": "Always show on expansion",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/icon_material_you": {
+   "title": "Use Material You colors",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/themed_text": {
+   "title": "Themed text color",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/themed_app_icons": {
+   "title": "Use themed app icons",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/prefer_still": {
+   "title": "Prefer still island",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/still_hide_media_icon": {
+   "title": "Hide media playback icon",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/shadow_when": {
+   "title": "Show shadow",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/shadow_blur": {
+   "title": "Blur",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/shadow_spread": {
+   "title": "Spread",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/shadow_offset_y": {
+   "title": "Vertical offset",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/shadow_opacity": {
+   "title": "Opacity",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/shadow_dynamic": {
+   "title": "Use accent color",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/shadow_invert_dark": {
+   "title": "Invert in dark theme",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/pulse_shadow_blur": {
+   "title": "Blur",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/pulse_shadow_spread": {
+   "title": "Spread",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/pulse_shadow_offset_y": {
+   "title": "Vertical offset",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/pulse_shadow_opacity": {
+   "title": "Opacity",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/pulse_shadow_duration": {
+   "title": "Pulse duration",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/glow_intensity": {
+   "title": "Glow intensity",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/glow_size": {
+   "title": "Glow size",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/border_outline_dynamic": {
+   "title": "Dynamic colors",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/border_outline_thickness": {
+   "title": "Outline thickness",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-visuals/border_outline_hide_expanded": {
+   "title": "Hide when expanded",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "island-duration/timeout": {
+   "title": "Display duration",
+   "description": "",
+   "parent": "Timing"
+  },
+  "island-duration/timeout_after_marquee": {
+   "title": "Wait for scrolling text to finish",
+   "description": "",
+   "parent": "Timing"
+  },
+  "island-duration/expanded_timeout": {
+   "title": "Expanded timeout",
+   "description": "",
+   "parent": "Timing"
+  },
+  "island-behavior/notif_condensed_info": {
+   "title": "Peek style",
+   "description": "",
+   "parent": "Behavior"
+  },
+  "island-behavior/inline_peek": {
+   "title": "Use inline peek",
+   "description": "",
+   "parent": "Behavior"
+  },
+  "island-behavior/show_when": {
+   "title": "Show when",
+   "description": "",
+   "parent": "Behavior"
+  },
+  "island-behavior/hide_in_owner_app": {
+   "title": "Hide complication inside the app",
+   "description": "",
+   "parent": "Behavior"
+  },
+  "island-behavior/hide_media_in_owner_app": {
+   "title": "Hide media player inside the app",
+   "description": "",
+   "parent": "Behavior"
+  },
+  "island-behavior/hide_on_shade": {
+   "title": "Hide when status bar is expanded",
+   "description": "",
+   "parent": "Behavior"
+  },
+  "island-behavior/hide_in_fullscreen": {
+   "title": "Hide in full screen",
+   "description": "",
+   "parent": "Behavior"
+  },
+  "island-behavior/suppress_system_heads_up": {
+   "title": "Hide system notification banner",
+   "description": "",
+   "parent": "Behavior"
+  },
+  "island-behavior/hide_live_updates": {
+   "title": "Remove live updates while island is visible",
+   "description": "",
+   "parent": "Behavior"
+  },
+  "island-behavior/dynamic_hide_status_bar": {
+   "title": "Hide statusbar items when expanded",
+   "description": "",
+   "parent": "Behavior"
+  },
+  "island-interactions/dismiss_direction": {
+   "title": "Dismiss swipe",
+   "description": "",
+   "parent": "Interactions"
+  },
+  "island-interactions/tap_to_open_expanded": {
+   "title": "Tap to open when expanded",
+   "description": "",
+   "parent": "Interactions"
+  },
+  "island-interactions/dismiss_on_outside": {
+   "title": "Dismiss on outside activity",
+   "description": "",
+   "parent": "Interactions"
+  },
+  "island-interactions/gesture_hints": {
+   "title": "Show gesture hints",
+   "description": "",
+   "parent": "Interactions"
+  },
+  "island-interactions/disable_interactions_in_full_screen": {
+   "title": "Disable interactions in full screen",
+   "description": "",
+   "parent": "Interactions"
+  },
+  "island-interactions/action_long_press": {
+   "title": "Long press",
+   "description": "",
+   "parent": "Interactions"
+  },
+  "island-interactions/like_while_playing": {
+   "title": "Like music while playing",
+   "description": "",
+   "parent": "Interactions"
+  },
+  "island-interactions/action_horizontal_slide": {
+   "title": "Horizontal slide",
+   "description": "",
+   "parent": "Interactions"
+  },
+  "island-interactions/action_horizontal_slide_track": {
+   "title": "Change track",
+   "description": "",
+   "parent": "Interactions"
+  },
+  "island-interactions/slide_mirror_direction": {
+   "title": "Mirror directions",
+   "description": "",
+   "parent": "Interactions"
+  },
+  "island-interactions/dismissible": {
+   "title": "Dismissible island",
+   "description": "",
+   "parent": "Interactions"
+  },
+  "island-interactions/swipe_switch_bubbles": {
+   "title": "Swipe to switch bubbles",
+   "description": "",
+   "parent": "Interactions"
+  },
+  "island-interactions/always_gestures": {
+   "title": "Always available gestures",
+   "description": "",
+   "parent": "Interactions"
+  },
+  "island-interactions/always_gestures_portrait_only": {
+   "title": "Only when portrait",
+   "description": "",
+   "parent": "Interactions"
+  },
+  "duo/enable": {
+   "title": "Enable Duo",
+   "description": "",
+   "parent": "Duo"
+  },
+  "duo/island_combine_mode": {
+   "title": "Combined mode",
+   "description": "",
+   "parent": "Duo"
+  },
+  "duo/action_horizontal_slide": {
+   "title": "Horizontal slide",
+   "description": "",
+   "parent": "Duo"
+  },
+  "duo/outline_color": {
+   "title": "Outline color",
+   "description": "",
+   "parent": "Duo"
+  }
+ },
+ "island": {
+  "plugins": {
+   "title": "Plugins",
+   "description": ""
+  },
+  "plugins/enable": {
+   "title": "Enable Duo",
+   "description": "",
+   "parent": "Plugins"
+  },
+  "plugins/brief": {
+   "title": "Brief",
+   "description": "",
+   "parent": "Plugins"
+  },
+  "plugins/max_items": {
+   "title": "Max items to show",
+   "description": "",
+   "parent": "Plugins"
+  },
+  "plugins/providers": {
+   "title": "Island apps",
+   "description": "",
+   "parent": "Plugins"
+  },
+  "brief": {
+   "title": "Brief",
+   "description": ""
+  },
+  "brief/shade_theme": {
+   "title": "Shade theme",
+   "description": "",
+   "parent": "Brief"
+  },
+  "brief/brief_app_search": {
+   "title": "Swipe down on Brief to search apps",
+   "description": "",
+   "parent": "Brief"
+  },
+  "brief/brief_carousel_prefers": {
+   "title": "Brief carousel prefers",
+   "description": "",
+   "parent": "Brief"
+  },
+  "brief/brief_show_alarm": {
+   "title": "Show upcoming alarm",
+   "description": "",
+   "parent": "Brief"
+  },
+  "brief/brief_event_count": {
+   "title": "Calendar events",
+   "description": "",
+   "parent": "Brief"
+  },
+  "notifications": {
+   "title": "Notifications",
+   "description": ""
+  },
+  "notifications/notif_show": {
+   "title": "Show notifications",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "notifications/notif_hub": {
+   "title": "Notification Hub",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "notifications/notif_filter_apps": {
+   "title": "Filter apps",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "notifications/action_select_apps": {
+   "title": "Select apps",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "notifications/notif_skip_silent": {
+   "title": "Skip silent notifications",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "notifications/notif_show_time": {
+   "title": "Show time",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "notifications/notif_follow_dnd": {
+   "title": "Follow Do Not Disturb",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "notifications/notif_expand_apps": {
+   "title": "Always expand for",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "notifications/notif_skip_chat_pictures": {
+   "title": "Skip chat pictures for",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "notifications/notif_queue": {
+   "title": "Notification queue",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "notifications/catch_up": {
+   "title": "Catch up",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "notifications/catch_up_timeout": {
+   "title": "Catch up duration",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "notifications/otp_enabled": {
+   "title": "Detect OTP codes",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "notifications/otp_timeout": {
+   "title": "Show codes for",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "notifications/notif_hub_order": {
+   "title": "Ordering",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "notifications/notif_hub_include_silent": {
+   "title": "Include silent notifications",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "notifications/notif_hub_group_apps": {
+   "title": "Group by apps",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "notifications/notif_force_dismiss_on_open": {
+   "title": "Force notification dismissal once opened",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "notifications/notif_hub_chat_pictures": {
+   "title": "Prefer chat pictures",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "notifications/notif_themed_bubble": {
+   "title": "App icon color bubbles",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "notifications/notif_dismiss_elasticity": {
+   "title": "Dismiss elastic strength",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "notifications/notif_preview_lines": {
+   "title": "Preview lines",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "notifications/notif_tap_to_expand": {
+   "title": "Tap to expand",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "notifications/notif_summaries": {
+   "title": "Group summaries",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "notifications/notif_dismissal_undo": {
+   "title": "Dismissal undo",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "notifications/notif_hub_overflow": {
+   "title": "More notifications indicator",
+   "description": "",
+   "parent": "Notifications"
+  },
+  "media": {
+   "title": "Media",
+   "description": ""
+  },
+  "media/media_player_style": {
+   "title": "Player style",
+   "description": "",
+   "parent": "Media"
+  },
+  "media/media_peek_song_change": {
+   "title": "Peek song change",
+   "description": "",
+   "parent": "Media"
+  },
+  "media/media_keep_when_paused": {
+   "title": "Keep in catchup when paused",
+   "description": "",
+   "parent": "Media"
+  },
+  "media/media_use_art_color": {
+   "title": "Advertise album art color",
+   "description": "",
+   "parent": "Media"
+  },
+  "media/media_bubble": {
+   "title": "Show as a bubble",
+   "description": "",
+   "parent": "Media"
+  },
+  "media/media_bubble_fill_art": {
+   "title": "Fill album art",
+   "description": "",
+   "parent": "Media"
+  },
+  "media/media_keep_expanded": {
+   "title": "Keep expanded",
+   "description": "",
+   "parent": "Media"
+  },
+  "media/media_buttons": {
+   "title": "Buttons",
+   "description": "",
+   "parent": "Media"
+  },
+  "media/media_skip_apps": {
+   "title": "Select apps to skip",
+   "description": "",
+   "parent": "Media"
+  },
+  "pages": {
+   "title": "Behavior",
+   "description": ""
+  },
+  "placement": {
+   "title": "Placement",
+   "description": ""
+  },
+  "placement/foldable_orientation_profiles": {
+   "title": "Separate portrait and landscape placement",
+   "description": "",
+   "parent": "Placement"
+  },
+  "placement/foldable_hide_current_orientation": {
+   "title": "Hide on this screen in this orientation",
+   "description": "",
+   "parent": "Placement"
+  },
+  "placement/camera_position": {
+   "title": "Camera position",
+   "description": "",
+   "parent": "Placement"
+  },
+  "placement/camera_offset_x": {
+   "title": "Horizontal position",
+   "description": "",
+   "parent": "Placement"
+  },
+  "placement/camera_offset_y": {
+   "title": "Vertical position",
+   "description": "",
+   "parent": "Placement"
+  },
+  "placement/max_width": {
+   "title": "Maximum width",
+   "description": "",
+   "parent": "Placement"
+  },
+  "placement/peek_width": {
+   "title": "Peek width",
+   "description": "",
+   "parent": "Placement"
+  },
+  "placement/camera_size": {
+   "title": "Camera size",
+   "description": "",
+   "parent": "Placement"
+  },
+  "placement/camera_gap_toggle": {
+   "title": "Camera gap",
+   "description": "",
+   "parent": "Placement"
+  },
+  "placement/cutout_gap": {
+   "title": "Camera gap",
+   "description": "",
+   "parent": "Placement"
+  },
+  "placement/padding_around": {
+   "title": "Padding around",
+   "description": "",
+   "parent": "Placement"
+  },
+  "placement/expanded_scale": {
+   "title": "Expanded scale",
+   "description": "",
+   "parent": "Placement"
+  },
+  "placement/carousel_scale": {
+   "title": "Carousel scale",
+   "description": "",
+   "parent": "Placement"
+  },
+  "placement/expanded_width": {
+   "title": "Expanded width",
+   "description": "",
+   "parent": "Placement"
+  },
+  "placement/expanded_offset_y": {
+   "title": "Expanded vertical offset",
+   "description": "",
+   "parent": "Placement"
+  },
+  "placement/expanded_roundness": {
+   "title": "Expanded corner radius",
+   "description": "",
+   "parent": "Placement"
+  },
+  "placement/expanded_padding": {
+   "title": "Expanded padding",
+   "description": "",
+   "parent": "Placement"
+  },
+  "placement/expanded_top_padding": {
+   "title": "Expanded top padding",
+   "description": "",
+   "parent": "Placement"
+  },
+  "placement/expanded_bottom_padding": {
+   "title": "Expanded bottom padding",
+   "description": "",
+   "parent": "Placement"
+  },
+  "placement/attachments": {
+   "title": "Allow app attachments",
+   "description": "",
+   "parent": "Placement"
+  },
+  "placement/keep_on_landscape": {
+   "title": "Keep on landscape",
+   "description": "",
+   "parent": "Placement"
+  },
+  "placement/landscape_top_spacing": {
+   "title": "Landscape top spacing",
+   "description": "",
+   "parent": "Placement"
+  },
+  "placement/statusbar_aware_width": {
+   "title": "Statusbar aware width",
+   "description": "",
+   "parent": "Placement"
+  },
+  "placement/statusbar_ignore_notifications": {
+   "title": "Ignore notifications",
+   "description": "",
+   "parent": "Placement"
+  },
+  "secondary_bubbles": {
+   "title": "Secondary bubbles",
+   "description": ""
+  },
+  "secondary_bubbles/secondary_bubble": {
+   "title": "Secondary bubbles",
+   "description": "",
+   "parent": "Secondary bubbles"
+  },
+  "secondary_bubbles/secondary_bubble_side": {
+   "title": "Secondary bubble placement",
+   "description": "",
+   "parent": "Secondary bubbles"
+  },
+  "secondary_bubbles/secondary_bubbles_count": {
+   "title": "Secondary bubbles count",
+   "description": "",
+   "parent": "Secondary bubbles"
+  },
+  "secondary_bubbles/live_order": {
+   "title": "Ordering",
+   "description": "",
+   "parent": "Secondary bubbles"
+  },
+  "notch": {
+   "title": "Notch",
+   "description": ""
+  },
+  "notch/bond_edge": {
+   "title": "Bond with notch when inactive",
+   "description": "",
+   "parent": "Notch"
+  },
+  "notch/bond_scale": {
+   "title": "Bonded island scale",
+   "description": "",
+   "parent": "Notch"
+  },
+  "notch/always_bond": {
+   "title": "Portrait notch",
+   "description": "",
+   "parent": "Notch"
+  },
+  "notch/bond_keep_gap": {
+   "title": "Keep camera gap",
+   "description": "",
+   "parent": "Notch"
+  },
+  "visuals": {
+   "title": "Visuals",
+   "description": ""
+  },
+  "visuals/balance_compact": {
+   "title": "Visually balance compact island",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/persistent_order": {
+   "title": "Persistent ordering",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/font_scale": {
+   "title": "Font size",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/show_glow": {
+   "title": "Expanded accent glow",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/transparency": {
+   "title": "Island transparency",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/transparency_intensity": {
+   "title": "Transparency intensity",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/backdrop_blur": {
+   "title": "Backdrop blur",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/backdrop_blur_radius": {
+   "title": "Blur amount",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/border_outline": {
+   "title": "Border outline",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/animation_speed": {
+   "title": "Animation speed",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/shadow": {
+   "title": "Island shadow",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/pulse_shadow": {
+   "title": "Pulse for alerts",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/progressive_blur": {
+   "title": "Progressive blur animation",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/neural_expressive": {
+   "title": "Neural Expressive expanded animations",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/neural_expressive_always": {
+   "title": "Always show on expansion",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/icon_material_you": {
+   "title": "Use Material You colors",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/themed_text": {
+   "title": "Themed text color",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/themed_app_icons": {
+   "title": "Use themed app icons",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/prefer_still": {
+   "title": "Prefer still island",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/still_hide_media_icon": {
+   "title": "Hide media playback icon",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/shadow_when": {
+   "title": "Show shadow",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/shadow_blur": {
+   "title": "Blur",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/shadow_spread": {
+   "title": "Spread",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/shadow_offset_y": {
+   "title": "Vertical offset",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/shadow_opacity": {
+   "title": "Opacity",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/shadow_dynamic": {
+   "title": "Use accent color",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/shadow_invert_dark": {
+   "title": "Invert in dark theme",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/pulse_shadow_blur": {
+   "title": "Blur",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/pulse_shadow_spread": {
+   "title": "Spread",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/pulse_shadow_offset_y": {
+   "title": "Vertical offset",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/pulse_shadow_opacity": {
+   "title": "Opacity",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/pulse_shadow_duration": {
+   "title": "Pulse duration",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/glow_intensity": {
+   "title": "Glow intensity",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/glow_size": {
+   "title": "Glow size",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/border_outline_dynamic": {
+   "title": "Dynamic colors",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/border_outline_thickness": {
+   "title": "Outline thickness",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "visuals/border_outline_hide_expanded": {
+   "title": "Hide when expanded",
+   "description": "",
+   "parent": "Visuals"
+  },
+  "duration": {
+   "title": "Timing",
+   "description": ""
+  },
+  "duration/timeout": {
+   "title": "Display duration",
+   "description": "",
+   "parent": "Timing"
+  },
+  "duration/timeout_after_marquee": {
+   "title": "Wait for scrolling text to finish",
+   "description": "",
+   "parent": "Timing"
+  },
+  "duration/expanded_timeout": {
+   "title": "Expanded timeout",
+   "description": "",
+   "parent": "Timing"
+  },
+  "behavior": {
+   "title": "Behavior",
+   "description": ""
+  },
+  "behavior/notif_condensed_info": {
+   "title": "Peek style",
+   "description": "",
+   "parent": "Behavior"
+  },
+  "behavior/inline_peek": {
+   "title": "Use inline peek",
+   "description": "",
+   "parent": "Behavior"
+  },
+  "behavior/show_when": {
+   "title": "Show when",
+   "description": "",
+   "parent": "Behavior"
+  },
+  "behavior/hide_in_owner_app": {
+   "title": "Hide complication inside the app",
+   "description": "",
+   "parent": "Behavior"
+  },
+  "behavior/hide_media_in_owner_app": {
+   "title": "Hide media player inside the app",
+   "description": "",
+   "parent": "Behavior"
+  },
+  "behavior/hide_on_shade": {
+   "title": "Hide when status bar is expanded",
+   "description": "",
+   "parent": "Behavior"
+  },
+  "behavior/hide_in_fullscreen": {
+   "title": "Hide in full screen",
+   "description": "",
+   "parent": "Behavior"
+  },
+  "behavior/suppress_system_heads_up": {
+   "title": "Hide system notification banner",
+   "description": "",
+   "parent": "Behavior"
+  },
+  "behavior/hide_live_updates": {
+   "title": "Remove live updates while island is visible",
+   "description": "",
+   "parent": "Behavior"
+  },
+  "behavior/dynamic_hide_status_bar": {
+   "title": "Hide statusbar items when expanded",
+   "description": "",
+   "parent": "Behavior"
+  },
+  "interactions": {
+   "title": "Interactions",
+   "description": ""
+  },
+  "interactions/dismiss_direction": {
+   "title": "Dismiss swipe",
+   "description": "",
+   "parent": "Interactions"
+  },
+  "interactions/tap_to_open_expanded": {
+   "title": "Tap to open when expanded",
+   "description": "",
+   "parent": "Interactions"
+  },
+  "interactions/dismiss_on_outside": {
+   "title": "Dismiss on outside activity",
+   "description": "",
+   "parent": "Interactions"
+  },
+  "interactions/gesture_hints": {
+   "title": "Show gesture hints",
+   "description": "",
+   "parent": "Interactions"
+  },
+  "interactions/disable_interactions_in_full_screen": {
+   "title": "Disable interactions in full screen",
+   "description": "",
+   "parent": "Interactions"
+  },
+  "interactions/action_long_press": {
+   "title": "Long press",
+   "description": "",
+   "parent": "Interactions"
+  },
+  "interactions/like_while_playing": {
+   "title": "Like music while playing",
+   "description": "",
+   "parent": "Interactions"
+  },
+  "interactions/action_horizontal_slide": {
+   "title": "Horizontal slide",
+   "description": "",
+   "parent": "Interactions"
+  },
+  "interactions/action_horizontal_slide_track": {
+   "title": "Change track",
+   "description": "",
+   "parent": "Interactions"
+  },
+  "interactions/slide_mirror_direction": {
+   "title": "Mirror directions",
+   "description": "",
+   "parent": "Interactions"
+  },
+  "interactions/dismissible": {
+   "title": "Dismissible island",
+   "description": "",
+   "parent": "Interactions"
+  },
+  "interactions/swipe_switch_bubbles": {
+   "title": "Swipe to switch bubbles",
+   "description": "",
+   "parent": "Interactions"
+  },
+  "interactions/always_gestures": {
+   "title": "Always available gestures",
+   "description": "",
+   "parent": "Interactions"
+  },
+  "interactions/always_gestures_portrait_only": {
+   "title": "Only when portrait",
+   "description": "",
+   "parent": "Interactions"
+  },
+  "duo": {
+   "title": "Duo",
+   "description": ""
+  },
+  "duo/enable": {
+   "title": "Enable Duo",
+   "description": "",
+   "parent": "Duo"
+  },
+  "duo/island_combine_mode": {
+   "title": "Combined mode",
+   "description": "",
+   "parent": "Duo"
+  },
+  "duo/action_horizontal_slide": {
+   "title": "Horizontal slide",
+   "description": "",
+   "parent": "Duo"
+  },
+  "duo/outline_color": {
+   "title": "Outline color",
+   "description": "",
+   "parent": "Duo"
+  },
+  "settings": {
+   "title": "Settings",
+   "description": ""
+  },
+  "settings/bridge_essentials": {
+   "title": "Essentials",
+   "description": "",
+   "parent": "Settings"
+  },
+  "settings/bridge_import": {
+   "title": "Import from Essentials",
+   "description": "",
+   "parent": "Settings"
+  },
+  "settings/config_gallery_browse": {
+   "title": "Browse the Gallery",
+   "description": "",
+   "parent": "Settings"
+  },
+  "settings/setup_privacy_policy": {
+   "title": "Privacy policy",
+   "description": "",
+   "parent": "Settings"
+  },
+  "permissions": {
+   "title": "Permissions",
+   "description": ""
+  }
+ },
+ "labels": {
+  "feat_pixel_searchbar": "Replace searchbar",
+  "pixel_searchbar_widget_padding_h": "Horizontal padding",
+  "pixel_searchbar_widget_padding_v": "Vertical padding",
+  "pixel_searchbar_background_pill": "Background pill",
+  "pixel_search_results_apps": "Apps",
+  "pixel_search_results_media": "Photos & videos",
+  "pixel_search_results_files": "Files & documents",
+  "pixel_search_results_contacts": "Contacts",
+  "pixel_search_results_settings": "Essentials settings",
+  "pixel_search_results_shortcuts": "Shortcuts",
+  "pixel_search_results_web": "Web search",
+  "pixel_search_use_bubbles": "Use bubbles for web search",
+  "pixel_search_engine": "Search engine",
+  "app_volume_overlay": "Control UI overlay",
+  "app_volume_add_app": "Add app",
+  "app_volume_level": "Volume",
+  "app_volume_ignore_focus": "Ignore audio focus",
+  "label_snooze_default": "Default snooze time",
+  "shut_up_restore_delay": "Restoration Delay",
+  "shut_up_keyboard": "Keyboard",
+  "shut_up_select_apps": "Select Apps",
+  "feat_snooze_notifications": "Snooze system notifications",
+  "sound_mode_use_shizuku": "Use Shizuku",
+  "batteries_notification": "Batteries notification",
+  "battery_show_percentage": "Show percentage",
+  "show_bluetooth_devices": "Show Bluetooth devices",
+  "battery_separate_channels": "Separate battery channels",
+  "label_auto_reset_battery_stats": "Auto reset",
+  "conscious_gate_feel_every_second": "Feel every wasted second",
+  "conscious_gate_preview_button": "Preview conscious gate screen",
+  "feat_aod_wallpaper_use_daily_live": "Use today's wallpaper",
+  "feat_aod_wallpaper_opacity": "Opacity",
+  "feat_aod_wallpaper_blur": "Blur",
+  "feat_aod_wallpaper_vignette": "Vignette",
+  "feat_aod_wallpaper_black_threshold": "Black threshold",
+  "feat_aod_wallpaper_timeout": "Wallpaper timeout",
+  "feat_aod_wallpaper_custom_timeout_slider": "Custom duration",
+  "wallpaper_album_art_link": "Album art on wallpaper",
+  "feat_aod_wallpaper_media_apps": "Skip media apps",
+  "status_glance_font_size": "Font size",
+  "feat_aod_wallpaper_compat": "Compatibility mode",
+  "essentials_on_display_docked_mode": "Docked mode",
+  "essentials_on_display_respect_notifications": "Respect new notifications",
+  "essentials_on_display_album_art": "Album art",
+  "essentials_on_display_random_shapes": "Random shapes",
+  "label_size": "Size",
+  "label_weight": "Weight",
+  "label_width": "Width",
+  "label_roundness": "Roundness",
+  "essentials_on_display_force_fill_while_charging": "Always use while charging",
+  "brief_wifi_name": "Show Wi-Fi name",
+  "refresh_rate_fixed": "Fixed refresh rate",
+  "refresh_rate_min": "Minimum refresh rate",
+  "refresh_rate_peak": "Peak refresh rate",
+  "status_glance_offset_x": "Horizontal position",
+  "status_glance_offset_y": "Vertical position",
+  "status_glance_max_width": "Maximum width",
+  "status_glance_show_flashlight": "Flashlight",
+  "status_glance_show_calendar": "Calendar events",
+  "status_glance_show_media": "Media playback",
+  "status_glance_show_time": "Time",
+  "status_glance_show_battery": "Battery",
+  "status_glance_action_swipe_right": "Swipe right",
+  "status_glance_bold_text": "Bold text",
+  "status_glance_background_pill": "Background pill",
+  "status_glance_album_art_colors": "Album art colors",
+  "status_glance_hide_in_quick_settings": "Hide in quick settings",
+  "status_glance_hide_when_locked": "Hide on lock screen",
+  "freeze_show_in_launcher": "Show in launcher",
+  "freeze_save_last_selection": "Save last selection",
+  "freeze_dont_freeze_active_apps": "Don't freeze active apps",
+  "button_remap_idle_actions": "Other actions when nothing is playing",
+  "flashlight_pulse": "Flashlight pulse",
+  "flashlight_pulse_facedown": "Only while facing down",
+  "flashlight_pulse_disable_on_dnd": "Do not trigger on DND",
+  "flashlight_global": "Global controls",
+  "flashlight_live_update": "Live update",
+  "flashlight_pocket": "Pocket detection",
+  "flashlight_overheat": "Overheating prevention",
+  "pocket_mode_trigger_delay": "Trigger delay",
+  "pocket_mode_lock_screen_only": "Lock screen only",
+  "volume_steps_per_press": "Steps per press",
+  "hilight_only_screen_off": "Only when the screen is off",
+  "hilight_notifications": "Light up for notifications",
+  "hilight_cooldown": "Cooldown",
+  "hilight_progress": "Live progress",
+  "hilight_duration": "Duration",
+  "feat_notification_lighting": "Notification lighting",
+  "notification_lighting_h_pos": "Horizontal position",
+  "notification_lighting_v_pos": "Vertical position",
+  "notification_lighting_stroke_thickness": "Stroke thickness",
+  "notification_lighting_dash_length": "Length",
+  "notification_lighting_dash_glow": "Glow",
+  "notification_lighting_dash_glow_length": "Glow length",
+  "notification_lighting_pulse_overlap": "Pulse overlap",
+  "notification_lighting_glow_spread": "Glow spread",
+  "notification_lighting_sweep_random_shapes": "Random shapes",
+  "notification_lighting_sweep_select_shapes": "Select Shapes",
+  "notification_lighting_sweep_thickness": "Stroke thickness",
+  "notification_lighting_ripple_position_pick": "Pick position",
+  "notification_lighting_ripple_sparkle": "Sparkle",
+  "notification_lighting_ripple_sparkle_count": "Sparkle count",
+  "notification_lighting_ripple_sparkle_size": "Sparkle size",
+  "notification_lighting_ripple_speed": "Speed",
+  "notification_lighting_ripple_repeat_count": "Repeat count",
+  "notification_lighting_ripple_wave_size": "Wave size",
+  "notification_lighting_ripple_opacity": "Opacity",
+  "notification_lighting_scale": "Scale",
+  "notification_lighting_duration": "Duration",
+  "notification_lighting_pulse_count": "Pulse count",
+  "notification_lighting_pulse_duration": "Pulse duration",
+  "app_colors_card": "Set custom colors",
+  "ambient_display": "Ambient display",
+  "ambient_show_lock_screen": "Show lock screen",
+  "live_updates_promotion_blocked": "Allow Live updates in system settings",
+  "setting_location_reached_full_screen_alarm": "Full-screen alarm",
+  "location_reached_fsi": "Full-Screen Alarm Permission",
+  "feat_caffeinate": "Caffeinate",
+  "caffeinate_battery_optimization": "Ignore battery optimization",
+  "caffeinate_abort_screen_off": "Abort with screen off",
+  "caffeinate_skip_countdown": "Skip countdown",
+  "caffeinate_timeout_presets": "Timeout Presets",
+  "label_low_power_trigger_level": "Custom trigger level",
+  "label_advertise_is_enabled": "Advertise Enabled",
+  "label_enable_firewall": "Enable Firewall",
+  "label_force_all_apps_standby": "Force Standby",
+  "label_force_background_check": "Force Background Check",
+  "label_enable_brightness_adjustment": "Enable Brightness Reduction",
+  "label_adjust_brightness_factor": "Brightness Adjustment Factor",
+  "label_disable_animation": "Disable Animations",
+  "label_disable_aod": "Disable Always-on Display",
+  "label_enable_night_mode": "Force Dark/Night Mode",
+  "label_disable_launch_boost": "Disable Launch Boost",
+  "label_enable_quick_doze": "Enable Quick Doze",
+  "label_disable_optional_sensors": "Disable Optional Sensors",
+  "label_enable_datasaver": "Data Saver",
+  "label_defer_full_backup": "Defer Full Backup",
+  "label_defer_keyvalue_backup": "Defer Key-Value Backup",
+  "label_disable_vibration": "Disable Vibration",
+  "label_soundtrigger_mode": "Sound Trigger Mode",
+  "label_location_mode": "GPS / Location Mode",
+  "label_apply_after_reboot": "Apply after reboot",
+  "app_lock_auto_lock_delay": "Auto lock delay",
+  "remote_lock_mode": "Lock Mode",
+  "screen_locked_disable_notification_interactions": "Disable notification interactions",
+  "screenshots_cleaned_count": "Screenshots cleaned",
+  "screenshots_storage_saved": "Storage saved",
+  "back_gesture_add_app": "Add app",
+  "feat_calendar_sync": "Calendars",
+  "face_unlock_ambient_threshold": "Ambient threshold",
+  "face_unlock_button_position": "Button position",
+  "face_unlock_auto_illuminate": "Auto illuminate on wake-up",
+  "face_unlock_trigger_unlock": "Trigger unlock",
+  "face_unlock_light_tint": "Light tint",
+  "keyboard_manage_learned_words": "Manage Learned Words",
+  "feat_text_snippets": "Text Snippets",
+  "live_wallpaper_loop": "Loop",
+  "label_color_tone": "Lightness",
+  "about": "About",
+  "feat_circle_to_search_gesture_height": "Gesture zone height",
+  "feat_circle_to_search_gesture_width": "Gesture zone width",
+  "feat_circle_to_search_gesture_hide_on_shade": "Disable on statusbar expansion",
+  "feat_back_gesture": "Back gesture",
+  "feat_statusbar_icons": "Statusbar icons",
+  "smart_wifi": "Smart WiFi",
+  "smart_data": "Smart Data",
+  "battery_percentage": "Show percentage",
+  "hide_clock": "Hide clock",
+  "hide_clock_on_launcher": "Hide time on launcher",
+  "label_increase_touch_sensitivity": "Increase touch sensitivity",
+  "label_auto_rotate": "Auto rotate",
+  "label_screen_timeout": "Screen timeout",
+  "label_font_scale": "Font Scale",
+  "label_font_weight": "Font Weight",
+  "label_smallest_width": "Smallest Width",
+  "label_animator_duration_scale": "Animator duration scale",
+  "label_transition_animation_scale": "Transition animation scale",
+  "label_window_animation_scale": "Window animation scale",
+  "qs_secure_sensitive_tiles": "Secure sensitive tiles",
+  "live_wallpaper_progressive_blur": "Progressive blur",
+  "live_wallpaper_blur_height": "Blur height",
+  "live_wallpaper_zoom_effect": "Zoom effect",
+  "live_wallpaper_dock": "Dock",
+  "live_wallpaper_dock_padding_x": "X padding",
+  "live_wallpaper_dock_padding_y": "Y padding",
+  "live_wallpaper_dock_corner_radius": "Dock corner radius",
+  "live_wallpaper_clock": "Clock",
+  "live_wallpaper_clock_behind_subject": "Behind subject",
+  "live_wallpaper_clock_auto_position": "Auto position",
+  "live_wallpaper_clock_size": "Clock size",
+  "live_wallpaper_clock_position": "Vertical position",
+  "live_wallpaper_clock_horizontal_position": "Horizontal position",
+  "live_wallpaper_clock_weight": "Weight",
+  "live_wallpaper_clock_width": "Width",
+  "live_wallpaper_clock_stretch": "Stretch",
+  "live_wallpaper_clock_letter_spacing": "Letter spacing",
+  "live_wallpaper_clock_round": "Roundness",
+  "live_wallpaper_clock_slant": "Slant",
+  "live_wallpaper_clock_grade": "Grade",
+  "watchface_glance_comp_battery_alerts": "Low battery alert",
+  "watchface_glance_comp_travel": "Are We There (Travel ETA)",
+  "watchface_glance_comp_events": "Calendar events",
+  "status_glance_calendar_timeframe": "Show upcoming events in",
+  "watchface_glance_comp_alarm": "Next alarm",
+  "watchface_glance_complications": "Complications",
+  "watchface_show_glow": "Show glow",
+  "watch_notif_sync": "Notifications",
+  "watch_notif_sync_choose_apps": "Choose apps",
+  "watch_notif_sync_silent": "Notify for silent notifications",
+  "watch_notif_sync_media": "Sync media playback",
+  "watch_notif_sound": "Notification Sound",
+  "watch_notif_sync_now": "Sync Active Notifications Now",
+  "watch_notif_sync_icons": "Sync App Icons",
+  "watchface_clock_font_size": "Font size",
+  "watchface_clock_24h": "24-hour clock",
+  "watchface_clock_dual_tone": "Dual tone",
+  "watchface_clock_outline": "Outline only",
+  "watchface_clock_outline_thickness": "Outline thickness",
+  "watchface_hide_battery": "Hide battery",
+  "watchface_hide_device_icons": "Hide device icons",
+  "watchface_show_complications": "Show complications",
+  "watchface_complications_on_aod": "Show on AOD",
+  "watchface_complication_outline": "Complication outline",
+  "watchface_left_complication": "Left complication",
+  "watchface_right_complication": "Right complication",
+  "shade_theme": "Shade theme",
+  "brief_app_search": "Swipe down on Brief to search apps",
+  "brief_carousel_prefers": "Brief carousel prefers",
+  "brief_show_alarm": "Show upcoming alarm",
+  "brief_event_count": "Calendar events",
+  "hide_icons": "Hide statusbar icons when island present",
+  "dismiss_direction": "Dismiss swipe",
+  "tap_to_open_expanded": "Tap to open when expanded",
+  "dismiss_on_outside": "Dismiss on outside activity",
+  "gesture_hints": "Show gesture hints",
+  "disable_interactions_in_full_screen": "Disable interactions in full screen",
+  "action_long_press": "Long press",
+  "like_while_playing": "Like music while playing",
+  "action_horizontal_slide": "Horizontal slide",
+  "action_horizontal_slide_track": "Change track",
+  "slide_mirror_direction": "Mirror directions",
+  "dismissible": "Dismissible island",
+  "swipe_switch_bubbles": "Swipe to switch bubbles",
+  "always_gestures": "Always available gestures",
+  "always_gestures_portrait_only": "Only when portrait",
+  "bond_edge": "Bond with notch when inactive",
+  "bond_scale": "Bonded island scale",
+  "always_bond": "Portrait notch",
+  "bond_keep_gap": "Keep camera gap",
+  "enable": "Enable Duo",
+  "brief": "Brief",
+  "max_items": "Max items to show",
+  "providers": "Island apps",
+  "secondary_bubble": "Secondary bubbles",
+  "secondary_bubble_side": "Secondary bubble placement",
+  "secondary_bubbles_count": "Secondary bubbles count",
+  "live_order": "Ordering",
+  "foldable_orientation_profiles": "Separate portrait and landscape placement",
+  "foldable_hide_current_orientation": "Hide on this screen in this orientation",
+  "camera_position": "Camera position",
+  "camera_offset_x": "Horizontal position",
+  "camera_offset_y": "Vertical position",
+  "max_width": "Maximum width",
+  "peek_width": "Peek width",
+  "camera_size": "Camera size",
+  "camera_gap_toggle": "Camera gap",
+  "cutout_gap": "Camera gap",
+  "padding_around": "Padding around",
+  "expanded_scale": "Expanded scale",
+  "carousel_scale": "Carousel scale",
+  "expanded_width": "Expanded width",
+  "expanded_offset_y": "Expanded vertical offset",
+  "expanded_roundness": "Expanded corner radius",
+  "expanded_padding": "Expanded padding",
+  "expanded_top_padding": "Expanded top padding",
+  "expanded_bottom_padding": "Expanded bottom padding",
+  "attachments": "Allow app attachments",
+  "keep_on_landscape": "Keep on landscape",
+  "landscape_top_spacing": "Landscape top spacing",
+  "statusbar_aware_width": "Statusbar aware width",
+  "statusbar_ignore_notifications": "Ignore notifications",
+  "balance_compact": "Visually balance compact island",
+  "persistent_order": "Persistent ordering",
+  "font_scale": "Font size",
+  "show_glow": "Expanded accent glow",
+  "transparency": "Island transparency",
+  "transparency_intensity": "Transparency intensity",
+  "backdrop_blur": "Backdrop blur",
+  "backdrop_blur_radius": "Blur amount",
+  "border_outline": "Border outline",
+  "animation_speed": "Animation speed",
+  "shadow": "Island shadow",
+  "pulse_shadow": "Pulse for alerts",
+  "progressive_blur": "Progressive blur animation",
+  "neural_expressive": "Neural Expressive expanded animations",
+  "neural_expressive_always": "Always show on expansion",
+  "icon_material_you": "Use Material You colors",
+  "themed_text": "Themed text color",
+  "themed_app_icons": "Use themed app icons",
+  "prefer_still": "Prefer still island",
+  "still_hide_media_icon": "Hide media playback icon",
+  "timeout": "Display duration",
+  "timeout_after_marquee": "Wait for scrolling text to finish",
+  "expanded_timeout": "Expanded timeout",
+  "notif_condensed_info": "Peek style",
+  "inline_peek": "Use inline peek",
+  "show_when": "Show when",
+  "hide_in_owner_app": "Hide complication inside the app",
+  "hide_media_in_owner_app": "Hide media player inside the app",
+  "hide_on_shade": "Hide when status bar is expanded",
+  "hide_in_fullscreen": "Hide in full screen",
+  "suppress_system_heads_up": "Hide system notification banner",
+  "hide_live_updates": "Remove live updates while island is visible",
+  "dynamic_hide_status_bar": "Hide statusbar items when expanded",
+  "preview_ring": "Show alignment hint",
+  "preview_stage": "Preview stage",
+  "notif_show": "Show notifications",
+  "notif_hub": "Notification Hub",
+  "notif_filter_apps": "Filter apps",
+  "action_select_apps": "Select apps",
+  "notif_skip_silent": "Skip silent notifications",
+  "notif_show_time": "Show time",
+  "notif_follow_dnd": "Follow Do Not Disturb",
+  "notif_expand_apps": "Always expand for",
+  "notif_skip_chat_pictures": "Skip chat pictures for",
+  "notif_queue": "Notification queue",
+  "catch_up": "Catch up",
+  "catch_up_timeout": "Catch up duration",
+  "otp_enabled": "Detect OTP codes",
+  "otp_timeout": "Show codes for",
+  "media_player_style": "Player style",
+  "media_peek_song_change": "Peek song change",
+  "media_keep_when_paused": "Keep in catchup when paused",
+  "media_use_art_color": "Advertise album art color",
+  "media_bubble": "Show as a bubble",
+  "media_bubble_fill_art": "Fill album art",
+  "media_keep_expanded": "Keep expanded",
+  "media_buttons": "Buttons",
+  "media_skip_apps": "Select apps to skip",
+  "battery_low_color": "Low battery",
+  "battery_critical_color": "Critically low battery",
+  "battery_power_save_color": "Battery saver",
+  "battery_charging_color": "Charging",
+  "battery_idle_color": "Idle color",
+  "alarm_window": "Show alarms within",
+  "show_on_update": "Periodically show on updates",
+  "provider_attachments": "Allow attachments",
+  "provider_chip": "Show as a chip",
+  "battery_peek_alerts": "Show peek alerts",
+  "border_outline_thickness": "Outline thickness",
+  "border_outline_hide_expanded": "Hide when expanded",
+  "border_outline_dynamic": "Dynamic colors",
+  "call_show_mode": "How to show",
+  "call_sticky": "Do not auto collapse",
+  "devices_alerts_new": "New devices",
+  "glow_intensity": "Glow intensity",
+  "glow_size": "Glow size",
+  "navigation_on_new": "New instruction",
+  "navigation_expand": "Expand before a turn",
+  "navigation_peek_after_expand": "Keep showing in peek",
+  "navigation_hide_while_driving": "Hide while driving",
+  "navigation_hide_in_app": "Hide while the app is open",
+  "notif_hub_order": "Ordering",
+  "notif_hub_include_silent": "Include silent notifications",
+  "notif_hub_group_apps": "Group by apps",
+  "notif_force_dismiss_on_open": "Force notification dismissal once opened",
+  "notif_hub_chat_pictures": "Prefer chat pictures",
+  "notif_themed_bubble": "App icon color bubbles",
+  "notif_dismiss_elasticity": "Dismiss elastic strength",
+  "notif_preview_lines": "Preview lines",
+  "notif_tap_to_expand": "Tap to expand",
+  "notif_summaries": "Group summaries",
+  "notif_dismissal_undo": "Dismissal undo",
+  "notif_hub_overflow": "More notifications indicator",
+  "pulse_shadow_blur": "Blur",
+  "pulse_shadow_spread": "Spread",
+  "pulse_shadow_offset_y": "Vertical offset",
+  "pulse_shadow_opacity": "Opacity",
+  "pulse_shadow_duration": "Pulse duration",
+  "shadow_when": "Show shadow",
+  "shadow_blur": "Blur",
+  "shadow_spread": "Spread",
+  "shadow_offset_y": "Vertical offset",
+  "shadow_opacity": "Opacity",
+  "shadow_dynamic": "Use accent color",
+  "shadow_invert_dark": "Invert in dark theme",
+  "network_activity": "Show network activity",
+  "icon_vpn": "VPN",
+  "show_signal": "Show mobile signal",
+  "signal_wifi": "Show Wi-Fi signal",
+  "signal_low_only": "Show when low signal",
+  "sound_mode_keep_icon": "Keep showing the icon",
+  "starlink_compact": "Show in compact island",
+  "time_chip": "Show in chip",
+  "starlink_status_color": "Status colors",
+  "starlink_speeds": "Show speeds in compact mode",
+  "starlink_speed_mode": "Speed to show",
+  "starlink_hide_arrow": "Hide arrow",
+  "starlink_unit": "Unit",
+  "starlink_hide_unit": "Hide unit",
+  "time_format": "Time format",
+  "time_period": "AM / PM",
+  "time_leading_zero": "Show leading 0",
+  "time_show_seconds": "Show seconds",
+  "battery_only_low": "Only show when low",
+  "battery_style": "Battery style",
+  "battery_icon_conditional": "Icon only for below conditions",
+  "battery_status_icon": "Show status icon",
+  "timers_show_screen_recorder": "Show screen recorder",
+  "timers_filter_apps": "Filter for apps",
+  "lock_mode": "Show when",
+  "launcher_mode": "Launcher",
+  "rotation_mode": "Rotation",
+  "brief_only": "Only show in brief",
+  "show_in_bubble": "Show in a bubble",
+  "calendar_priority": "Priority when close",
+  "status_glance_calendar_show_all_day": "Show all day events",
+  "combine_mode": "Combined mode",
+  "auto_detect": "Auto-detect camera",
+  "outline_color": "Outline color",
+  "bridge_essentials": "Essentials",
+  "bridge_import": "Import from Essentials",
+  "config_gallery_browse": "Browse the Gallery",
+  "setup_privacy_policy": "Privacy policy"
+ }
+}

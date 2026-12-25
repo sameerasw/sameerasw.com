@@ -4,7 +4,6 @@ export const metadata: Metadata = {
   title: "Everyday Carry & Setup - Sameera Wijerathna",
   description:
     "All my EDC (Everyday Carry) & Setup details together sharing for you to get inspired or to improve your own setup.",
-  metadataBase: new URL("https://sameerasw.com/edc-setup/"),
   keywords:
     "edc, everyday carry, setup, pc, productivity, work, macos, macbook, windows, Sri Lanka, sameerasw, Sameera Wijerathna",
   openGraph: {
@@ -14,7 +13,7 @@ export const metadata: Metadata = {
       "All my EDC (Everyday Carry) & Setup details together sharing for you to get inspired or to improve your own setup.",
     url: "https://sameerasw.com/edc-setup/",
     images:
-      "https://raw.githubusercontent.com/sameerasw/sameerasw.com/main/assets/img/web-preview.png",
+      "/assets/img/web-preview.png",
   },
   twitter: {
     card: "summary_large_image",
@@ -24,7 +23,7 @@ export const metadata: Metadata = {
     description:
       "All my EDC (Everyday Carry) & Setup details together sharing for you to get inspired or to improve your own setup.",
     images:
-      "https://raw.githubusercontent.com/sameerasw/sameerasw.com/main/assets/img/web-preview.png",
+      "/assets/img/web-preview.png",
   },
 };
 

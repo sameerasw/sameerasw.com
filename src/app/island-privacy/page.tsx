@@ -1,11 +1,12 @@
 import { Metadata } from "next";
 import PrivacyPage from "@/components/PrivacyPage";
+import { pageMeta } from "@/lib/pageMeta";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Island Privacy Policy - sameerasw.com",
-  description:
-    "Privacy policy for Island: live activities around your front camera on Android, processed on your device with no accounts, ads or analytics.",
-};
+  description: "Privacy policy for Island: live activities around your front camera on Android, processed on your device with no accounts, ads or analytics.",
+  path: "/island-privacy",
+});
 
 export default function IslandPrivacy() {
   return (

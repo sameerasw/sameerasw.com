@@ -6,6 +6,7 @@ import DocsLayout from '@/components/docs/DocsLayout';
 import MarkdownRenderer from '@/components/docs/MarkdownRenderer';
 import Link from 'next/link';
 import '@/styles/docs.css';
+import { pageMeta } from '@/lib/pageMeta';
 
 interface PageProps {
   params: Promise<{
@@ -31,27 +32,23 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  if (!slug || slug.length < 1) return { title: 'Docs' };
-
-  const productId = slug[0];
-  const sectionSlugs = slug.slice(1);
+  const [productId, ...sectionSlugs] = slug ?? [];
   const product = PRODUCTS[productId];
-
   if (!product) return { title: 'Docs' };
 
+  const path = `/docs/${slug.join('/')}`;
   if (sectionSlugs.length === 0) {
-    return {
-      title: `${product.name} Documentation`,
-      description: product.description,
-    };
+    return pageMeta({ title: `${product.name} Documentation`, description: product.description, path });
   }
 
   const section = await getDocBySlug(productId, sectionSlugs);
   if (!section) return { title: 'Not Found' };
 
-  return {
+  return pageMeta({
     title: `${section.title} - ${product.name} Docs`,
-  };
+    description: `${section.title}, from the ${product.name} documentation.`,
+    path,
+  });
 }
 
 export default async function Page({ params }: PageProps) {

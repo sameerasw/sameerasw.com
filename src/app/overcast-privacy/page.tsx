@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { Metadata } from "next";
 import PrivacyPage from "@/components/PrivacyPage";
+import { pageMeta } from "@/lib/pageMeta";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Overcast Privacy Policy - sameerasw.com",
-  description:
-    "Privacy policy for Overcast: a local-first, privacy-respecting Material You weather app for Android with zero tracking and zero cloud data collection.",
-};
+  description: "Privacy policy for Overcast: a local-first, privacy-respecting Material You weather app for Android with zero tracking and zero cloud data collection.",
+  path: "/overcast-privacy",
+});
 
 export default function OvercastPrivacy() {
   return (

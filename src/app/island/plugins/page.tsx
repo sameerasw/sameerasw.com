@@ -6,18 +6,17 @@ import { ISLAND_PLUGINS, type IslandPlugin } from "@/lib/islandPlugins";
 import "@/styles/essentials/essentials.css";
 import "@/styles/essentials/configs.css";
 import "@/styles/island/plugins.css";
+import { pageMeta } from "@/lib/pageMeta";
 
 const title = "Island Plugins";
 const description = "Apps that show their own content on Island, around your front camera.";
 const DOCS_URL = "https://github.com/sameerasw/essentials/blob/develop/docs/ISLAND_PROVIDERS.md";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/island/plugins" },
-  openGraph: { title, description, url: "/island/plugins", type: "website" },
-  twitter: { card: "summary", title, description },
-};
+export const metadata: Metadata = pageMeta({
+  title: title,
+  description: description,
+  path: "/island/plugins",
+});
 
 function PluginCard({ plugin }: { plugin: IslandPlugin }) {
   return (

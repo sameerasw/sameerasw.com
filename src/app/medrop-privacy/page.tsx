@@ -1,10 +1,12 @@
 import { Metadata } from "next";
 import PrivacyPage from "@/components/PrivacyPage";
+import { pageMeta } from "@/lib/pageMeta";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "MeDrop Privacy Policy - sameerasw.com",
   description: "Privacy policy for MeDrop: a 100% offline, local-first NFC & QR contact sharing app with zero tracking and zero cloud data transfer.",
-};
+  path: "/medrop-privacy",
+});
 
 export default function MeDropPrivacy() {
   return (
