@@ -1,9 +1,9 @@
 ---
-title: "Overcast v4.0"
-description: "Free on Google Play, Sky Viewfinder, Location scenes, Community translations, Ask Overcast and a lot of new features"
+title: "Overcast v4.1"
+description: "Animated widgets, Better alerts, Better daily forecast and more"
 app: "overcast"
-version: "v4.0"
-date: "2026-12-25"
+version: "v4.1"
+date: "2026-12-26"
 link: "https://play.google.com/store/apps/details?id=com.sameerasw.overcast&pcampaignid=web_share"
 ---
 
