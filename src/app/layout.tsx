@@ -87,6 +87,7 @@ export default function RootLayout({
         <Cursor />
         <StickyLoveTab />
         {children}
+        <Script src="/js/snow.js" strategy="afterInteractive" />
       </body>
     </html>
   );
