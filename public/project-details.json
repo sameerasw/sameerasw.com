@@ -2,118 +2,118 @@
   "essentials": {
     "id": "essentials",
     "repo": "sameerasw/essentials",
-    "stars": 4375,
-    "downloads": 843596,
+    "stars": 4386,
+    "downloads": 845830,
     "latestVersion": "v23.3-beta.3",
     "latestReleaseAt": "2026-12-26T14:24:55Z",
-    "updatedAt": "2026-12-28T05:01:09.920Z"
+    "updatedAt": "2026-12-29T05:01:07.073Z"
   },
   "airsync-mac": {
     "id": "airsync-mac",
     "repo": "sameerasw/airsync-mac",
-    "stars": 934,
-    "downloads": 21544,
+    "stars": 936,
+    "downloads": 21619,
     "latestVersion": "v4.3.0",
     "latestReleaseAt": "2026-12-22T11:15:37Z",
-    "updatedAt": "2026-12-28T05:01:10.602Z"
+    "updatedAt": "2026-12-29T05:01:07.751Z"
   },
   "medrop": {
     "id": "medrop",
     "repo": "sameerasw/MeDrop",
-    "stars": 59,
-    "downloads": 728,
+    "stars": 60,
+    "downloads": 734,
     "latestVersion": "v1.0-beta2",
     "latestReleaseAt": "2026-09-01T17:08:55Z",
-    "updatedAt": "2026-12-28T05:01:11.177Z"
+    "updatedAt": "2026-12-29T05:01:08.328Z"
   },
   "my-internet": {
     "id": "my-internet",
     "repo": "sameerasw/my-internet",
-    "stars": 498,
+    "stars": 500,
     "downloads": 0,
     "latestVersion": "pre-release-07a1ecb932cefb23e49dc4959a55fbe15e7b038f",
     "latestReleaseAt": "2025-07-05T09:47:48Z",
-    "updatedAt": "2026-12-28T05:01:12.352Z"
+    "updatedAt": "2026-12-29T05:01:09.487Z"
   },
   "folder-icons": {
     "id": "folder-icons",
     "repo": "sameerasw/folder-icons",
-    "stars": 931,
-    "downloads": 21893,
+    "stars": 932,
+    "downloads": 21899,
     "latestVersion": "v3.1",
     "latestReleaseAt": "2023-09-10T08:57:26Z",
-    "updatedAt": "2026-12-28T05:01:12.911Z"
+    "updatedAt": "2026-12-29T05:01:10.073Z"
   },
   "zeninternet": {
     "id": "zeninternet",
     "repo": "sameerasw/zeninternet",
-    "stars": 162,
+    "stars": 163,
     "downloads": 0,
     "latestVersion": "2.2.0",
     "latestReleaseAt": "2025-05-08T20:29:25Z",
-    "updatedAt": "2026-12-28T05:01:13.448Z"
+    "updatedAt": "2026-12-29T05:01:10.614Z"
   },
   "canvas": {
     "id": "canvas",
     "repo": "sameerasw/Canvas",
-    "stars": 106,
+    "stars": 107,
     "downloads": 1265,
     "latestVersion": "v2.0",
     "latestReleaseAt": "2026-02-10T03:29:13Z",
-    "updatedAt": "2026-12-28T05:01:14.454Z"
+    "updatedAt": "2026-12-29T05:01:11.695Z"
   },
   "tasks": {
     "id": "tasks",
     "repo": "sameerasw/tasks",
-    "stars": 61,
-    "downloads": 338,
+    "stars": 62,
+    "downloads": 341,
     "latestVersion": "v3.0.0",
     "latestReleaseAt": "2026-03-10T05:55:56Z",
-    "updatedAt": "2026-12-28T05:01:14.963Z"
+    "updatedAt": "2026-12-29T05:01:12.211Z"
   },
   "Browser": {
     "id": "Browser",
     "repo": "sameerasw/Browser",
-    "stars": 142,
+    "stars": 143,
     "downloads": 620,
     "latestVersion": "v1.0.0-BETA-02",
     "latestReleaseAt": "2025-10-09T17:41:27Z",
-    "updatedAt": "2026-12-28T05:01:15.487Z"
+    "updatedAt": "2026-12-29T05:01:12.959Z"
   },
   "daily": {
     "id": "daily",
     "repo": "sameerasw/Daily",
-    "stars": 14,
+    "stars": 15,
     "downloads": 55,
     "latestVersion": "v1.0",
     "latestReleaseAt": "2026-07-09T17:55:51Z",
-    "updatedAt": "2026-12-28T05:01:13.953Z"
+    "updatedAt": "2026-12-29T05:01:11.140Z"
   },
   "watchfaces": {
     "id": "watchfaces",
     "repo": "sameerasw/watchfaces",
-    "stars": 23,
-    "downloads": 339,
+    "stars": 24,
+    "downloads": 356,
     "latestVersion": "v1.0",
     "latestReleaseAt": "2026-02-11T14:56:56Z",
-    "updatedAt": "2026-12-28T05:01:16.004Z"
+    "updatedAt": "2026-12-29T05:01:13.544Z"
   },
   "macro": {
     "id": "macro",
     "repo": "sameerasw/REDRAGON-FIZZ-K617-macro",
-    "stars": 10,
+    "stars": 11,
     "downloads": 0,
     "latestVersion": "",
     "latestReleaseAt": "2026-07-17T09:45:46Z",
-    "updatedAt": "2026-12-28T05:01:16.428Z"
+    "updatedAt": "2026-12-29T05:01:13.985Z"
   },
   "overcast": {
     "id": "overcast",
     "repo": "sameerasw/Overcast",
-    "stars": 217,
-    "downloads": 13179,
-    "latestVersion": "v4.1",
-    "latestReleaseAt": "2026-12-26T12:06:33Z",
-    "updatedAt": "2026-12-28T05:01:11.746Z"
+    "stars": 224,
+    "downloads": 13569,
+    "latestVersion": "v4.4",
+    "latestReleaseAt": "2026-12-28T19:51:26Z",
+    "updatedAt": "2026-12-29T05:01:08.815Z"
   }
 }
