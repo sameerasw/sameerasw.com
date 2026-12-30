@@ -83,6 +83,17 @@ Best of both worlds as from now on you have the choice to use Essentials with se
 
 ---
 
+# What's New in Island?
+- Fix Samsung screen recorder navigation detection
+- Fix opening notification shade from brief
+- Dismiss notif from catchup fix
+- Charging assistant plugin for Nothing
+- Fix hide items on launcher
+- Fix Duo dots stroke overlap
+- And more
+
+---
+
 # What's New in WearOS?
 - In-app updates using package manager installs
 - Monitor active watchface
@@ -106,6 +117,10 @@ Best of both worlds as from now on you have the choice to use Essentials with se
 - Update complication icons and tile preview
 
 <img width="100%" alt="watch-ss" src="https://github.com/user-attachments/assets/3748fed4-a47b-4539-86df-65e6430012a7" />
+
+---
+
+> Essentials watchface update is stuck in review for days now. I will publishg once approved or otherwise we may not be able to do so this year :(
 
 ---
 
