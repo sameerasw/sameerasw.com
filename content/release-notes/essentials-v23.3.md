@@ -83,6 +83,32 @@ Best of both worlds as from now on you have the choice to use Essentials with se
 
 ---
 
+# What's New in WearOS?
+- In-app updates using package manager installs
+- Monitor active watchface
+- Custom Android controls support
+- State based custom controls support
+- Watch phone battery complication icon settings
+- Hide calendar events from at a glance
+- View calendar events on phone
+- Custom icons and colors for calendar events 
+- Fix long titles in at a glance cause text clipping
+- Show only ongoing calendar events
+- Improve next alarm changes
+- Fix accent color for watchface complications (non WFF)
+- Move date to top when no at a glance (non WFF)
+- View and hide calendar events from schedule
+- Custom event icon and color support
+- Glow image support
+- Colored glow
+- Material you complciations
+- New complications - Watch battery, Glow background and date
+- Update complication icons and tile preview
+
+<img width="100%" alt="watch-ss" src="https://github.com/user-attachments/assets/3748fed4-a47b-4539-86df-65e6430012a7" />
+
+---
+
 <details>
    <summary><h3>PRs & Contributions</h3></summary>
 
