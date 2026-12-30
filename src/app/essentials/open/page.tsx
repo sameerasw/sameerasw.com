@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import EssentialsClient from "@/components/essentials/EssentialsClient";
 import EssentialsSplash from "@/components/essentials/EssentialsSplash";
+import { configIdFor, islandPathFor } from "@/lib/crossAppLink";
 import { OPEN_PREFIX, RELEASES_URL, appLink } from "@/lib/essentialsLink";
+import { ISLAND_FEATURES, islandConfigLink, islandLink } from "@/lib/islandLink";
 
 function destination(pathname: string) {
   const rest = pathname.startsWith(OPEN_PREFIX) ? pathname.slice(OPEN_PREFIX.length) : "";
@@ -18,13 +20,28 @@ function destination(pathname: string) {
   return parts.length ? parts : ["Home"];
 }
 
+/** Island can only import the configs made for Island or Duo, so look the feature up. */
+async function islandConfig(id: string) {
+  const index = await fetch("/essentials/configs/data/index.json").then((r) => r.json());
+  const config = index.configs.find((c: { id: string }) => c.id === id);
+  return config && ISLAND_FEATURES.includes(config.feature) ? islandConfigLink(id) : null;
+}
+
 export default function EssentialsOpen() {
   const [href, setHref] = useState("essentials://open");
   const [parts, setParts] = useState<string[] | null>(null);
+  const [islandHref, setIslandHref] = useState<string | null>(null);
 
   useEffect(() => {
-    setHref(appLink(window.location.pathname, /android/i.test(navigator.userAgent)));
-    setParts(destination(window.location.pathname));
+    const { pathname } = window.location;
+    const isAndroid = /android/i.test(navigator.userAgent);
+    setHref(appLink(pathname, isAndroid));
+    setParts(destination(pathname));
+
+    const configId = configIdFor(pathname);
+    const islandPath = islandPathFor(pathname);
+    if (islandPath) setIslandHref(islandLink(islandPath, isAndroid));
+    else if (configId && isAndroid) islandConfig(configId).then(setIslandHref, () => {});
   }, []);
 
   return (
@@ -68,6 +85,12 @@ export default function EssentialsOpen() {
               <span className="material-symbols-rounded">open_in_new</span>
               Open in Essentials
             </a>
+            {islandHref && (
+              <a href={islandHref} className="es-btn es-btn-ghost">
+                <span className="material-symbols-rounded">open_in_new</span>
+                Open in Island
+              </a>
+            )}
             <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="es-btn es-btn-ghost">
               <span className="material-symbols-rounded">download</span>
               Get Essentials

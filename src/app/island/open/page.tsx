@@ -3,6 +3,8 @@
 import { useSyncExternalStore } from "react";
 import BackgroundShapes from "@/components/essentials/BackgroundShapes";
 import EssentialsClient from "@/components/essentials/EssentialsClient";
+import { essentialsPathFor } from "@/lib/crossAppLink";
+import { appLink } from "@/lib/essentialsLink";
 import { OPEN_PREFIX, STORE_URL, islandLink } from "@/lib/islandLink";
 
 const subscribe = () => () => {};
@@ -23,6 +25,7 @@ export default function IslandOpen() {
   const isAndroid = useSyncExternalStore(subscribe, () => /android/i.test(navigator.userAgent), () => false);
   const href = islandLink(pathname, isAndroid);
   const parts = destination(pathname);
+  const essentialsPath = essentialsPathFor(pathname);
 
   return (
     <EssentialsClient>
@@ -53,6 +56,12 @@ export default function IslandOpen() {
               <span className="material-symbols-rounded">open_in_new</span>
               Open in Island
             </a>
+            {essentialsPath && (
+              <a href={appLink(essentialsPath, isAndroid)} className="es-btn es-btn-ghost">
+                <span className="material-symbols-rounded">open_in_new</span>
+                Open in Essentials
+              </a>
+            )}
             <a href={STORE_URL} target="_blank" rel="noopener noreferrer" className="es-btn es-btn-ghost">
               <span className="material-symbols-rounded">download</span>
               Get Island
