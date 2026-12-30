@@ -30,6 +30,12 @@ Best of both worlds as from now on you have the choice to use Essentials with se
 - Island in-app translation support using Essentials
 - [Essentials alerts in Island](https://sameerasw.com/island/open/plugins/com.sameerasw.essentials)
 - [Match duo outline color](https://sameerasw.com/island/open/duo/outline_enabled)
+- Fix Samsung screen recorder navigation detection
+- Fix opening notification shade from brief
+- Dismiss notif from catchup fix
+- Charging assistant plugin for Nothing
+- Fix hide items on launcher
+- Fix Duo dots stroke overlap
 
 ## WearOS
 - [Unlink watch option](https://sameerasw.com/essentials/open/watch)
@@ -82,39 +88,6 @@ Best of both worlds as from now on you have the choice to use Essentials with se
 - ```app-release-full.apk``` - The ```Full``` variant includes built-in Island and Duo
 
 ---
-
-# What's New in Island?
-- Fix Samsung screen recorder navigation detection
-- Fix opening notification shade from brief
-- Dismiss notif from catchup fix
-- Charging assistant plugin for Nothing
-- Fix hide items on launcher
-- Fix Duo dots stroke overlap
-- And more
-
----
-
-# What's New in WearOS?
-- In-app updates using package manager installs
-- Monitor active watchface
-- Custom Android controls support
-- State based custom controls support
-- Watch phone battery complication icon settings
-- Hide calendar events from at a glance
-- View calendar events on phone
-- Custom icons and colors for calendar events 
-- Fix long titles in at a glance cause text clipping
-- Show only ongoing calendar events
-- Improve next alarm changes
-- Fix accent color for watchface complications (non WFF)
-- Move date to top when no at a glance (non WFF)
-- View and hide calendar events from schedule
-- Custom event icon and color support
-- Glow image support
-- Colored glow
-- Material you complciations
-- New complications - Watch battery, Glow background and date
-- Update complication icons and tile preview
 
 <img width="100%" alt="watch-ss" src="https://github.com/user-attachments/assets/3748fed4-a47b-4539-86df-65e6430012a7" />
 
