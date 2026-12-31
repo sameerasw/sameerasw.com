@@ -2,29 +2,29 @@
   "essentials": {
     "id": "essentials",
     "repo": "sameerasw/essentials",
-    "stars": 4393,
-    "downloads": 848032,
-    "latestVersion": "v23.3-beta.3",
-    "latestReleaseAt": "2026-12-26T14:24:55Z",
-    "updatedAt": "2026-12-30T05:01:12.553Z"
+    "stars": 4407,
+    "downloads": 853456,
+    "latestVersion": "v23.3",
+    "latestReleaseAt": "2026-12-30T12:12:49Z",
+    "updatedAt": "2026-12-31T05:01:11.384Z"
   },
   "airsync-mac": {
     "id": "airsync-mac",
     "repo": "sameerasw/airsync-mac",
     "stars": 938,
-    "downloads": 21681,
+    "downloads": 21754,
     "latestVersion": "v4.3.0",
     "latestReleaseAt": "2026-12-22T11:15:37Z",
-    "updatedAt": "2026-12-30T05:01:13.344Z"
+    "updatedAt": "2026-12-31T05:01:12.203Z"
   },
   "medrop": {
     "id": "medrop",
     "repo": "sameerasw/MeDrop",
-    "stars": 60,
-    "downloads": 738,
+    "stars": 61,
+    "downloads": 742,
     "latestVersion": "v1.0-beta2",
     "latestReleaseAt": "2026-09-01T17:08:55Z",
-    "updatedAt": "2026-12-30T05:01:13.895Z"
+    "updatedAt": "2026-12-31T05:01:12.762Z"
   },
   "my-internet": {
     "id": "my-internet",
@@ -33,16 +33,16 @@
     "downloads": 0,
     "latestVersion": "pre-release-07a1ecb932cefb23e49dc4959a55fbe15e7b038f",
     "latestReleaseAt": "2025-07-05T09:47:48Z",
-    "updatedAt": "2026-12-30T05:01:15.593Z"
+    "updatedAt": "2026-12-31T05:01:13.968Z"
   },
   "folder-icons": {
     "id": "folder-icons",
     "repo": "sameerasw/folder-icons",
     "stars": 934,
-    "downloads": 21905,
+    "downloads": 21910,
     "latestVersion": "v3.1",
     "latestReleaseAt": "2023-09-10T08:57:26Z",
-    "updatedAt": "2026-12-30T05:01:16.287Z"
+    "updatedAt": "2026-12-31T05:01:14.634Z"
   },
   "zeninternet": {
     "id": "zeninternet",
@@ -51,16 +51,16 @@
     "downloads": 0,
     "latestVersion": "2.2.0",
     "latestReleaseAt": "2025-05-08T20:29:25Z",
-    "updatedAt": "2026-12-30T05:01:16.998Z"
+    "updatedAt": "2026-12-31T05:01:15.278Z"
   },
   "canvas": {
     "id": "canvas",
     "repo": "sameerasw/Canvas",
     "stars": 107,
-    "downloads": 1268,
+    "downloads": 1272,
     "latestVersion": "v2.0",
     "latestReleaseAt": "2026-02-10T03:29:13Z",
-    "updatedAt": "2026-12-30T05:01:18.215Z"
+    "updatedAt": "2026-12-31T05:01:16.354Z"
   },
   "tasks": {
     "id": "tasks",
@@ -69,16 +69,16 @@
     "downloads": 343,
     "latestVersion": "v3.0.0",
     "latestReleaseAt": "2026-03-10T05:55:56Z",
-    "updatedAt": "2026-12-30T05:01:18.872Z"
+    "updatedAt": "2026-12-31T05:01:16.944Z"
   },
   "Browser": {
     "id": "Browser",
     "repo": "sameerasw/Browser",
     "stars": 143,
-    "downloads": 620,
+    "downloads": 621,
     "latestVersion": "v1.0.0-BETA-02",
     "latestReleaseAt": "2025-10-09T17:41:27Z",
-    "updatedAt": "2026-12-30T05:01:19.504Z"
+    "updatedAt": "2026-12-31T05:01:17.545Z"
   },
   "daily": {
     "id": "daily",
@@ -87,16 +87,16 @@
     "downloads": 59,
     "latestVersion": "v1.0",
     "latestReleaseAt": "2026-07-09T17:55:51Z",
-    "updatedAt": "2026-12-30T05:01:17.596Z"
+    "updatedAt": "2026-12-31T05:01:15.807Z"
   },
   "watchfaces": {
     "id": "watchfaces",
     "repo": "sameerasw/watchfaces",
     "stars": 24,
-    "downloads": 372,
+    "downloads": 393,
     "latestVersion": "v1.0",
     "latestReleaseAt": "2026-02-11T14:56:56Z",
-    "updatedAt": "2026-12-30T05:01:20.069Z"
+    "updatedAt": "2026-12-31T05:01:18.120Z"
   },
   "macro": {
     "id": "macro",
@@ -105,15 +105,15 @@
     "downloads": 0,
     "latestVersion": "",
     "latestReleaseAt": "2026-07-17T09:45:46Z",
-    "updatedAt": "2026-12-30T05:01:20.629Z"
+    "updatedAt": "2026-12-31T05:01:18.612Z"
   },
   "overcast": {
     "id": "overcast",
     "repo": "sameerasw/Overcast",
-    "stars": 226,
-    "downloads": 13907,
-    "latestVersion": "v4.4",
-    "latestReleaseAt": "2026-12-28T19:51:26Z",
-    "updatedAt": "2026-12-30T05:01:14.551Z"
+    "stars": 232,
+    "downloads": 14644,
+    "latestVersion": "v4.5",
+    "latestReleaseAt": "2026-12-30T13:57:15Z",
+    "updatedAt": "2026-12-31T05:01:13.290Z"
   }
 }
