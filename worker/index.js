@@ -58,6 +58,19 @@ export default {
       return withLinkPreview(page, url, env);
     }
 
+    const pack = url.pathname.match(/^\/overcast\/(scenes-\d+-[0-9a-f]{8}\.json)$/)?.[1];
+    if (pack) {
+      const value = await env.DATA.get(pack, { cacheTtl: 300 });
+      if (value === null) return env.ASSETS.fetch(request);
+      return new Response(value, {
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": "public, max-age=31536000, immutable",
+          "Access-Control-Allow-Origin": "*",
+        },
+      });
+    }
+
     const key = DATA_FILES[url.pathname.replace(/\/$/, "")];
 
     if (key) {

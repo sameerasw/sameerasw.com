@@ -24,6 +24,7 @@
       "/essentials-contributors.json",
       "/essentials-update.json",
       "/overcast/scenes.json",
+      "/overcast/scenes-*",
       "/api/*",
       "/.well-known/assetlinks.json",
       "/essentials/open/*",

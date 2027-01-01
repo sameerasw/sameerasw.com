@@ -100,7 +100,14 @@ export default function SceneGlobe() {
       return response;
     };
     Promise.all([
-      load("/overcast/scenes.json").then((r) => r.json()),
+      load("/overcast/scenes.json")
+        .then((r) => r.json())
+        .then(async (index: { scenes: PlaceScene[]; packs?: { file: string }[] }) => {
+          const packs: { scenes: PlaceScene[] }[] = await Promise.all(
+            (index.packs ?? []).map((pack) => load(`/overcast/${pack.file}`).then((r) => r.json())),
+          );
+          return { scenes: [...index.scenes, ...packs.flatMap((pack) => pack.scenes)] };
+        }),
       load("/overcast/land.csv").then((r) => r.text()),
     ])
       .then(([catalog, land]: [{ scenes: PlaceScene[] }, string]) => {
