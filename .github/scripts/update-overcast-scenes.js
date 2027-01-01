@@ -2,7 +2,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
-const SOURCE = 'https://api.github.com/repos/sameerasw/Overcast/contents/app/src/main/assets/scenes.json?ref=develop';
+const SOURCE = 'https://api.github.com/repos/sameerasw/Overcast-scenes/contents/dist/scenes.json?ref=main';
 const PUBLIC = path.join(__dirname, '..', '..', 'public');
 const OUTPUT_FILE = path.join(PUBLIC, 'overcast-scenes.json');
 const PACKS_DIR = path.join(PUBLIC, 'overcast');
