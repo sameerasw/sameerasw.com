@@ -1,17 +1,17 @@
 {
-  "repos": 137,
-  "stars": 8193,
-  "followers": 1203,
+  "repos": 139,
+  "stars": 8232,
+  "followers": 1210,
   "topLanguages": [
     "Kotlin",
     "Swift",
-    "JavaScript",
-    "Java"
+    "Java",
+    "JavaScript"
   ],
   "streak": {
-    "current": 366,
-    "longest": 366,
-    "totalThisYear": 15910
+    "current": 368,
+    "longest": 368,
+    "totalThisYear": 16170
   },
   "graphqlOk": true
 }
